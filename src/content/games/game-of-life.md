@@ -7,6 +7,7 @@ aspect: 16 / 10
 controls: Chuột hoặc chạm, có phím tắt
 stack: [HTML, Canvas, JavaScript]
 tags: [Mô phỏng, Game]
+ogImage: ../../assets/uploads/og-game-of-life.png
 ---
 
 Game of Life là "trò chơi không người chơi" do nhà toán học John Conway nghĩ ra năm 1970. Bạn chỉ đặt trạng thái ban đầu, phần còn lại do luật tự quyết. Chỉ với bốn luật, lưới ô vuông sinh ra đủ thứ: khối đứng yên, khối nhấp nháy, tàu lượn bay chéo, cả súng bắn ra tàu lượn mãi không dừng.
