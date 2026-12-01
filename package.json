@@ -24,5 +24,8 @@
     "esbuild@0.25.12": true,
     "sharp@0.34.5": true,
     "sharp@0.33.5": true
+  },
+  "devDependencies": {
+    "simple-icons": "^16.39.0"
   }
 }
