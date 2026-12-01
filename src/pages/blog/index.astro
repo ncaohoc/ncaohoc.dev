@@ -1,26 +1,290 @@
 ---
+// Blog: trình bày như một tờ tạp chí. Măng-sét có số báo, bài mới nhất làm bài trang bìa,
+// các bài còn lại xếp theo năm với số thứ tự lớn.
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import EntryList from '../../components/EntryList.astro';
-import { published } from '../../site';
+import { published, formatDate } from '../../site';
+import { sheetStats } from '../../lib/topics';
 
-const posts = published(await getCollection('blog'));
+const posts = published(await getCollection('blog')).map((p, i, all) => ({
+  href: `/blog/${p.id}/`,
+  no: all.length - i, // số bài, bài đầu tiên là số 1
+  minutes: sheetStats(p.body).minutes,
+  ...p.data,
+}));
+const [lead, ...rest] = posts;
+const years = [...new Set(rest.map((p) => p.date.getFullYear()))];
+const now = new Date();
 ---
 
 <Base title="Blog" description="Ghi chép, devlog và những điều mình học được.">
-  <div class="wrap">
-    <header class="page-head">
+  <div class="wrap mag">
+    <header class="masthead">
+      <div class="bar">
+        <span>Số {String(posts.length).padStart(2, '0')}</span>
+        <span>Tháng {now.getMonth() + 1}/{now.getFullYear()}</span>
+      </div>
       <h1>Blog</h1>
-      <p>Ghi chép, devlog và những điều mình học được khi làm game.</p>
+      <div class="bar sub">
+        <span>Ghi chép · Devlog · Suy nghĩ</span>
+        <span>Viết bởi một Unity dev</span>
+      </div>
     </header>
-    <EntryList
-      items={posts.map((p) => ({
-        href: `/blog/${p.id}/`,
-        title: p.data.title,
-        description: p.data.description,
-        date: p.data.date,
-        tags: p.data.tags,
-      }))}
-    />
+
+    {
+      !lead ? (
+        <p class="empty">Chưa có bài nào. Sắp có.</p>
+      ) : (
+        <article class="lead">
+          <a class="lead-link" href={lead.href}>
+            <div class="lead-img">
+              {lead.ogImage ? (
+                <Image src={lead.ogImage} alt="" widths={[600, 1000]} sizes="(min-width: 60rem) 36rem, 100vw" format="webp" />
+              ) : (
+                <span class="lead-no" aria-hidden="true">{String(lead.no).padStart(2, '0')}</span>
+              )}
+            </div>
+            <div class="lead-text">
+              <p class="eyebrow">Bài mới nhất</p>
+              <h2>{lead.title}</h2>
+              <p class="lead-desc">{lead.description}</p>
+              <p class="byline">
+                <time datetime={lead.date.toISOString()}>{formatDate(lead.date)}</time>
+                <span>~{lead.minutes} phút đọc</span>
+              </p>
+              <span class="read" aria-hidden="true">Đọc bài →</span>
+            </div>
+          </a>
+        </article>
+      )
+    }
+
+    {
+      years.map((y) => (
+        <section class="year">
+          <h2 class="year-label">{y}</h2>
+          <ol class="issues">
+            {rest
+              .filter((p) => p.date.getFullYear() === y)
+              .map((p) => (
+                <li>
+                  <span class="no" aria-hidden="true">{String(p.no).padStart(2, '0')}</span>
+                  <div>
+                    <a href={p.href}>{p.title}</a>
+                    <p>{p.description}</p>
+                    <p class="byline">
+                      <time datetime={p.date.toISOString()}>{formatDate(p.date)}</time>
+                      <span>~{p.minutes} phút đọc</span>
+                      {p.tags.length > 0 && <span>#{p.tags.join(' #')}</span>}
+                    </p>
+                  </div>
+                </li>
+              ))}
+          </ol>
+        </section>
+      ))
+    }
   </div>
 </Base>
+
+<style>
+  /* Măng-sét: hai đường kẻ đậm/mảnh như đầu tờ báo */
+  .masthead {
+    padding-block: clamp(2rem, 6vw, 3rem) 1.5rem;
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.45rem;
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .bar.sub {
+    border-top: 1px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    color: var(--muted);
+  }
+  .masthead h1 {
+    margin: 0;
+    padding-block: 0.5rem 0.25rem;
+    font-size: clamp(4rem, 16vw, 9rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    text-align: center;
+  }
+  .empty {
+    color: var(--muted);
+  }
+
+  /* Bài trang bìa */
+  .lead {
+    margin-top: 1rem;
+  }
+  .lead-link {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+  }
+  .lead-img {
+    aspect-ratio: 1200 / 627;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+    background: var(--code-bg);
+    box-shadow: var(--shadow-1);
+  }
+  .lead-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease);
+  }
+  .lead-no {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-family: var(--mono);
+    font-size: 6rem;
+    font-weight: 800;
+    color: var(--jade);
+  }
+  .eyebrow {
+    display: inline-block;
+    margin: 0;
+    padding: 0.2rem 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--seal-cut);
+    background: var(--seal);
+    border-radius: 4px;
+  }
+  .lead h2 {
+    margin: 0.75rem 0 0;
+    font-size: var(--step-3);
+    line-height: 1.15;
+    transition: color 0.2s;
+  }
+  .lead-desc {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0.75rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .read {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--jade);
+    transition: translate 0.25s var(--ease);
+  }
+  .lead-link:hover h2,
+  .lead-link:focus-visible h2 {
+    color: var(--jade);
+  }
+  .lead-link:hover .read {
+    translate: 0.35rem 0;
+  }
+  .lead-link:hover .lead-img img {
+    scale: 1.03;
+  }
+  @media (max-width: 760px) {
+    .lead-link {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Các số báo cũ theo năm */
+  .year {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem 2rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .year-label {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: var(--step-2);
+    color: var(--muted);
+  }
+  .issues {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .issues li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    padding-block: 1rem;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .issues li:first-child {
+    padding-top: 0;
+  }
+  .no {
+    font-family: var(--mono);
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--jade);
+    transition: color 0.25s;
+  }
+  .issues li:hover .no {
+    color: var(--jade);
+  }
+  .issues a {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: var(--step-1);
+    text-decoration: none;
+  }
+  .issues a:hover {
+    color: var(--jade);
+  }
+  .issues p {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+  }
+  .issues .byline {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 640px) {
+    .year {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lead-link:hover .read,
+    .lead-link:hover .lead-img img {
+      translate: none;
+      scale: none;
+    }
+  }
+</style>

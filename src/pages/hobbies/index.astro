@@ -1,62 +1,94 @@
 ---
+// Sở thích: trình bày như sổ dán ảnh (scrapbook). Bài viết là ảnh polaroid dán băng keo,
+// chữ viết tay, sticker bay lơ lửng ở đầu trang.
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import EntryList from '../../components/EntryList.astro';
 import AlbumGrid from '../../components/AlbumGrid.astro';
-import { published, slugify } from '../../site';
+import { published, slugify, formatDate } from '../../site';
 
 const posts = published(await getCollection('hobbies'));
 const categories = [...new Set(posts.map((p) => p.data.category))];
 const albums = published(await getCollection('albums'));
 const recent = albums.slice(0, 3);
+
+// Sticker trang trí đầu trang: emoji, vị trí (% ngang, % dọc), góc nghiêng
+const stickers = [
+  ['📷', 78, 12, -12],
+  ['🔧', 90, 52, 14],
+  ['🤖', 66, 62, -6],
+  ['🎞️', 96, 8, 8],
+  ['🔩', 86, 30, 18],
+] as const;
+const GEAR_SHOWN = 4;
 ---
 
 <Base title="Sở thích" description="Nhiếp ảnh, mô hình Armored Core và những thứ mình làm ngoài giờ code.">
-  <div class="wrap">
-    <header class="page-head">
+  <link slot="head" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&subset=vietnamese&display=swap" />
+  <div class="wrap scrap">
+    <header class="page-head hob-head">
+      <div class="stickers" aria-hidden="true">
+        {stickers.map(([e, x, y, r], i) => <span style={`left:${x}%;top:${y}%;--r:${r}deg;--d:${i * 0.7}s`}>{e}</span>)}
+      </div>
       <h1>Sở thích</h1>
-      <p>Những thứ mình làm ngoài giờ code: chụp ảnh với vài hệ máy khác nhau, lắp mô hình.</p>
-      {
-        categories.length > 0 && (
-          <ul class="jump" aria-label="Chủ đề">
-            {categories.map((c) => (
-              <li><a href={`#${slugify(c)}`}>{c}</a></li>
-            ))}
-            <li><a href="/hobbies/anh/">Ảnh</a></li>
-          </ul>
-        )
-      }
+      <p class="note" aria-hidden="true">← ngoài giờ code ✌</p>
+      <p>Những thứ mình làm ngoài giờ code: chụp ảnh với vài hệ máy khác nhau, lắp mô hình, tự chế đồ.</p>
+      <ul class="jump" aria-label="Chủ đề">
+        {categories.map((c) => (
+          <li><a href={`#${slugify(c)}`}>{c}</a></li>
+        ))}
+        <li><a href="/hobbies/anh/">Ảnh</a></li>
+      </ul>
     </header>
 
-    <section class="section">
-      <h2><a href="/hobbies/anh/">Ảnh</a><small>{albums.length > 0 ? `${albums.length} album` : 'Album theo chủ đề'}</small></h2>
+    <section class="block">
+      <h2><a href="/hobbies/anh/">Ảnh</a> <small>{albums.length > 0 ? `${albums.length} album` : 'album theo chủ đề'}</small></h2>
       {
         recent.length > 0 ? (
-          <div class="col">
+          <div>
             <AlbumGrid albums={recent} />
-            {albums.length > recent.length && <p class="more"><a href="/hobbies/anh/">Xem tất cả album</a></p>}
+            {albums.length > recent.length && <p class="more"><a href="/hobbies/anh/">Xem tất cả album →</a></p>}
           </div>
         ) : (
-          <p class="muted">Chưa có album nào.</p>
+          <div class="film">
+            <span class="roll" aria-hidden="true">🎞️</span>
+            <p>Cuộn phim đang được tráng. Album đầu tiên sắp lên.</p>
+          </div>
         )
       }
     </section>
 
     {
       categories.map((c) => (
-        <section class="section" id={slugify(c)}>
-          <h2>{c}</h2>
-          <EntryList
-            items={posts
+        <section class="block" id={slugify(c)}>
+          <h2>{c} <small>{posts.filter((p) => p.data.category === c).length} bài</small></h2>
+          <ul class="board">
+            {posts
               .filter((p) => p.data.category === c)
-              .map((p) => ({
-                href: `/hobbies/${p.id}/`,
-                title: p.data.title,
-                description: p.data.description,
-                date: p.data.date,
-                tags: p.data.gear,
-              }))}
-          />
+              .map((p, i) => (
+                <li class="polaroid" style={`--tilt:${i % 2 ? 1.4 : -1.2}deg`}>
+                  <span class="tape" aria-hidden="true" />
+                  <div class="photo">
+                    {p.data.cover ? (
+                      <Image src={p.data.cover} alt="" widths={[400, 700]} sizes="(min-width: 50rem) 22rem, 90vw" format="webp" />
+                    ) : (
+                      <span class="ph" aria-hidden="true">✂️</span>
+                    )}
+                  </div>
+                  <h3>
+                    <a class="card-link" href={`/hobbies/${p.id}/`}>{p.data.title}</a>
+                  </h3>
+                  <p class="desc">{p.data.description}</p>
+                  {p.data.gear.length > 0 && (
+                    <ul class="gear" aria-label="Đồ nghề">
+                      {p.data.gear.slice(0, GEAR_SHOWN).map((g) => <li>{g}</li>)}
+                      {p.data.gear.length > GEAR_SHOWN && <li class="more-gear">+{p.data.gear.length - GEAR_SHOWN}</li>}
+                    </ul>
+                  )}
+                  <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+                </li>
+              ))}
+          </ul>
         </section>
       ))
     }
@@ -64,24 +96,275 @@ const recent = albums.slice(0, 3);
 </Base>
 
 <style>
+  .scrap {
+    --hand: 'Patrick Hand', var(--font);
+  }
+  .hob-head {
+    position: relative;
+  }
+  .hob-head h1 {
+    font-size: var(--step-4);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    display: inline-block;
+  }
+  .note {
+    display: inline-block;
+    margin: 0 0 0 0.75rem !important;
+    font-family: var(--hand);
+    font-size: 1.6rem;
+    color: var(--seal) !important;
+    rotate: -6deg;
+    translate: 0 -0.4rem;
+  }
+  /* Sticker lơ lửng, bấm vào không được (chỉ trang trí) */
+  .stickers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .stickers span {
+    position: absolute;
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    rotate: var(--r);
+    filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--ink) 25%, transparent));
+    animation: bob 4.5s ease-in-out infinite;
+    animation-delay: var(--d);
+  }
+  @keyframes bob {
+    50% {
+      translate: 0 -8px;
+      rotate: calc(var(--r) * -1);
+    }
+  }
+  @media (max-width: 640px) {
+    .stickers span:nth-child(n + 3) {
+      display: none;
+    }
+    .stickers span {
+      top: 4% !important;
+    }
+  }
+
+  /* Chủ đề như nhãn dán, nghiêng xen kẽ */
   .jump {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    gap: 0.6rem;
     list-style: none;
-    margin: 1.25rem 0 0;
+    margin: 1.4rem 0 0;
     padding: 0;
-    font-weight: 500;
   }
-  .col {
-    min-width: 0;
+  .jump a {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    font-family: var(--hand);
+    font-size: 1.2rem;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--jade-soft);
+    border: 1.5px dashed color-mix(in srgb, var(--jade) 50%, transparent);
+    border-radius: 999px;
+    rotate: -2deg;
+    transition:
+      rotate 0.25s var(--ease),
+      scale 0.25s var(--ease);
+  }
+  .jump li:nth-child(even) a {
+    rotate: 2deg;
+    background: var(--seal-soft);
+  }
+  .jump a:hover,
+  .jump a:focus-visible {
+    rotate: 0deg;
+    scale: 1.08;
+  }
+
+  .block {
+    padding-block: 2.25rem;
+    border-top: 2px dashed var(--rule);
+  }
+  .block h2 {
+    margin: 0 0 1.5rem;
+    font-family: var(--hand);
+    font-size: 2.1rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .block h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .block h2 small {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-left: 0.35rem;
   }
   .more {
     margin: 1.5rem 0 0;
-    font-weight: 600;
+    font-family: var(--hand);
+    font-size: 1.25rem;
   }
-  .muted {
+
+  /* Album trống: cuộn phim đang tráng */
+  .film {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 30rem;
+    padding: 1.1rem 1.4rem;
+    background:
+      radial-gradient(circle, var(--paper) 0.28rem, transparent 0.3rem) 0 0.35rem / 1.2rem 100% repeat-x,
+      var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    rotate: -0.8deg;
+  }
+  .film p {
+    margin: 0;
+    font-family: var(--hand);
+    font-size: 1.3rem;
+    color: var(--muted);
+  }
+  .roll {
+    font-size: 2rem;
+    animation: spin 6s linear infinite;
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* Ảnh polaroid dán băng keo */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 2.25rem 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.75rem 0 0;
+  }
+  .polaroid {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.85rem 0.85rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    box-shadow: var(--shadow-1);
+    rotate: var(--tilt);
+    transition:
+      rotate 0.35s var(--ease),
+      translate 0.35s var(--ease),
+      box-shadow 0.35s var(--ease);
+  }
+  .tape {
+    position: absolute;
+    top: -0.8rem;
+    left: 50%;
+    width: 6.5rem;
+    height: 1.6rem;
+    translate: -50% 0;
+    rotate: calc(var(--tilt) * -3);
+    background: color-mix(in srgb, var(--jade) 28%, transparent);
+    backdrop-filter: blur(1px);
+    clip-path: polygon(3% 0, 97% 4%, 100% 50%, 97% 100%, 2% 96%, 0 50%);
+    z-index: 1;
+  }
+  .polaroid:nth-child(even) .tape {
+    background: color-mix(in srgb, var(--seal) 24%, transparent);
+  }
+  .photo {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--code-bg);
+  }
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s var(--ease);
+  }
+  .ph {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: 3rem;
+  }
+  .polaroid h3 {
+    margin: 0.35rem 0 0;
+    font-family: var(--hand);
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  .desc {
     margin: 0;
     color: var(--muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .gear {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+  }
+  .gear li {
+    font-size: 0.75rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 4px;
+    background: var(--jade-soft);
+    color: var(--ink);
+  }
+  .gear li:nth-child(3n + 2) {
+    background: var(--seal-soft);
+  }
+  .gear .more-gear {
+    background: transparent;
+    border: 1px dashed var(--rule);
+    color: var(--muted);
+  }
+  .polaroid time {
+    font-family: var(--hand);
+    font-size: 1.05rem;
+    color: var(--muted);
+    text-align: right;
+  }
+  .polaroid:focus-within {
+    rotate: 0deg;
+    box-shadow: var(--shadow-2);
+  }
+  .polaroid:focus-within .card-link,
+  .polaroid:hover .card-link {
+    color: var(--jade);
+  }
+  .card-link {
+    color: var(--ink);
+  }
+  @media (hover: hover) {
+    .polaroid:hover {
+      rotate: 0deg;
+      translate: 0 -6px;
+      box-shadow: var(--shadow-2);
+    }
+    .polaroid:hover .photo img {
+      scale: 1.05;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stickers span,
+    .roll {
+      animation: none;
+    }
+    .polaroid,
+    .polaroid:hover {
+      translate: none;
+    }
   }
 </style>

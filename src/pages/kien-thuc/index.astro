@@ -1,26 +1,287 @@
 ---
+// Kiến thức: trình bày như một thư viện. Mỗi nhóm môn là một kệ đánh số La Mã,
+// mỗi bài là một phiếu thư mục có logo chủ đề, số hiệu, số mục và thời gian đọc.
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import EntryList from '../../components/EntryList.astro';
-import { published } from '../../site';
+import { published, formatDate, slugify } from '../../site';
+import { GROUPS, topicOf, sheetStats } from '../../lib/topics';
 
 const sheets = published(await getCollection('cheatsheets'));
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+
+const items = sheets.map((s) => {
+  const t = topicOf(s.id);
+  const [main, sub] = s.data.tags;
+  return {
+    id: s.id,
+    href: `/kien-thuc/${s.id}/`,
+    title: s.data.title,
+    description: s.data.description,
+    date: s.data.updated ?? s.data.date,
+    topic: t,
+    // Bài Unity có nhãn phụ (DOTS, URP...) để phân biệt vì dùng chung logo
+    label: t.group === 'Unity' && sub ? `${main} · ${sub}` : main ?? t.group,
+    ...sheetStats(s.body),
+  };
+});
+
+const shelves = [...GROUPS, 'Khác']
+  .map((g) => ({ name: g, items: items.filter((i) => i.topic.group === g).sort((a, b) => a.title.localeCompare(b.title, 'vi')) }))
+  .filter((s) => s.items.length > 0);
+
+// Logo không trùng cho dải mục lục đầu trang
+const strip = [...new Map(items.filter((i) => i.topic.path).map((i) => [i.topic.path, i])).values()];
+const totalMin = items.reduce((n, i) => n + i.minutes, 0);
 ---
 
 <Base title="Kiến thức" description="Bảng tra nhanh về Unity, shader, Linux và những thứ mình hay quên.">
   <div class="wrap">
-    <header class="page-head">
+    <header class="page-head lib-head">
+      <span class="margin" aria-hidden="true"></span>
+      <p class="kicker">Thư viện · {items.length} tài liệu · {shelves.length} nhóm môn · ~{Math.round(totalMin / 60)} giờ đọc</p>
       <h1>Kiến thức</h1>
-      <p>Bảng tra nhanh cho những thứ mình hay phải mở lại: Unity, shader, Linux, Docker, tiếng Anh.</p>
+      <p>Bảng tra nhanh cho những thứ mình hay phải mở lại: Unity, shader, mạng, cơ sở dữ liệu, công cụ.</p>
+      <ul class="strip" aria-label="Chủ đề">
+        {
+          strip.map((i) => (
+            <li>
+              <a href={`#${slugify(i.topic.group)}`} title={i.topic.group}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={i.topic.path} /></svg>
+                <span class="visually-hidden">{i.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </header>
-    <EntryList
-      items={sheets.map((s) => ({
-        href: `/kien-thuc/${s.id}/`,
-        title: s.data.title,
-        description: s.data.description,
-        date: s.data.updated ?? s.data.date,
-        tags: s.data.tags,
-      }))}
-    />
+
+    {
+      shelves.map((s, n) => (
+        <section class="shelf" id={slugify(s.name)}>
+          <h2>
+            <span class="num">{roman[n]}.</span> {s.name}
+            <small>{s.items.length} tài liệu</small>
+          </h2>
+          <ul class="cards catalog">
+            {s.items.map((i, k) => (
+              <li class="card sheet">
+                <div class="top">
+                  <span class="logo" aria-hidden="true">
+                    {i.topic.path ? (
+                      <svg viewBox="0 0 24 24"><path d={i.topic.path} /></svg>
+                    ) : (
+                      <b>{i.title[0]}</b>
+                    )}
+                  </span>
+                  <span class="call">{(i.id.slice(0, 3)).toUpperCase()}-{String(k + 1).padStart(2, '0')}</span>
+                </div>
+                <p class="label">{i.label}</p>
+                <h3>
+                  <a class="card-link" href={i.href}>{i.title}</a>
+                </h3>
+                <p class="desc">{i.description}</p>
+                <p class="stats">
+                  <span>§ {i.sections} mục</span>
+                  <span>~{i.minutes} phút</span>
+                  <time datetime={i.date.toISOString()}>{formatDate(i.date)}</time>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </div>
 </Base>
+
+<style>
+  /* Đầu trang như trang vở kẻ dòng, có lề đỏ của vở học trò (ở đây là màu con dấu) */
+  .lib-head {
+    position: relative;
+    isolation: isolate;
+    padding-left: 1.75rem;
+  }
+  .lib-head::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(var(--gutter) * -1);
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(1.9rem - 1px),
+      color-mix(in srgb, var(--jade) 14%, transparent) calc(1.9rem - 1px) 1.9rem
+    );
+    mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  }
+  .margin {
+    position: absolute;
+    left: 0.35rem;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 2px solid color-mix(in srgb, var(--seal) 55%, transparent);
+    box-shadow: 4px 0 0 -2px color-mix(in srgb, var(--seal) 25%, transparent);
+  }
+  .kicker {
+    margin: 0 0 0.9rem !important;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--jade) !important;
+  }
+  .lib-head h1 {
+    font-size: var(--step-4);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+  }
+  .strip a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    transition:
+      transform 0.25s var(--ease),
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .strip svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: currentColor;
+  }
+  .strip a:hover,
+  .strip a:focus-visible {
+    color: var(--jade);
+    border-color: var(--jade);
+    transform: translateY(-2px);
+  }
+
+  /* Kệ sách theo nhóm môn */
+  .shelf {
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .shelf h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin: 0 0 1.25rem;
+    font-size: var(--step-2);
+  }
+  .shelf h2 .num {
+    font-family: var(--mono);
+    color: var(--seal);
+  }
+  .shelf h2 small {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Phiếu thư mục: viền trái như gáy sách, số hiệu ở góc */
+  .sheet {
+    border-left: 4px solid color-mix(in srgb, var(--seal) 70%, var(--rule));
+    gap: 0.45rem;
+  }
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .logo {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    color: var(--ink);
+    background: var(--jade-soft);
+    border-radius: var(--radius-sm);
+    transition:
+      color 0.25s,
+      transform 0.35s var(--ease);
+  }
+  .logo svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: currentColor;
+  }
+  .logo b {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+  }
+  .call {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+  }
+  .label {
+    margin: 0.35rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--jade);
+  }
+  h3 {
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+  .desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0.4rem 0 0;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--rule);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .stats time {
+    margin-left: auto;
+  }
+  @media (hover: hover) {
+    .sheet:hover .logo {
+      color: var(--jade);
+      transform: rotate(-6deg) scale(1.06);
+    }
+    .sheet:hover .card-link {
+      color: var(--jade);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet:hover .logo,
+    .strip a:hover {
+      transform: none;
+    }
+  }
+</style>
