@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <clipPath id="tb-frame">
+      <rect width="1200" height="640" rx="24"/>
+    </clipPath>
+    <clipPath id="tb-right-card">
+      <rect x="524" y="34" width="640" height="572" rx="22"/>
+    </clipPath>
+    <linearGradient id="tb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f2ee"/>
+      <stop offset="100%" stop-color="#e9eef0"/>
+    </linearGradient>
+    <linearGradient id="tb-ocean" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#17202b"/>
+      <stop offset="55%" stop-color="#1f3a5a"/>
+      <stop offset="100%" stop-color="#173447"/>
+    </linearGradient>
+    <linearGradient id="tb-ele-body" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#3fa38a"/>
+      <stop offset="55%" stop-color="#1d7563"/>
+      <stop offset="100%" stop-color="#1f3a5a"/>
+    </linearGradient>
+    <linearGradient id="tb-ele-ear" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bfe3d6"/>
+      <stop offset="100%" stop-color="#3fa38a"/>
+    </linearGradient>
+    <radialGradient id="tb-glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#3fa38a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1f3a5a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tb-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#5b6573" fill-opacity="0.18"/>
+    </pattern>
+    <pattern id="tb-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#bfe3d6" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <pattern id="tb-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#5b6573" stroke-opacity="0.12" stroke-width="1.5"/>
+    </pattern>
+    <filter id="tb-shadow" x="-10%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#17202b" flood-opacity="0.16"/>
+    </filter>
+    <filter id="tb-pill-shadow" x="-12%" y="-18%" width="124%" height="145%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17202b" flood-opacity="0.1"/>
+    </filter>
+    <marker id="tb-arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#b42a22"/>
+    </marker>
+    <!-- Hình con voi tái sử dụng (toạ độ gốc 0..330 x 0..240) -->
+    <g id="tb-elephant-silhouette">
+      <!-- Đuôi -->
+      <path d="M294 94C316 102 320 132 310 156" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <path d="M310 156C306 164 314 168 318 162" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <!-- Chân sau xa & chân trước xa -->
+      <path d="M204 146H236L234 224C234 230 228 234 220 234H208C202 234 198 230 198 224Z" fill="currentColor" opacity="0.72"/>
+      <path d="M120 148H152L150 224C150 230 144 234 136 234H124C118 234 114 230 114 224Z" fill="currentColor" opacity="0.72"/>
+      <!-- Thân voi -->
+      <path d="M98 76C118 42 184 34 242 50C284 62 302 94 294 132C288 158 264 170 232 170H126C100 170 84 152 84 122Z" fill="currentColor"/>
+      <!-- Chân sau gần & chân trước gần -->
+      <path d="M234 148H272L268 226C268 232 262 236 254 236H242C236 236 230 232 230 226Z" fill="currentColor"/>
+      <path d="M138 150H176L172 226C172 232 166 236 158 236H146C140 236 134 232 134 226Z" fill="currentColor"/>
+      <!-- Đầu voi -->
+      <path d="M52 104C50 66 78 44 114 48C144 52 162 78 158 112C154 142 130 156 100 152C72 148 54 132 52 104Z" fill="currentColor"/>
+      <!-- Vòi voi uốn mềm -->
+      <path d="M62 110C30 118 18 154 26 188C32 210 54 214 64 202C72 192 64 178 52 182" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#tb-frame)">
+    <!-- Nền giấy chính -->
+    <rect width="1200" height="640" fill="url(#tb-bg)"/>
+    <rect x="0" y="0" width="524" height="640" fill="url(#tb-dots)"/>
+
+    <!-- Họa tiết sóng mờ hậu cảnh bên trái -->
+    <path d="M-20 510 Q140 475 280 512 T530 500 V640 H-20 Z" fill="#e8d9b8" fill-opacity="0.35"/>
+
+    <!-- ==================== BÊN TRÁI: GÓC NHÌN HẸP ==================== -->
+    <!-- Nhãn trên cùng bên trái -->
+    <rect x="42" y="38" width="216" height="32" rx="16" fill="#b42a22" fill-opacity="0.12"/>
+    <text x="150" y="60" text-anchor="middle" font-size="18" font-weight="700" fill="#b42a22">THẦY BÓI XEM VOI</text>
+
+    <text x="42" y="108" font-size="30" font-weight="800" fill="#17202b">Chỉ thấy từng mảnh</text>
+    <text x="42" y="138" font-size="18" fill="#5b6573">Vá lỗi từng chỗ, không thấy phần còn lại</text>
+
+    <!-- Bóng đất mờ bên trái -->
+    <ellipse cx="268" cy="442" rx="158" ry="16" fill="#5b6573" fill-opacity="0.14"/>
+
+    <!-- Con voi mờ bị che khuất bởi màn sương -->
+    <g transform="translate(96, 206)" color="#5b6573" opacity="0.22">
+      <use href="#tb-elephant-silhouette"/>
+      <ellipse cx="146" cy="96" rx="34" ry="46" fill="#5b6573"/>
+    </g>
+    <!-- Lớp sọc chéo mờ phủ lên vùng không nhìn thấy -->
+    <rect x="92" y="210" width="348" height="236" rx="20" fill="url(#tb-hatch)"/>
+
+    <!-- 3 vùng được soi sáng cục bộ -->
+    <!-- Vùng 1: Vòi -->
+    <rect x="106" y="298" width="76" height="128" rx="14" fill="#f4f2ee" fill-opacity="0.92" stroke="#b42a22" stroke-width="2.6" stroke-dasharray="8 5"/>
+    <g transform="translate(96, 206)">
+      <path d="M62 110C30 118 18 154 26 188C32 210 54 214 64 202C72 192 64 178 52 182" fill="none" stroke="#17202b" stroke-width="22" stroke-linecap="round"/>
+      <path d="M58 118C38 126 30 152 34 176" fill="none" stroke="#5b6573" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    <!-- Vùng 2: Tai -->
+    <rect x="200" y="246" width="84" height="110" rx="14" fill="#f4f2ee" fill-opacity="0.92" stroke="#b42a22" stroke-width="2.6" stroke-dasharray="8 5"/>
+    <g transform="translate(96, 206)">
+      <path d="M126 56C156 48 182 70 178 106C174 134 150 148 128 138C114 132 110 108 114 82C116 68 120 58 126 56Z" fill="#17202b"/>
+      <path d="M134 74C152 72 164 88 160 110C156 124 144 130 132 124" fill="none" stroke="#c9ced6" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+      <!-- Tia báo lỗi ở tai -->
+      <path d="M174 52L184 42M182 64L194 60" stroke="#b42a22" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Vùng 3: Chân -->
+    <rect x="320" y="346" width="62" height="104" rx="14" fill="#f4f2ee" fill-opacity="0.92" stroke="#b42a22" stroke-width="2.6" stroke-dasharray="8 5"/>
+    <g transform="translate(96, 206)">
+      <path d="M234 148H272L268 226C268 232 262 236 254 236H242C236 236 230 232 230 226Z" fill="#17202b"/>
+      <path d="M238 226H246M252 226H260" stroke="#e8d9b8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Mũi tên hiệu ứng dây chuyền: sửa vòi -> hỏng tai -->
+    <path d="M144 294C146 254 168 242 194 258" fill="none" stroke="#b42a22" stroke-width="2.6" stroke-dasharray="5 4" marker-end="url(#tb-arr-red)"/>
+
+    <!-- Đường dẫn & nhãn 3 mảnh (cỡ chữ >= 18, có nền đỡ) -->
+    <!-- Nhãn Tai -->
+    <line x1="242" y1="204" x2="242" y2="246" stroke="#b42a22" stroke-width="2"/>
+    <circle cx="242" cy="246" r="4" fill="#b42a22"/>
+    <g filter="url(#tb-pill-shadow)">
+      <rect x="148" y="168" width="210" height="36" rx="18" fill="#ffffff" stroke="#c9ced6" stroke-width="1.5"/>
+    </g>
+    <text x="253" y="192" text-anchor="middle" font-size="18" font-weight="700" fill="#17202b">Tai: như cái quạt</text>
+
+    <!-- Nhãn Vòi -->
+    <line x1="138" y1="426" x2="138" y2="462" stroke="#b42a22" stroke-width="2"/>
+    <circle cx="138" cy="426" r="4" fill="#b42a22"/>
+    <g filter="url(#tb-pill-shadow)">
+      <rect x="42" y="462" width="204" height="36" rx="18" fill="#ffffff" stroke="#c9ced6" stroke-width="1.5"/>
+    </g>
+    <text x="144" y="486" text-anchor="middle" font-size="18" font-weight="700" fill="#17202b">Vòi: như con đỉa</text>
+
+    <!-- Nhãn Chân -->
+    <line x1="351" y1="450" x2="351" y2="462" stroke="#b42a22" stroke-width="2"/>
+    <circle cx="351" cy="450" r="4" fill="#b42a22"/>
+    <g filter="url(#tb-pill-shadow)">
+      <rect x="268" y="462" width="222" height="36" rx="18" fill="#ffffff" stroke="#c9ced6" stroke-width="1.5"/>
+    </g>
+    <text x="379" y="486" text-anchor="middle" font-size="18" font-weight="700" fill="#17202b">Chân: như cột đình</text>
+
+    <!-- Thẻ cảnh báo chính bên trái -->
+    <g filter="url(#tb-pill-shadow)">
+      <rect x="46" y="534" width="440" height="52" rx="26" fill="#b42a22"/>
+    </g>
+    <text x="266" y="567" text-anchor="middle" font-size="20" font-weight="800" fill="#f4f2ee">Sửa vòi, hỏng tai — giật gấu vá vai</text>
+
+    <!-- ==================== BÊN PHẢI: ĐIỂM NHẤN TOÀN CẢNH HỆ THỐNG ==================== -->
+    <g filter="url(#tb-shadow)">
+      <rect x="524" y="34" width="640" height="572" rx="22" fill="url(#tb-ocean)"/>
+    </g>
+
+    <g clip-path="url(#tb-right-card)">
+      <!-- Lưới bản vẽ kiến trúc & vòng sáng hậu cảnh -->
+      <rect x="524" y="34" width="640" height="572" fill="url(#tb-grid)"/>
+      <circle cx="850" cy="315" r="245" fill="url(#tb-glow)"/>
+      <circle cx="850" cy="315" r="196" fill="none" stroke="#bfe3d6" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 8"/>
+      <circle cx="850" cy="315" r="256" fill="none" stroke="#bfe3d6" stroke-opacity="0.08" stroke-width="1.5"/>
+
+      <!-- Đế bóng nền dưới con voi -->
+      <ellipse cx="854" cy="466" rx="198" ry="20" fill="#0d1520" fill-opacity="0.55"/>
+
+      <!-- Con voi hoàn chỉnh (tỉ lệ lớn, có lớp phủ & chiều sâu) -->
+      <g transform="translate(656, 180) scale(1.2)">
+        <!-- Đuôi -->
+        <path d="M294 94C316 102 320 132 310 156" fill="none" stroke="#2b5d8a" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M310 156C306 164 314 168 318 162" fill="none" stroke="#bfe3d6" stroke-width="4" stroke-linecap="round"/>
+        <!-- Chân xa -->
+        <path d="M204 146H236L234 224C234 230 228 234 220 234H208C202 234 198 230 198 224Z" fill="#142940"/>
+        <path d="M120 148H152L150 224C150 230 144 234 136 234H124C118 234 114 230 114 224Z" fill="#142940"/>
+        <!-- Thân voi -->
+        <path d="M98 76C118 42 184 34 242 50C284 62 302 94 294 132C288 158 264 170 232 170H126C100 170 84 152 84 122Z" fill="url(#tb-ele-body)"/>
+        <!-- Viền sáng sống lưng -->
+        <path d="M122 54C164 42 222 44 264 62" fill="none" stroke="#bfe3d6" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+        <!-- Chân gần -->
+        <path d="M234 148H272L268 226C268 232 262 236 254 236H242C236 236 230 232 230 226Z" fill="#2b5d8a"/>
+        <path d="M138 150H176L172 226C172 232 166 236 158 236H146C140 236 134 232 134 226Z" fill="#2b5d8a"/>
+        <!-- Móng chân -->
+        <path d="M239 229H247M253 229H261M143 229H151M157 229H165" stroke="#e8d9b8" stroke-width="3" stroke-linecap="round"/>
+        <!-- Đầu voi -->
+        <path d="M52 104C50 66 78 44 114 48C144 52 162 78 158 112C154 142 130 156 100 152C72 148 54 132 52 104Z" fill="#2b5d8a"/>
+        <!-- Vòi voi -->
+        <path d="M62 110C30 118 18 154 26 188C32 210 54 214 64 202C72 192 64 178 52 182" fill="none" stroke="#2b5d8a" stroke-width="22" stroke-linecap="round"/>
+        <!-- Ngà voi màu cát sáng -->
+        <path d="M74 134C56 148 40 148 30 138" fill="none" stroke="#e8d9b8" stroke-width="7.5" stroke-linecap="round"/>
+        <!-- Tai voi lớn có khối -->
+        <path d="M126 56C156 48 182 70 178 106C174 134 150 148 128 138C114 132 110 108 114 82C116 68 120 58 126 56Z" fill="url(#tb-ele-ear)"/>
+        <path d="M134 74C152 72 164 88 160 110C156 124 144 130 132 124" fill="none" stroke="#1d7563" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+        <!-- Mắt voi -->
+        <circle cx="86" cy="92" r="4.5" fill="#f4f2ee"/>
+        <circle cx="85" cy="92" r="2" fill="#17202b"/>
+
+        <!-- Mạng lưới kiến trúc hệ thống kết nối toàn bộ các mảnh -->
+        <g fill="none" stroke="#bfe3d6" stroke-width="2.2" stroke-linecap="round" opacity="0.9">
+          <path d="M36 178 L86 108 L146 98 L216 108 L254 196"/>
+          <path d="M216 108 L156 196"/>
+          <path d="M146 98 L156 196" stroke-dasharray="4 4" opacity="0.65"/>
+          <path d="M216 108 L294 94" stroke-dasharray="4 4" opacity="0.65"/>
+        </g>
+        <!-- Các nút chịu tải và điểm liên kết -->
+        <g>
+          <circle cx="216" cy="108" r="14" fill="#bfe3d6" fill-opacity="0.22"/>
+          <circle cx="216" cy="108" r="7" fill="#e8d9b8" stroke="#17202b" stroke-width="2"/>
+          <circle cx="36" cy="178" r="5.5" fill="#f4f2ee" stroke="#1d7563" stroke-width="2"/>
+          <circle cx="146" cy="98" r="5.5" fill="#f4f2ee" stroke="#1d7563" stroke-width="2"/>
+          <circle cx="156" cy="196" r="5.5" fill="#f4f2ee" stroke="#1d7563" stroke-width="2"/>
+          <circle cx="254" cy="196" r="5.5" fill="#f4f2ee" stroke="#1d7563" stroke-width="2"/>
+        </g>
+      </g>
+
+      <!-- Dải chân chú thích trong thẻ tối -->
+      <rect x="524" y="502" width="640" height="104" fill="#111a24" fill-opacity="0.58"/>
+      <line x1="560" y1="502" x2="1128" y2="502" stroke="#bfe3d6" stroke-opacity="0.22" stroke-width="1.5"/>
+    </g>
+
+    <!-- Viền thẻ phải -->
+    <rect x="524" y="34" width="640" height="572" rx="22" fill="none" stroke="#3fa38a" stroke-opacity="0.55" stroke-width="2"/>
+
+    <!-- Chữ tiêu đề trong thẻ phải -->
+    <rect x="560" y="64" width="230" height="32" rx="16" fill="#3fa38a" fill-opacity="0.22"/>
+    <text x="675" y="86" text-anchor="middle" font-size="18" font-weight="700" fill="#bfe3d6">TƯ DUY KIẾN TRÚC</text>
+
+    <text x="560" y="134" font-size="30" font-weight="800" fill="#f4f2ee">Người hiểu hệ thống:</text>
+    <text x="560" y="168" font-size="28" font-weight="800" fill="#bfe3d6">thấy cả con voi</text>
+
+    <!-- Chú thích nhỏ cho các nút chính bên phải (không đè voi) -->
+    <rect x="854" y="176" width="152" height="32" rx="16" fill="#17202b" fill-opacity="0.82" stroke="#e8d9b8" stroke-width="1.5"/>
+    <text x="930" y="198" text-anchor="middle" font-size="18" font-weight="700" fill="#e8d9b8">trục chịu tải</text>
+    <line x1="924" y1="208" x2="916" y2="294" stroke="#e8d9b8" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+    <!-- Chữ chân thẻ phải -->
+    <text x="844" y="544" text-anchor="middle" font-size="19" font-weight="600" fill="#f4f2ee">Biết từng mảnh nối với nhau ra sao,</text>
+    <text x="844" y="574" text-anchor="middle" font-size="19" fill="#bfe3d6">dữ liệu chảy đi đâu, chỗ nào chịu tải, chỗ nào dễ gãy</text>
+  </g>
+</svg>

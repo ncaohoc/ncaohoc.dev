@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <clipPath id="tt-frame">
+      <rect width="1200" height="640" rx="24"/>
+    </clipPath>
+    <linearGradient id="tt-sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#f4f2ee"/>
+      <stop offset="65%" stop-color="#e9eef0"/>
+      <stop offset="100%" stop-color="#dce7e9"/>
+    </linearGradient>
+    <linearGradient id="tt-sand" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#e8d9b8"/>
+      <stop offset="100%" stop-color="#d4bf92"/>
+    </linearGradient>
+    <linearGradient id="tt-sea-deep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f3a5a"/>
+      <stop offset="55%" stop-color="#2b5d8a"/>
+      <stop offset="100%" stop-color="#1d7563"/>
+    </linearGradient>
+    <linearGradient id="tt-rock" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#2b4258"/>
+      <stop offset="55%" stop-color="#1f3a5a"/>
+      <stop offset="100%" stop-color="#17202b"/>
+    </linearGradient>
+    <linearGradient id="tt-roof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d7563"/>
+      <stop offset="100%" stop-color="#1f3a5a"/>
+    </linearGradient>
+    <radialGradient id="tt-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8d9b8" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#e8d9b8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#e8d9b8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="tt-shadow" x="-12%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#17202b" flood-opacity="0.18"/>
+    </filter>
+    <filter id="tt-pill-shadow" x="-10%" y="-16%" width="122%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17202b" flood-opacity="0.12"/>
+    </filter>
+    <marker id="tt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#b42a22"/>
+    </marker>
+
+    <!-- Thuyền mắc cạn kiểu biên tập -->
+    <g id="tt-boat">
+      <ellipse cx="4" cy="24" rx="46" ry="7" fill="#17202b" fill-opacity="0.18"/>
+      <!-- Cột buồm & cánh buồm rũ -->
+      <line x1="0" y1="0" x2="0" y2="-48" stroke="#5b6573" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2 -46 C18 -34 26 -20 34 -10 H2 Z" fill="#b42a22" fill-opacity="0.86"/>
+      <path d="M-2 -40 C-14 -30 -18 -20 -24 -12 H-2 Z" fill="#c9ced6" fill-opacity="0.9"/>
+      <!-- Thân thuyền -->
+      <path d="M-46 0 H46 L31 20 H-31 Z" fill="#ffffff" stroke="#17202b" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M-38 10 H38" stroke="#2b5d8a" stroke-width="2.2"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#tt-frame)">
+    <!-- Bầu trời & mặt trời dịu hậu cảnh -->
+    <rect width="1200" height="640" fill="url(#tt-sky)"/>
+    <circle cx="964" cy="192" r="176" fill="url(#tt-sun)"/>
+    <circle cx="964" cy="192" r="78" fill="#e8d9b8" fill-opacity="0.55"/>
+
+    <!-- Đường chân trời mờ & dải đất xa -->
+    <path d="M0 326 Q240 296 480 318 T920 302 L1200 288 V460 H0 Z" fill="#bfe3d6" fill-opacity="0.28"/>
+
+    <!-- Vài cánh chim biển nhỏ trên trời -->
+    <g fill="none" stroke="#5b6573" stroke-width="2" stroke-linecap="round" opacity="0.55">
+      <path d="M642 124 Q650 116 658 124 Q666 116 674 124"/>
+      <path d="M708 148 Q714 142 720 148 Q726 142 732 148"/>
+      <path d="M584 156 Q590 151 596 156 Q602 151 608 156"/>
+    </g>
+
+    <!-- Vạch mực nước cũ lúc sốt (nét đứt đỏ xuyên ngang cảnh) -->
+    <rect x="0" y="232" width="1200" height="86" fill="#b42a22" fill-opacity="0.04"/>
+    <line x1="0" y1="232" x2="1200" y2="232" stroke="#b42a22" stroke-width="2.6" stroke-dasharray="11 8"/>
+
+    <!-- Bãi cát thoải rộng khi nước rút -->
+    <path d="M0 492 Q320 456 680 412 L1200 364 V640 H0 Z" fill="url(#tt-sand)"/>
+    <!-- Vệt sóng cát ẩm -->
+    <path d="M210 510 Q420 478 690 442" fill="none" stroke="#c2aa79" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+    <path d="M320 538 Q520 508 740 482" fill="none" stroke="#c2aa79" stroke-width="2.2" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Biển đã rút về góc trái dưới (nhiều lớp sóng) -->
+    <path d="M0 470 Q92 454 186 474 T364 484 L412 640 H0 Z" fill="url(#tt-sea-deep)"/>
+    <path d="M0 498 Q108 482 214 504 T382 518 L412 640 H0 Z" fill="#17202b" fill-opacity="0.22"/>
+    <!-- Viền bọt sóng -->
+    <path d="M0 470 Q92 454 186 474 T364 484" fill="none" stroke="#f4f2ee" stroke-width="4" stroke-linecap="round"/>
+    <path d="M24 514 Q112 504 198 518" fill="none" stroke="#bfe3d6" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- ==================== NỀN ĐÁ & NGÔI NHÀ CÓ MÓNG (ĐIỂM NHẤN PHẢI) ==================== -->
+    <!-- Mỏm đá cắt lớp cho thấy nền móng cắm sâu -->
+    <path d="M756 498 L818 346 H1138 L1200 456 V640 H728 Z" fill="url(#tt-rock)"/>
+    <!-- Lớp địa tầng đá bên trong -->
+    <path d="M786 432 L1176 418 L1200 468 H760 Z" fill="#2b5d8a" fill-opacity="0.32"/>
+    <path d="M818 346 H1138 L1154 374 H804 Z" fill="#3fa38a" fill-opacity="0.28"/>
+
+    <!-- 3 trụ móng kiên cố cắm sâu vào lõi đá + thanh giằng kiến trúc -->
+    <g>
+      <rect x="872" y="346" width="24" height="122" rx="4" fill="#17202b" stroke="#3fa38a" stroke-width="2"/>
+      <rect x="954" y="346" width="24" height="122" rx="4" fill="#17202b" stroke="#3fa38a" stroke-width="2"/>
+      <rect x="1036" y="346" width="24" height="122" rx="4" fill="#17202b" stroke="#3fa38a" stroke-width="2"/>
+      <!-- Giằng chéo móng -->
+      <path d="M896 368 L954 432 M954 368 L896 432 M978 368 L1036 432 M1036 368 L978 432" stroke="#bfe3d6" stroke-width="2" stroke-opacity="0.6"/>
+      <!-- Bệ móng dưới sâu -->
+      <rect x="854" y="456" width="224" height="16" rx="6" fill="#3fa38a"/>
+    </g>
+
+    <!-- Ngôi nhà đứng vững trên nền đá -->
+    <g filter="url(#tt-shadow)">
+      <!-- Ống khói -->
+      <rect x="1028" y="138" width="22" height="46" rx="3" fill="#1f3a5a" stroke="#17202b" stroke-width="2.5"/>
+      <!-- Thân nhà -->
+      <rect x="862" y="198" width="208" height="148" rx="6" fill="#ffffff" stroke="#17202b" stroke-width="3"/>
+      <!-- Bóng mái hiên trên tường -->
+      <rect x="864" y="198" width="204" height="14" fill="#17202b" fill-opacity="0.1"/>
+      <!-- Mái nhà lớn vững chãi -->
+      <path d="M838 202 L966 116 L1094 202 Z" fill="url(#tt-roof)" stroke="#17202b" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Cửa sổ gác mái tròn -->
+      <circle cx="966" cy="166" r="14" fill="#e8d9b8" stroke="#17202b" stroke-width="2.4"/>
+      <line x1="966" y1="152" x2="966" y2="180" stroke="#17202b" stroke-width="1.8"/>
+      <line x1="952" y1="166" x2="980" y2="166" stroke="#17202b" stroke-width="1.8"/>
+      <!-- Cửa chính -->
+      <rect x="942" y="274" width="48" height="72" rx="5" fill="#17202b"/>
+      <circle cx="980" cy="312" r="3.5" fill="#e8d9b8"/>
+      <!-- Hai cửa sổ sáng đèn ấm áp -->
+      <rect x="884" y="228" width="40" height="38" rx="5" fill="#e8d9b8" stroke="#1f3a5a" stroke-width="2.4"/>
+      <line x1="904" y1="228" x2="904" y2="266" stroke="#1f3a5a" stroke-width="1.8"/>
+      <line x1="884" y1="247" x2="924" y2="247" stroke="#1f3a5a" stroke-width="1.8"/>
+
+      <rect x="1008" y="228" width="40" height="38" rx="5" fill="#e8d9b8" stroke="#1f3a5a" stroke-width="2.4"/>
+      <line x1="1028" y1="228" x2="1028" y2="266" stroke="#1f3a5a" stroke-width="1.8"/>
+      <line x1="1008" y1="247" x2="1048" y2="247" stroke="#1f3a5a" stroke-width="1.8"/>
+    </g>
+
+    <!-- ==================== CÁC THUYỀN MẮC CẠN TRÊN CÁT ==================== -->
+    <use href="#tt-boat" transform="translate(292, 444) rotate(-14)"/>
+    <use href="#tt-boat" transform="translate(456, 424) rotate(12)"/>
+    <use href="#tt-boat" transform="translate(604, 408) rotate(-10)"/>
+    <use href="#tt-boat" transform="translate(716, 396) rotate(15) scale(0.84)"/>
+
+    <!-- ==================== CHỮ & NHÃN CHÚ THÍCH (>= 18px) ==================== -->
+    <!-- Tiêu đề góc trái trên -->
+    <text x="52" y="64" font-size="32" font-weight="800" fill="#17202b">Khi thuỷ triều rút</text>
+    <text x="52" y="96" font-size="18" fill="#5b6573">Cơn sốt qua đi, chỉ những sản phẩm có nền móng mới đứng vững</text>
+
+    <!-- Nhãn mực nước lúc sốt & mũi tên nước rút -->
+    <g filter="url(#tt-pill-shadow)">
+      <rect x="52" y="182" width="194" height="36" rx="18" fill="#ffffff" stroke="#b42a22" stroke-width="1.8"/>
+    </g>
+    <text x="149" y="206" text-anchor="middle" font-size="18" font-weight="800" fill="#b42a22">Mực nước lúc sốt</text>
+
+    <path d="M114 246 V438" stroke="#b42a22" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#tt-arr)"/>
+    <rect x="128" y="324" width="144" height="34" rx="17" fill="#f4f2ee" fill-opacity="0.9" stroke="#c9ced6" stroke-width="1.4"/>
+    <text x="200" y="347" text-anchor="middle" font-size="18" font-weight="600" fill="#5b6573">thuỷ triều rút</text>
+
+    <!-- Nhãn cho thuyền mắc cạn -->
+    <g filter="url(#tt-pill-shadow)">
+      <rect x="308" y="286" width="174" height="38" rx="19" fill="#ffffff" stroke="#c9ced6" stroke-width="1.6"/>
+    </g>
+    <text x="395" y="311" text-anchor="middle" font-size="18" font-weight="700" fill="#17202b">App theo trend</text>
+    <line x1="358" y1="324" x2="306" y2="394" stroke="#5b6573" stroke-width="1.8" stroke-dasharray="4 4"/>
+    <line x1="428" y1="324" x2="452" y2="372" stroke="#5b6573" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+    <g filter="url(#tt-pill-shadow)">
+      <rect x="530" y="274" width="154" height="38" rx="19" fill="#ffffff" stroke="#c9ced6" stroke-width="1.6"/>
+    </g>
+    <text x="607" y="299" text-anchor="middle" font-size="18" font-weight="700" fill="#17202b">App làm vội</text>
+    <line x1="607" y1="312" x2="604" y2="358" stroke="#5b6573" stroke-width="1.8" stroke-dasharray="4 4"/>
+
+    <!-- Nhãn mực nước mới góc trái dưới -->
+    <rect x="48" y="556" width="166" height="38" rx="19" fill="#1d7563" stroke="#bfe3d6" stroke-width="1.6"/>
+    <text x="131" y="581" text-anchor="middle" font-size="18" font-weight="700" fill="#f4f2ee">Mực nước mới</text>
+
+    <!-- Chú thích trên bãi cát -->
+    <rect x="266" y="556" width="444" height="38" rx="19" fill="#f4f2ee" fill-opacity="0.88" stroke="#d4bf92" stroke-width="1.4"/>
+    <text x="488" y="581" text-anchor="middle" font-size="18" font-weight="600" fill="#5b6573">Sản phẩm theo phong trào mắc cạn trên cát</text>
+
+    <!-- Nhãn nền móng bên phải -->
+    <g filter="url(#tt-pill-shadow)">
+      <rect x="792" y="492" width="348" height="48" rx="14" fill="#17202b" stroke="#3fa38a" stroke-width="2"/>
+    </g>
+    <text x="966" y="523" text-anchor="middle" font-size="20" font-weight="800" fill="#f4f2ee">Nền móng: hiểu hệ thống</text>
+
+    <rect x="792" y="556" width="348" height="38" rx="19" fill="#f4f2ee" fill-opacity="0.94"/>
+    <text x="966" y="581" text-anchor="middle" font-size="18" font-weight="700" fill="#1d7563">Đứng vững cả lúc sốt lẫn lúc rút</text>
+  </g>
+</svg>
