@@ -15,8 +15,8 @@ const { src, title, aspect = '16 / 9', controls, cover } = Astro.props;
 // Tỉ lệ dạng số để tính bề rộng khung theo chiều cao màn hình
 const [aw, ah = 1] = aspect.split('/').map((n) => parseFloat(n));
 const ratio = aw / ah || 16 / 9;
-// Chỉ nhắc "nên chơi trên máy tính" khi game cần bàn phím
-const needsKeyboard = !controls || /bàn phím/i.test(controls);
+// Chỉ nhắc "nên chơi trên máy tính" khi game cần bàn phím mà không chơi được bằng cảm ứng
+const needsKeyboard = !controls || (/bàn phím/i.test(controls) && !/chạm|cảm ứng/i.test(controls));
 ---
 
 <section class="player" id="choi" style={`--ratio: ${ratio}`} aria-label={`Chơi ${title}`} data-player data-src={src} data-title={title}>

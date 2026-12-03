@@ -4,7 +4,7 @@ description: Game xe tăng bắn nhau thời Chiến tranh Lạnh, góc nhìn 2.
 date: 2026-11-27
 play: /games/buc-man-sat/index.html
 aspect: 16 / 9
-controls: Bàn phím và chuột
+controls: Bàn phím và chuột, hoặc cảm ứng
 stack: [Unity 6, URP, WebGL]
 tags: [Unity, Sprite stacking, Game]
 cover: ../../assets/uploads/buc-man-sat.png
@@ -27,6 +27,17 @@ Bảo vệ sở chỉ huy và tiêu diệt 20 xe tăng địch mỗi màn, kiể
 | Q / E, giữ chuột phải kéo | Xoay camera |
 | Lăn chuột | Phóng to / thu nhỏ |
 | Esc | Tạm dừng |
+
+### Trên điện thoại
+
+Xoay ngang máy, bấm **Toàn màn hình** cho dễ chơi.
+
+| Thao tác | Hành động |
+| --- | --- |
+| Kéo ở nửa trái màn chơi | Lái xe: xe quay về hướng kéo rồi chạy tới |
+| Kéo ở nửa phải màn chơi | Xoay tháp pháo; kéo ra ngoài vòng tròn trong để bắn |
+| Chạm ô đạn ở cạnh trái | Đổi đạn |
+| Nút II, ← →, + - ở cạnh phải | Tạm dừng, xoay camera, phóng to / thu nhỏ |
 
 Ở menu, bấm vào phe và xe muốn chơi, bấm lại vào xe đã chọn (hoặc nút **Bắt đầu**) để vào trận.
 
@@ -57,7 +68,7 @@ Thanh phía dưới màn hình cho biết loại đạn đang dùng, số viên 
 
 ## Luật chơi
 
-- Sở chỉ huy bị bắn trúng là thua.
+- Sở chỉ huy chịu được 4 phát, thanh máu nằm ngay trên nó. Trúng phát thứ 4 là thua. Hộp gia cố cũng sửa sở chỉ huy về đầy máu.
 - Gạch vỡ khi trúng đạn, thép chỉ vỡ khi trúng đạn xuyên, nước chặn xe nhưng đạn bay qua, rừng che khuất xe.
 - Xe địch nhấp nháy đỏ rơi ra hộp tiếp tế khi bị bắn trúng: nâng cấp pháo, khiên, không kích, gia cố sở chỉ huy, đóng băng địch, thêm mạng.
 - 4 màn thiết kế sẵn, sau đó là các màn sinh ngẫu nhiên khó dần.
