@@ -36,7 +36,7 @@ draft: true        # bỏ dòng này khi muốn đăng
 ---
 ```
 
-Dự án có thêm `status` (`Đang làm`, `Hoàn thành`, `Tạm dừng`), `stack`, `repo`, `link`, `download`, `order` (số nhỏ xếp trước) và `ogImage` (ảnh khi chia sẻ link, nên 1200×627, giống blog).
+Dự án có thêm `status` (`Đang làm`, `Hoàn thành`, `Tạm dừng`), `stack`, `repo`, `link`, `download`, `order` (số nhỏ xếp trước) và `ogImage` (ảnh khi chia sẻ link, giống blog, xem mục "Ảnh chia sẻ link").
 
 ### Bản cập nhật dự án
 
@@ -77,7 +77,7 @@ Bài về sở thích nằm trong `src/content/hobbies/`, frontmatter có thêm:
 category: Nhiếp ảnh      # hoặc Mô hình... mỗi chủ đề tự thành một mục
 gear: [OM-3, 12-45mm]    # máy, ống kính, kit...
 cover: ../../assets/uploads/anh-bia.jpg   # tuỳ chọn
-ogImage: ../../assets/uploads/og-bai.png  # tuỳ chọn, ảnh khi chia sẻ link (1200×627), bỏ trống thì dùng ảnh bìa
+ogImage: ../../assets/uploads/og-bai.png  # tuỳ chọn, ảnh khi chia sẻ link (1200×630), bỏ trống thì dùng ảnh tạo sẵn rồi tới ảnh bìa
 ```
 
 Ảnh dùng trong bài và ảnh bìa để trong `src/assets/uploads/`, ghi đường dẫn tương đối từ file bài: `../../assets/uploads/<tên-file>`.
@@ -104,6 +104,23 @@ cover: ../../assets/uploads/02-ben-xe-buyt.jpg  # tuỳ chọn, mặc định �
 - Tên file thành chú thích: `01-cau-thu-thiem.jpg` hiện là "cau thu thiem". Giữ tên gốc của máy (DSCF4410.jpg) thì không có chú thích.
 - Một album trộn nhiều máy cũng được, ghi `camera: X-T50, OM-3`.
 - Site tự nén và tạo nhiều cỡ ảnh khi build. Dù vậy nên xuất ảnh khoảng 2500–3000px cạnh dài trước khi tải lên, để repo không phình to và build nhanh hơn.
+
+## Ảnh chia sẻ link (og:image)
+
+Trang nào cũng có ảnh hiện khi chia sẻ lên Facebook, LinkedIn, Zalo... Ảnh tạo sẵn nằm trong `src/assets/og/`, mỗi trang một file theo đường dẫn: `/` là `home.png`, `/kien-thuc/git/` là `kien-thuc-git.png`.
+
+Thêm bài mới hay đổi tiêu đề thì tạo lại ảnh rồi commit:
+
+```bash
+npm run og              # tạo lại tất cả
+npm run og -- blog cv   # chỉ tạo vài ảnh
+```
+
+Lệnh này chạy `astro dev`, mở khuôn ảnh ở `/og/<tên>/` (`src/pages/og/[...key].astro`, chỉ có khi chạy dev) rồi chụp bằng Edge/Chrome. Nội dung từng thẻ nằm trong `src/lib/og-cards.ts`, chỉnh tay trang nào thì sửa trong `custom`. Xem trước khi chụp: `npm run dev` rồi mở http://localhost:4321/og/.
+
+Bài chưa có ảnh riêng thì dùng ảnh của mục chứa nó (vd. `kien-thuc.png`), cuối cùng là ảnh trang chủ. Muốn dùng ảnh tự làm thì điền `ogImage` trong frontmatter, ảnh đó được ưu tiên.
+
+Facebook và LinkedIn nhớ ảnh cũ một thời gian. Sau khi deploy, dán link vào [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) rồi bấm "Scrape Again", hoặc [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) để chúng lấy ảnh mới.
 
 ## Sửa CV
 

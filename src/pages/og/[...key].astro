@@ -1,0 +1,604 @@
+---
+// Khuôn ảnh chia sẻ link (og:image) 1200×630 cho từng trang. Chỉ có khi chạy dev, không vào bản build.
+// scripts/og-images.mjs mở /og/ để lấy danh sách khoá, rồi chụp /og/<khoá>/ ra src/assets/og/<khoá>.png.
+import Seal from '../../components/Seal.astro';
+import { SITE } from '../../site';
+import { buildCards } from '../../lib/og-cards';
+
+export async function getStaticPaths() {
+  // Bản build không có trang nào ở đây
+  if (import.meta.env.PROD) return [];
+  const cards = await buildCards();
+  return [{ params: { key: undefined } }, ...cards.map((c) => ({ params: { key: c.key } }))];
+}
+
+const cards = await buildCards();
+
+const key = Astro.params.key;
+const card = key ? cards.find((c) => c.key === key) : undefined;
+if (key && !card) return new Response('Không có khoá này', { status: 404 });
+
+// Cỡ chữ tiêu đề theo độ dài, để vừa tối đa 4 dòng
+const titleSize = (t: string) => (t.length <= 18 ? 84 : t.length <= 30 ? 68 : t.length <= 48 ? 58 : 50);
+// Tiêu đề dài thì mô tả chỉ còn 2 dòng, để không đè lên dòng tên tác giả
+const descLines = (t: string) => (t.length > 18 ? 2 : 3);
+
+// Tách tiêu đề để tô màu cụm nhấn
+const split = (t: string, a?: string) => {
+  const i = a ? t.indexOf(a) : -1;
+  return i < 0 ? [t, '', ''] : [t.slice(0, i), a!, t.slice(i + a!.length)];
+};
+
+// Lưới Game of Life: một con tàu lượn và vài dao động
+const LIFE = new Set(['1,2', '2,3', '3,1', '3,2', '3,3', '7,6', '7,7', '7,8', '11,2', '12,2', '11,3', '12,3', '13,4', '14,4', '13,5', '14,5', '4,8', '5,9', '6,9', '9,1', '10,1']);
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>OG {key ?? 'danh sách'}</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=block"
+    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E9%AB%98%E5%AD%B8&display=block" />
+  </head>
+  <body>
+    {
+      !card ? (
+        <main class="index">
+          <h1>Ảnh OG ({cards.length})</h1>
+          <script type="application/json" id="og-keys" set:html={JSON.stringify(cards.map((c) => c.key))} />
+          <ul>
+            {cards.map((c) => (
+              <li>
+                <a href={`/og/${c.key}/`}>{c.key}</a>
+              </li>
+            ))}
+          </ul>
+        </main>
+      ) : (
+        <div class:list={['card', { dark: card.dark }]}>
+          <div class="bar" />
+          <div class="dots" />
+          <section class="text">
+            <p class="kicker">{card.kicker}</p>
+            <h1 style={`font-size:${titleSize(card.title)}px`}>
+              {(() => {
+                const [a, b, c] = split(card.title, card.accent);
+                return (
+                  <>
+                    {a}
+                    {b && <em>{b}</em>}
+                    {c}
+                  </>
+                );
+              })()}
+            </h1>
+            <p class="desc" style={`-webkit-line-clamp:${descLines(card.title)}`}>{card.desc}</p>
+            <footer class="by">
+              <Seal id="og-by" size={68} />
+              <div>
+                <strong>{SITE.fullName}</strong>
+                <span>ncaohoc.dev</span>
+              </div>
+            </footer>
+          </section>
+
+          <section class:list={['visual', `v-${card.visual.kind}`]}>
+            {card.visual.kind === 'image' && (
+              <>
+                <img src={card.visual.src.src} alt="" style={card.visual.pos && `object-position:${card.visual.pos}`} />
+                {card.visual.note && (
+                  <div class="note">
+                    <strong>{card.visual.note[0]}</strong>
+                    <span>{card.visual.note[1]}</span>
+                  </div>
+                )}
+              </>
+            )}
+            {card.visual.kind === 'logo' && (
+              <div class="tile">
+                {card.visual.path ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={card.visual.path} />
+                  </svg>
+                ) : (
+                  <span class="letter">{card.visual.letter}</span>
+                )}
+                <p>{card.visual.stats}</p>
+              </div>
+            )}
+            {card.visual.kind === 'logos' && (
+              <div class="logos">
+                {card.visual.paths.map((p) => (
+                  <span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={p} />
+                    </svg>
+                  </span>
+                ))}
+              </div>
+            )}
+            {card.visual.kind === 'list' && (
+              <div class="list">
+                <p class="list-label">{card.visual.label}</p>
+                <ol>
+                  {card.visual.items.map((t, i) => (
+                    <li>
+                      <b>{String(i + 1).padStart(2, '0')}</b>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+            {card.visual.kind === 'stats' && (
+              <div class="stats">
+                {card.visual.items.map((s) => (
+                  <div>
+                    <b>{s.value}</b>
+                    <span>{s.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            {card.visual.kind === 'cycle' && (
+              <div class="cycle">
+                <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+                  <defs>
+                    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                      <path d="M0 0L10 5L0 10z" />
+                    </marker>
+                  </defs>
+                  <circle cx="200" cy="200" r="160" />
+                  <g marker-end="url(#arr)">
+                    <path d="M262 52A160 160 0 0 1 348 138" />
+                    <path d="M348 262A160 160 0 0 1 262 348" />
+                    <path d="M138 348A160 160 0 0 1 52 262" />
+                    <path d="M52 138A160 160 0 0 1 138 52" />
+                  </g>
+                </svg>
+                {card.visual.nodes.map((n, i) => (
+                  <span class={`node n${i}`}>{n}</span>
+                ))}
+                <div class="center">
+                  <strong>{card.visual.center[0]}</strong>
+                  <span>{card.visual.center[1]}</span>
+                </div>
+              </div>
+            )}
+            {card.visual.kind === 'life' && (
+              <div class="life">
+                {Array.from({ length: 16 * 11 }, (_, i) => (
+                  <i class:list={{ on: LIFE.has(`${i % 16},${Math.floor(i / 16)}`) }} />
+                ))}
+              </div>
+            )}
+            {card.visual.kind === 'seal' && (
+              <div class="big-seal">
+                <Seal id="og-big" size={card.dark ? 400 : 330} />
+                {card.visual.note && <p>{card.visual.note}</p>}
+              </div>
+            )}
+          </section>
+        </div>
+      )
+    }
+  </body>
+</html>
+
+<style is:global>
+  /* Ảnh chụp đứng riêng, không dùng global.css; màu lấy đúng bảng mệnh Thủy */
+  :root {
+    --paper: #edf2f6;
+    --surface: #f7fafc;
+    --ink: #0f1d2b;
+    --muted: #526171;
+    --rule: #cdd8e2;
+    --jade: #12709c;
+    --seal: #1a6fa3;
+    --seal-cut: #f4f8fb;
+    --seal-soft: rgb(26 111 163 / 0.1);
+    --font: 'Be Vietnam Pro', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  /* thanh công cụ dev của Astro không được lọt vào ảnh */
+  astro-dev-toolbar {
+    display: none !important;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+  }
+  .index {
+    padding: 2rem;
+    font-family: var(--mono);
+  }
+  .index li {
+    margin: 0.2rem 0;
+  }
+
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 560px 1fr;
+    gap: 40px;
+    padding: 0 0 0 80px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .card.dark {
+    --paper: #06121f;
+    --surface: #0c2036;
+    --ink: #e6eef5;
+    --muted: #8d9aa8;
+    --rule: #1c2e42;
+    --jade: #6fd0f7;
+    --seal: #5cc8ff;
+    --seal-cut: #06121f;
+    --seal-soft: rgb(92 200 255 / 0.14);
+    background: radial-gradient(circle at 78% 50%, #0c2a46 0, var(--paper) 60%);
+  }
+  .bar {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 10px;
+    background: var(--seal);
+  }
+  .dots {
+    position: absolute;
+    inset: 10px 0 0 600px;
+    background-image: radial-gradient(var(--rule) 1.6px, transparent 1.8px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(90deg, transparent, #000 30%);
+  }
+
+  .text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 60px 0 52px;
+  }
+  .kicker {
+    align-self: flex-start;
+    padding: 9px 20px;
+    border-radius: 999px;
+    background: var(--seal-soft);
+    color: var(--seal);
+    font: 700 19px/1.2 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin-top: 30px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-wrap: balance;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--seal);
+  }
+  .desc {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 26px;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .by {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .by div {
+    display: grid;
+    gap: 4px;
+  }
+  .by strong {
+    font-size: 23px;
+    font-weight: 700;
+  }
+  .by span {
+    color: var(--jade);
+    font: 600 20px var(--mono);
+  }
+
+  .visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 50px 60px 50px 0;
+  }
+
+  /* Ảnh chụp màn hình / ảnh thật */
+  .v-image {
+    padding: 58px 60px 58px 0;
+  }
+  .v-image img {
+    width: 100%;
+    height: 514px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 2px 6px rgb(23 32 43 / 0.08), 0 30px 60px -20px rgb(23 32 43 / 0.4);
+  }
+  .note {
+    position: absolute;
+    left: -60px;
+    bottom: 110px;
+    display: grid;
+    gap: 4px;
+    padding: 18px 24px;
+    border-radius: 16px;
+    background: var(--surface);
+    border-left: 6px solid var(--seal);
+    box-shadow: 0 20px 40px -14px rgb(23 32 43 / 0.4);
+  }
+  .note strong {
+    font-size: 23px;
+  }
+  .note span {
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  /* Logo chủ đề Kiến thức */
+  .tile {
+    display: grid;
+    justify-items: center;
+    gap: 34px;
+  }
+  .tile svg,
+  .tile .letter {
+    width: 300px;
+    height: 300px;
+    padding: 56px;
+    border-radius: 48px;
+    background: var(--surface);
+    fill: var(--seal);
+    box-shadow: 0 2px 6px rgb(23 32 43 / 0.06), 0 30px 60px -24px rgb(23 32 43 / 0.35);
+  }
+  .tile .letter {
+    display: grid;
+    place-items: center;
+    color: var(--seal);
+    font: 800 160px var(--mono);
+  }
+  .tile p {
+    color: var(--muted);
+    font: 600 22px var(--mono);
+  }
+
+  .logos {
+    display: grid;
+    grid-template-columns: repeat(3, 130px);
+    gap: 26px;
+  }
+  .logos span {
+    display: grid;
+    place-items: center;
+    width: 130px;
+    height: 130px;
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: 0 2px 4px rgb(23 32 43 / 0.05), 0 18px 36px -18px rgb(23 32 43 / 0.35);
+  }
+  .logos span:nth-child(even) {
+    transform: translateY(22px);
+  }
+  .logos svg {
+    width: 64px;
+    height: 64px;
+    fill: var(--seal);
+  }
+
+  /* Danh sách bài/dự án */
+  .list {
+    width: 100%;
+    padding: 34px 38px;
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 2px 6px rgb(23 32 43 / 0.06), 0 30px 60px -24px rgb(23 32 43 / 0.35);
+  }
+  .list-label {
+    color: var(--seal);
+    font: 700 18px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .list ol {
+    list-style: none;
+    padding: 0;
+    margin-top: 14px;
+  }
+  .list li {
+    display: flex;
+    gap: 22px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .list li:first-child {
+    border-top: 0;
+  }
+  .list b {
+    color: var(--seal);
+    font: 800 30px var(--mono);
+  }
+  .list span {
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* Số liệu CV */
+  .stats {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+  }
+  .stats div {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding: 22px 30px;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 2px 4px rgb(23 32 43 / 0.05), 0 18px 36px -18px rgb(23 32 43 / 0.3);
+  }
+  .stats b {
+    min-width: 92px;
+    color: var(--seal);
+    font: 800 54px var(--mono);
+  }
+  .stats span {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* Vòng xoáy (bài chia sẻ tri thức) */
+  .cycle {
+    position: relative;
+    flex: none;
+    width: 480px;
+    height: 480px;
+    scale: 0.9;
+  }
+  .ring {
+    position: absolute;
+    inset: 40px;
+    width: 400px;
+    height: 400px;
+    overflow: visible;
+  }
+  .ring circle {
+    fill: var(--seal-soft);
+    stroke: var(--rule);
+    stroke-width: 2;
+    stroke-dasharray: 3 9;
+  }
+  .ring g path {
+    fill: none;
+    stroke: var(--seal);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .ring marker path {
+    fill: var(--seal);
+  }
+  .node {
+    position: absolute;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-size: 23px;
+    font-weight: 700;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+  .n0 {
+    left: 240px;
+    top: 80px;
+    background: var(--jade);
+    color: var(--seal-cut);
+  }
+  .n1 {
+    left: 430px;
+    top: 240px;
+    background: var(--surface);
+    border: 2px solid var(--rule);
+  }
+  .n2 {
+    left: 240px;
+    top: 400px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .n3 {
+    left: 50px;
+    top: 240px;
+    background: var(--surface);
+    border: 2px solid var(--seal);
+    color: var(--seal);
+  }
+  .center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .center {
+    justify-items: center;
+  }
+  .center strong {
+    font-size: 26px;
+  }
+  .center span {
+    max-width: 150px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  /* Lưới Game of Life */
+  .life {
+    display: grid;
+    grid-template-columns: repeat(16, 30px);
+    gap: 4px;
+    padding: 24px;
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 2px 6px rgb(23 32 43 / 0.06), 0 30px 60px -24px rgb(23 32 43 / 0.35);
+  }
+  .life i {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: var(--paper);
+  }
+  .life i.on {
+    background: var(--seal);
+  }
+
+  .big-seal {
+    display: grid;
+    justify-items: center;
+    gap: 30px;
+  }
+  .big-seal .seal {
+    filter: drop-shadow(0 30px 40px rgb(23 32 43 / 0.25));
+  }
+  .big-seal p {
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font: 600 21px var(--mono);
+  }
+  .dark .big-seal .seal {
+    filter: drop-shadow(0 0 60px rgb(92 200 255 / 0.35));
+  }
+</style>

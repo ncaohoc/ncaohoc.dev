@@ -47,7 +47,7 @@ content:
         options:
           format: yyyy-MM-dd
       - name: ogImage
-        label: Ảnh chia sẻ (LinkedIn, Facebook), nên 1200×627
+        label: Ảnh chia sẻ (LinkedIn, Facebook), nên 1200×630. Bỏ trống thì dùng ảnh tạo sẵn
         type: image
       - name: tags
         label: Thẻ
@@ -173,7 +173,7 @@ content:
         type: boolean
         default: false
       - name: ogImage
-        label: Ảnh chia sẻ (Facebook, LinkedIn), nên 1200×627
+        label: Ảnh chia sẻ (Facebook, LinkedIn), nên 1200×630. Bỏ trống thì dùng ảnh tạo sẵn
         type: image
       - name: tags
         label: Thẻ
@@ -286,7 +286,7 @@ content:
         label: Ảnh bìa
         type: image
       - name: ogImage
-        label: Ảnh chia sẻ (Facebook, LinkedIn), nên 1200×627. Bỏ trống thì dùng ảnh bìa
+        label: Ảnh chia sẻ (Facebook, LinkedIn), nên 1200×630. Bỏ trống thì dùng ảnh tạo sẵn, rồi tới ảnh bìa
         type: image
       - name: tags
         label: Thẻ
@@ -362,7 +362,7 @@ content:
         label: Ảnh bìa (nền khung game trước khi bấm chơi)
         type: image
       - name: ogImage
-        label: Ảnh chia sẻ (Facebook, LinkedIn), nên 1200×627. Bỏ trống thì dùng ảnh bìa
+        label: Ảnh chia sẻ (Facebook, LinkedIn), nên 1200×630. Bỏ trống thì dùng ảnh tạo sẵn, rồi tới ảnh bìa
         type: image
       - name: tags
         label: Thẻ
