@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <clipPath id="cm-frame">
+      <rect width="1200" height="660" rx="24"/>
+    </clipPath>
+    <linearGradient id="cm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f2ee"/>
+      <stop offset="100%" stop-color="#e9eef0"/>
+    </linearGradient>
+    <linearGradient id="cm-area" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3fa38a" stop-opacity="0.22"/>
+      <stop offset="32%" stop-color="#b42a22" stop-opacity="0.16"/>
+      <stop offset="68%" stop-color="#1f3a5a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1d7563" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="cm-zone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b42a22" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#e8d9b8" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="cm-ai-card" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#17202b"/>
+      <stop offset="100%" stop-color="#1f3a5a"/>
+    </linearGradient>
+    <linearGradient id="cm-curve" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d7563"/>
+      <stop offset="30%" stop-color="#b42a22"/>
+      <stop offset="70%" stop-color="#17202b"/>
+      <stop offset="100%" stop-color="#1d7563"/>
+    </linearGradient>
+    <pattern id="cm-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#5b6573" fill-opacity="0.15"/>
+    </pattern>
+    <pattern id="cm-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#b42a22" stroke-opacity="0.09" stroke-width="1.5"/>
+    </pattern>
+    <filter id="cm-shadow" x="-10%" y="-12%" width="122%" height="134%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#17202b" flood-opacity="0.12"/>
+    </filter>
+    <filter id="cm-node-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17202b" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#cm-frame)">
+    <!-- Nền giấy & lưới chấm -->
+    <rect width="1200" height="660" fill="url(#cm-bg)"/>
+    <rect width="1200" height="450" fill="url(#cm-dots)"/>
+
+    <!-- Đường ngang chia tầng biểu đồ mờ -->
+    <g stroke="#c9ced6" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.75">
+      <line x1="48" y1="200" x2="1152" y2="200"/>
+      <line x1="48" y1="280" x2="1152" y2="280"/>
+      <line x1="48" y1="360" x2="1152" y2="360"/>
+    </g>
+
+    <!-- Tiêu đề -->
+    <text x="48" y="60" font-size="30" font-weight="800" fill="#17202b">Đường đi 5 bước của một cuộc cách mạng</text>
+    <text x="48" y="90" font-size="18" fill="#5b6573">Lần nào cũng có một khoảng trũng kéo dài trước khi xã hội lập thế cân bằng mới</text>
+
+    <!-- ==================== ĐIỂM NHẤN: VÙNG BƯỚC 2–3 CỦA AI ==================== -->
+    <rect x="292" y="182" width="388" height="248" rx="20" fill="url(#cm-zone)"/>
+    <rect x="292" y="182" width="388" height="248" rx="20" fill="url(#cm-hatch)"/>
+    <rect x="292" y="182" width="388" height="248" rx="20" fill="none" stroke="#b42a22" stroke-width="2.2" stroke-dasharray="8 6"/>
+
+    <!-- Vùng bóng địa hình bên dưới đường cong -->
+    <path d="M56 266 C94 236 112 206 144 206 C224 206 292 254 372 286 C452 318 522 330 600 338 C680 346 752 362 830 350 C920 336 984 196 1062 196 C1102 196 1128 190 1152 184 V430 H56 Z" fill="url(#cm-area)"/>
+
+    <!-- Đường cong 5 bước có chiều sâu -->
+    <path d="M56 266 C94 236 112 206 144 206 C224 206 292 254 372 286 C452 318 522 330 600 338 C680 346 752 362 830 350 C920 336 984 196 1062 196 C1102 196 1128 190 1152 184" fill="none" stroke="#17202b" stroke-opacity="0.14" stroke-width="11" stroke-linecap="round" transform="translate(0, 6)"/>
+    <path d="M56 266 C94 236 112 206 144 206 C224 206 292 254 372 286 C452 318 522 330 600 338 C680 346 752 362 830 350 C920 336 984 196 1062 196 C1102 196 1128 190 1152 184" fill="none" stroke="url(#cm-curve)" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- 5 điểm mốc trên đường cong -->
+    <g filter="url(#cm-node-shadow)" text-anchor="middle" font-size="20" font-weight="800" fill="#f4f2ee">
+      <!-- Bước 1 -->
+      <circle cx="144" cy="206" r="23" fill="#1d7563" stroke="#f4f2ee" stroke-width="3"/>
+      <text x="144" y="213">1</text>
+
+      <!-- Bước 2 (có vòng sáng cảnh báo) -->
+      <circle cx="372" cy="286" r="32" fill="#b42a22" fill-opacity="0.16"/>
+      <circle cx="372" cy="286" r="23" fill="#b42a22" stroke="#f4f2ee" stroke-width="3"/>
+      <text x="372" y="293">2</text>
+
+      <!-- Bước 3 (có vòng sáng cảnh báo) -->
+      <circle cx="600" cy="338" r="32" fill="#b42a22" fill-opacity="0.16"/>
+      <circle cx="600" cy="338" r="23" fill="#b42a22" stroke="#f4f2ee" stroke-width="3"/>
+      <text x="600" y="345">3</text>
+
+      <!-- Bước 4 -->
+      <circle cx="830" cy="350" r="23" fill="#17202b" stroke="#f4f2ee" stroke-width="3"/>
+      <text x="830" y="357">4</text>
+
+      <!-- Bước 5 -->
+      <circle cx="1062" cy="196" r="23" fill="#1d7563" stroke="#f4f2ee" stroke-width="3"/>
+      <text x="1062" y="203">5</text>
+    </g>
+
+    <!-- Nhãn cho 5 bước (tối thiểu 18px, tránh đường cong và các nút) -->
+    <g text-anchor="middle" font-size="18" font-weight="700" fill="#17202b">
+      <text x="144" y="142">Năng suất</text>
+      <text x="144" y="166">tăng vọt</text>
+
+      <text x="372" y="242" fill="#b42a22">Mất sinh kế</text>
+
+      <text x="600" y="272" fill="#b42a22">Thành quả</text>
+      <text x="600" y="296" fill="#b42a22">dồn về số ít</text>
+
+      <text x="830" y="286">Hỗn loạn,</text>
+      <text x="830" y="310">bất mãn</text>
+
+      <text x="1062" y="132" fill="#1d7563">Luật chơi mới,</text>
+      <text x="1062" y="156" fill="#1d7563">cân bằng mới</text>
+    </g>
+
+    <!-- Thẻ nổi bật đánh dấu vị trí của AI -->
+    <g filter="url(#cm-shadow)">
+      <rect x="356" y="382" width="260" height="38" rx="19" fill="#b42a22"/>
+    </g>
+    <text x="486" y="407" text-anchor="middle" font-size="18" font-weight="800" fill="#f4f2ee">AI: ta đang ở bước 2–3</text>
+
+    <!-- Dải ngăn cách chuyển xuống 4 cuộc cách mạng -->
+    <rect x="0" y="448" width="1200" height="212" fill="#e9eef0" fill-opacity="0.72"/>
+    <line x1="48" y1="448" x2="1152" y2="448" stroke="#c9ced6" stroke-width="1.8"/>
+
+    <!-- ==================== 4 THẺ CUỘC CÁCH MẠNG ==================== -->
+    <!-- Thẻ 1: Nông nghiệp -->
+    <g filter="url(#cm-shadow)">
+      <rect x="48" y="474" width="258" height="148" rx="16" fill="#ffffff" stroke="#c9ced6" stroke-width="1.5"/>
+    </g>
+    <circle cx="84" cy="508" r="16" fill="#bfe3d6" fill-opacity="0.55"/>
+    <path d="M84 518V499M84 511L78 505M84 507L90 501" stroke="#1d7563" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="110" y="515" font-size="20" font-weight="800" fill="#17202b">Nông nghiệp</text>
+    <!-- Thanh 5 chấm tiến trình -->
+    <g>
+      <line x1="78" y1="554" x2="276" y2="554" stroke="#bfe3d6" stroke-width="3"/>
+      <circle cx="78" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="127" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="177" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="226" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="276" cy="554" r="6" fill="#1d7563"/>
+    </g>
+    <text x="177" y="596" text-anchor="middle" font-size="18" fill="#5b6573">Đã qua đủ 5 bước</text>
+
+    <!-- Thẻ 2: Công nghiệp -->
+    <g filter="url(#cm-shadow)">
+      <rect x="330" y="474" width="258" height="148" rx="16" fill="#ffffff" stroke="#c9ced6" stroke-width="1.5"/>
+    </g>
+    <circle cx="366" cy="508" r="16" fill="#bfe3d6" fill-opacity="0.55"/>
+    <circle cx="366" cy="508" r="7" fill="none" stroke="#1f3a5a" stroke-width="2.6"/>
+    <path d="M366 497V500M366 516V519M355 508H358M374 508H377" stroke="#1f3a5a" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="392" y="515" font-size="20" font-weight="800" fill="#17202b">Công nghiệp</text>
+    <g>
+      <line x1="360" y1="554" x2="558" y2="554" stroke="#bfe3d6" stroke-width="3"/>
+      <circle cx="360" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="409" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="459" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="508" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="558" cy="554" r="6" fill="#1d7563"/>
+    </g>
+    <text x="459" y="596" text-anchor="middle" font-size="18" fill="#5b6573">Đã qua đủ 5 bước</text>
+
+    <!-- Thẻ 3: Máy tính & Internet -->
+    <g filter="url(#cm-shadow)">
+      <rect x="612" y="474" width="258" height="148" rx="16" fill="#ffffff" stroke="#c9ced6" stroke-width="1.5"/>
+    </g>
+    <circle cx="638" cy="508" r="14" fill="#bfe3d6" fill-opacity="0.55"/>
+    <rect x="631" y="502" width="14" height="10" rx="2" fill="none" stroke="#2b5d8a" stroke-width="2.2"/>
+    <line x1="635" y1="515" x2="641" y2="515" stroke="#2b5d8a" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="658" y="515" font-size="18" font-weight="800" fill="#17202b">Máy tính &amp; Internet</text>
+    <g>
+      <line x1="642" y1="554" x2="840" y2="554" stroke="#bfe3d6" stroke-width="3"/>
+      <circle cx="642" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="691" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="741" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="790" cy="554" r="6" fill="#1d7563"/>
+      <circle cx="840" cy="554" r="6" fill="#1d7563"/>
+    </g>
+    <text x="741" y="596" text-anchor="middle" font-size="18" fill="#5b6573">Đã qua đủ 5 bước</text>
+
+    <!-- Thẻ 4 (Nổi bật): AI -->
+    <g filter="url(#cm-shadow)">
+      <rect x="894" y="474" width="258" height="148" rx="16" fill="url(#cm-ai-card)" stroke="#b42a22" stroke-width="2.5"/>
+    </g>
+    <circle cx="930" cy="508" r="16" fill="#b42a22"/>
+    <path d="M930 499L933 505L939 508L933 511L930 517L927 511L921 508L927 505Z" fill="#f4f2ee"/>
+    <text x="956" y="515" font-size="22" font-weight="800" fill="#f4f2ee">AI</text>
+    <!-- Thanh 5 chấm của AI: bước 1 xong, bước 2-3 đang đỏ, 4-5 chưa tới -->
+    <g>
+      <line x1="924" y1="554" x2="1122" y2="554" stroke="#5b6573" stroke-width="3" stroke-dasharray="4 4"/>
+      <line x1="924" y1="554" x2="1023" y2="554" stroke="#b42a22" stroke-width="3.5"/>
+      <circle cx="924" cy="554" r="6" fill="#3fa38a"/>
+      <circle cx="973" cy="554" r="7.5" fill="#b42a22" stroke="#f4f2ee" stroke-width="2"/>
+      <circle cx="1023" cy="554" r="7.5" fill="#b42a22" stroke="#f4f2ee" stroke-width="2"/>
+      <circle cx="1072" cy="554" r="5.5" fill="#17202b" stroke="#c9ced6" stroke-width="2"/>
+      <circle cx="1122" cy="554" r="5.5" fill="#17202b" stroke="#c9ced6" stroke-width="2"/>
+    </g>
+    <text x="1023" y="596" text-anchor="middle" font-size="18" font-weight="700" fill="#e8d9b8">Ta đang ở bước 2–3</text>
+  </g>
+</svg>

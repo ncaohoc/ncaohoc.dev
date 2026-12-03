@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <clipPath id="ch-frame">
+      <rect width="1200" height="640" rx="24"/>
+    </clipPath>
+    <linearGradient id="ch-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f2ee"/>
+      <stop offset="100%" stop-color="#e9eef0"/>
+    </linearGradient>
+    <linearGradient id="ch-plaza" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d9b8" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#d4bf92" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="ch-shop" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#17202b"/>
+      <stop offset="60%" stop-color="#1f3a5a"/>
+      <stop offset="100%" stop-color="#16293d"/>
+    </linearGradient>
+    <linearGradient id="ch-flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4bf92"/>
+      <stop offset="55%" stop-color="#b42a22"/>
+      <stop offset="100%" stop-color="#b42a22"/>
+    </linearGradient>
+    <radialGradient id="ch-shop-glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#3fa38a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1f3a5a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ch-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#5b6573" fill-opacity="0.16"/>
+    </pattern>
+    <filter id="ch-shadow" x="-10%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#17202b" flood-opacity="0.18"/>
+    </filter>
+    <filter id="ch-stall-shadow" x="-10%" y="-10%" width="122%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#17202b" flood-opacity="0.1"/>
+    </filter>
+    <marker id="ch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#b42a22"/>
+    </marker>
+
+    <!-- Quầy App giống nhau (kích thước 116x96) -->
+    <g id="ch-stall">
+      <ellipse cx="58" cy="95" rx="54" ry="5" fill="#17202b" fill-opacity="0.12"/>
+      <rect x="4" y="24" width="108" height="68" rx="8" fill="#ffffff" stroke="#c9ced6" stroke-width="1.8"/>
+      <!-- Mái che kẻ sọc -->
+      <path d="M0 28L9 6H107L116 28Z" fill="#2b5d8a"/>
+      <path d="M22 6H40L36 28H16Z" fill="#e9eef0" fill-opacity="0.85"/>
+      <path d="M58 6H76L78 28H58Z" fill="#e9eef0" fill-opacity="0.85"/>
+      <path d="M94 6H107L116 28H98Z" fill="#1f3a5a" fill-opacity="0.5"/>
+      <!-- Biển hiệu App giống hệt nhau -->
+      <rect x="20" y="34" width="76" height="28" rx="6" fill="#f4f2ee" stroke="#c9ced6" stroke-width="1.2"/>
+      <text x="58" y="54" text-anchor="middle" font-size="18" font-weight="800" fill="#17202b">App</text>
+      <!-- Quầy trống -->
+      <rect x="10" y="70" width="96" height="14" rx="4" fill="#e8d9b8"/>
+      <line x1="16" y1="77" x2="100" y2="77" stroke="#d4bf92" stroke-width="2"/>
+    </g>
+
+    <!-- Quầy App xa hơn (hậu cảnh) -->
+    <g id="ch-stall-far" opacity="0.62">
+      <rect x="4" y="18" width="92" height="50" rx="6" fill="#ffffff" stroke="#c9ced6" stroke-width="1.4"/>
+      <path d="M0 22L8 4H92L100 22Z" fill="#5b6573"/>
+      <path d="M24 4H42L38 22H18Z" fill="#e9eef0" fill-opacity="0.7"/>
+      <path d="M60 4H78L80 22H60Z" fill="#e9eef0" fill-opacity="0.7"/>
+      <rect x="22" y="28" width="56" height="20" rx="4" fill="#f4f2ee"/>
+      <rect x="12" y="54" width="76" height="9" rx="3" fill="#c9ced6"/>
+    </g>
+
+    <!-- Người mua lác đác -->
+    <g id="ch-buyer">
+      <ellipse cx="0" cy="36" rx="18" ry="5" fill="#17202b" fill-opacity="0.16"/>
+      <path d="M-8 14L-10 34M8 14L10 34" stroke="#17202b" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M-15 16C-16 -6 16 -6 15 16Z" fill="#1d7563"/>
+      <circle cx="0" cy="-14" r="10.5" fill="#17202b"/>
+      <path d="M-9 -16C-6 -24 6 -24 9 -16" fill="none" stroke="#3fa38a" stroke-width="2" opacity="0.6"/>
+    </g>
+  </defs>
+
+  <g clip-path="url(#ch-frame)">
+    <!-- Nền giấy & lưới chấm -->
+    <rect width="1200" height="640" fill="url(#ch-bg)"/>
+    <rect width="840" height="640" fill="url(#ch-dots)"/>
+
+    <!-- Nền khu chợ & lối đi cát -->
+    <path d="M36 410 Q380 392 746 414 L732 590 H36 Z" fill="url(#ch-plaza)"/>
+    <line x1="48" y1="418" x2="730" y2="418" stroke="#d4bf92" stroke-width="1.5" stroke-dasharray="8 8"/>
+
+    <!-- Tiêu đề góc trái trên -->
+    <text x="48" y="64" font-size="32" font-weight="800" fill="#17202b">Vạn người bán, trăm người mua</text>
+    <text x="48" y="96" font-size="18" fill="#5b6573">Hàng nghìn sản phẩm giống nhau mọc lên, nhưng người mua không tăng theo</text>
+
+    <!-- Hậu cảnh: hàng quầy App xa tít -->
+    <g>
+      <use href="#ch-stall-far" x="62" y="122"/>
+      <use href="#ch-stall-far" x="174" y="122"/>
+      <use href="#ch-stall-far" x="286" y="122"/>
+      <use href="#ch-stall-far" x="398" y="122"/>
+      <use href="#ch-stall-far" x="510" y="122"/>
+      <use href="#ch-stall-far" x="622" y="122"/>
+    </g>
+
+    <!-- Trung cảnh hàng 1: 5 quầy App giống nhau -->
+    <g filter="url(#ch-stall-shadow)">
+      <use href="#ch-stall" x="48" y="188"/>
+      <use href="#ch-stall" x="182" y="188"/>
+      <use href="#ch-stall" x="316" y="188"/>
+      <use href="#ch-stall" x="450" y="188"/>
+      <use href="#ch-stall" x="584" y="188"/>
+    </g>
+
+    <!-- Trung cảnh hàng 2: 5 quầy App giống nhau -->
+    <g filter="url(#ch-stall-shadow)">
+      <use href="#ch-stall" x="48" y="302"/>
+      <use href="#ch-stall" x="182" y="302"/>
+      <use href="#ch-stall" x="316" y="302"/>
+      <use href="#ch-stall" x="450" y="302"/>
+      <use href="#ch-stall" x="584" y="302"/>
+    </g>
+
+    <!-- Tiền cảnh: lối đi thưa thớt chỉ 3 người mua -->
+    <g>
+      <use href="#ch-buyer" x="188" y="482"/>
+      <use href="#ch-buyer" x="386" y="492"/>
+      <use href="#ch-buyer" x="568" y="476"/>
+      <!-- Bong bóng phân vân nhỏ của người mua giữa -->
+      <rect x="404" y="444" width="38" height="30" rx="12" fill="#ffffff" stroke="#c9ced6" stroke-width="1.5"/>
+      <text x="423" y="466" text-anchor="middle" font-size="18" font-weight="800" fill="#5b6573">?</text>
+    </g>
+
+    <!-- Nhãn chú thích lối đi -->
+    <rect x="92" y="544" width="596" height="40" rx="20" fill="#ffffff" fill-opacity="0.88" stroke="#c9ced6" stroke-width="1.4"/>
+    <text x="390" y="570" text-anchor="middle" font-size="18" font-weight="600" fill="#5b6573">Vài người mua lác đác giữa rừng quầy hàng giống nhau</text>
+
+    <!-- Dòng tiền chảy từ các quầy App về Quầy bán xẻng -->
+    <g fill="none" stroke="url(#ch-flow)" stroke-linecap="round">
+      <path d="M712 162 C768 162 778 214 832 232" stroke-width="3.2" stroke-dasharray="7 5" marker-end="url(#ch-arr)"/>
+      <path d="M708 238 C764 238 784 268 832 274" stroke-width="4.5" marker-end="url(#ch-arr)"/>
+      <path d="M708 352 C764 352 784 328 832 322" stroke-width="4.5" marker-end="url(#ch-arr)"/>
+    </g>
+
+    <!-- Đồng xu $ dọc theo dòng tiền -->
+    <g text-anchor="middle" font-size="18" font-weight="800">
+      <circle cx="772" cy="196" r="15" fill="#b42a22" stroke="#f4f2ee" stroke-width="2"/>
+      <text x="772" y="202" fill="#f4f2ee">$</text>
+      <circle cx="772" cy="256" r="16" fill="#b42a22" stroke="#f4f2ee" stroke-width="2"/>
+      <text x="772" y="262" fill="#f4f2ee">$</text>
+      <circle cx="772" cy="340" r="16" fill="#b42a22" stroke="#f4f2ee" stroke-width="2"/>
+      <text x="772" y="346" fill="#f4f2ee">$</text>
+    </g>
+
+    <!-- Nhãn "tiền chảy về" -->
+    <rect x="702" y="114" width="144" height="34" rx="17" fill="#ffffff" stroke="#b42a22" stroke-width="1.8"/>
+    <text x="774" y="137" text-anchor="middle" font-size="18" font-weight="800" fill="#b42a22">tiền chảy về</text>
+
+    <!-- ==================== ĐIỂM NHẤN PHẢI: QUẦY BÁN XẺNG ==================== -->
+    <g filter="url(#ch-shadow)">
+      <rect x="846" y="42" width="314" height="556" rx="22" fill="url(#ch-shop)"/>
+    </g>
+    <rect x="846" y="42" width="314" height="556" rx="22" fill="url(#ch-shop-glow)"/>
+    <rect x="846" y="42" width="314" height="556" rx="22" fill="none" stroke="#3fa38a" stroke-opacity="0.5" stroke-width="2"/>
+
+    <!-- Mái hiên nổi bật của Quầy bán xẻng -->
+    <path d="M846 64C846 52 856 42 868 42H1138C1150 42 1160 52 1160 64V112H846Z" fill="#b42a22"/>
+    <text x="1003" y="88" text-anchor="middle" font-size="24" font-weight="800" fill="#f4f2ee">QUẦY BÁN XẺNG</text>
+
+    <!-- Huy hiệu cái xẻng lớn ở trung tâm trên -->
+    <circle cx="1003" cy="196" r="56" fill="#142334" stroke="#3fa38a" stroke-width="2.5"/>
+    <circle cx="1003" cy="196" r="46" fill="none" stroke="#bfe3d6" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <!-- Cái xẻng nghiêng kiểu minh hoạ biên tập -->
+    <g transform="translate(1003, 196) rotate(32)">
+      <!-- Tay cầm chữ D -->
+      <path d="M-12 -36H12V-24H-12Z" fill="none" stroke="#e8d9b8" stroke-width="4" stroke-linejoin="round"/>
+      <!-- Cán xẻng -->
+      <line x1="0" y1="-24" x2="0" y2="12" stroke="#e8d9b8" stroke-width="5" stroke-linecap="round"/>
+      <!-- Lưỡi xẻng -->
+      <path d="M-16 10H16L13 34C12 41 -12 41 -13 34Z" fill="#3fa38a" stroke="#bfe3d6" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="0" y1="12" x2="0" y2="28" stroke="#17202b" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- 3 thẻ dịch vụ hạ tầng bán xẻng -->
+    <!-- Thẻ 1: Mô hình AI -->
+    <rect x="872" y="274" width="262" height="58" rx="14" fill="#ffffff" fill-opacity="0.09" stroke="#bfe3d6" stroke-opacity="0.28" stroke-width="1.4"/>
+    <circle cx="904" cy="303" r="14" fill="#1d7563"/>
+    <circle cx="900" cy="299" r="2.6" fill="#f4f2ee"/>
+    <circle cx="909" cy="299" r="2.6" fill="#f4f2ee"/>
+    <circle cx="904" cy="308" r="2.6" fill="#f4f2ee"/>
+    <path d="M900 299L909 299L904 308Z" fill="none" stroke="#bfe3d6" stroke-width="1.4"/>
+    <text x="932" y="310" font-size="20" font-weight="700" fill="#f4f2ee">Mô hình AI</text>
+
+    <!-- Thẻ 2: Chip -->
+    <rect x="872" y="346" width="262" height="58" rx="14" fill="#ffffff" fill-opacity="0.09" stroke="#bfe3d6" stroke-opacity="0.28" stroke-width="1.4"/>
+    <circle cx="904" cy="375" r="14" fill="#2b5d8a"/>
+    <rect x="897" y="368" width="14" height="14" rx="2" fill="none" stroke="#e8d9b8" stroke-width="2"/>
+    <rect x="901" y="372" width="6" height="6" fill="#e8d9b8"/>
+    <text x="932" y="382" font-size="20" font-weight="700" fill="#f4f2ee">Chip tính toán</text>
+
+    <!-- Thẻ 3: Đám mây -->
+    <rect x="872" y="418" width="262" height="58" rx="14" fill="#ffffff" fill-opacity="0.09" stroke="#bfe3d6" stroke-opacity="0.28" stroke-width="1.4"/>
+    <circle cx="904" cy="447" r="14" fill="#1d7563"/>
+    <path d="M895 452H913C915 452 916 450 916 448C916 446 914 445 912 445C911 441 907 439 903 440C900 441 898 443 898 446C896 446 894 448 894 450C894 451 894.5 452 895 452Z" fill="#bfe3d6"/>
+    <text x="932" y="454" font-size="20" font-weight="700" fill="#f4f2ee">Đám mây</text>
+
+    <!-- Chân thẻ Quầy bán xẻng -->
+    <line x1="876" y1="504" x2="1130" y2="504" stroke="#bfe3d6" stroke-opacity="0.25" stroke-width="1.5"/>
+    <text x="1003" y="538" text-anchor="middle" font-size="18" font-weight="600" fill="#e8d9b8">Thu tiền đều đặn dù app</text>
+    <text x="1003" y="566" text-anchor="middle" font-size="18" font-weight="600" fill="#bfe3d6">có ai dùng hay không</text>
+  </g>
+</svg>

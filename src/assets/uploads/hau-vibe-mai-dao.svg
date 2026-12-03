@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <clipPath id="md-frame">
+      <rect width="1200" height="650" rx="24"/>
+    </clipPath>
+    <clipPath id="md-scene">
+      <rect x="36" y="114" width="1128" height="504" rx="22"/>
+    </clipPath>
+    <linearGradient id="md-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f2ee"/>
+      <stop offset="100%" stop-color="#e9eef0"/>
+    </linearGradient>
+    <linearGradient id="md-sky" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#17202b"/>
+      <stop offset="52%" stop-color="#1f3a5a"/>
+      <stop offset="82%" stop-color="#2b5d8a"/>
+      <stop offset="100%" stop-color="#4e595e"/>
+    </linearGradient>
+    <linearGradient id="md-dusk-band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8d9b8" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#d4bf92" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e8d9b8" stop-opacity="0.46"/>
+    </linearGradient>
+    <linearGradient id="md-ground" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#1d3549"/>
+      <stop offset="55%" stop-color="#17202b"/>
+      <stop offset="100%" stop-color="#111821"/>
+    </linearGradient>
+    <linearGradient id="md-fire" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#b42a22"/>
+      <stop offset="55%" stop-color="#d47238"/>
+      <stop offset="100%" stop-color="#e8d9b8"/>
+    </linearGradient>
+    <radialGradient id="md-fire-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8d9b8" stop-opacity="0.58"/>
+      <stop offset="42%" stop-color="#b42a22" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#1f3a5a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="md-spark-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#bfe3d6" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#3fa38a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="md-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#5b6573" fill-opacity="0.16"/>
+    </pattern>
+    <filter id="md-shadow" x="-8%" y="-8%" width="118%" height="122%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#17202b" flood-opacity="0.18"/>
+    </filter>
+    <filter id="md-card-shadow" x="-10%" y="-14%" width="122%" height="136%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0d141d" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#md-frame)">
+    <!-- Nền giấy chính & lưới chấm -->
+    <rect width="1200" height="650" fill="url(#md-bg)"/>
+    <rect width="1200" height="650" fill="url(#md-dots)"/>
+
+    <!-- Tiêu đề góc trái trên -->
+    <text x="48" y="56" font-size="32" font-weight="800" fill="#17202b">Mài dao không lỡ công đốn củi</text>
+    <text x="48" y="88" font-size="18" fill="#5b6573">Lúc chưa vào rừng được là lúc mài mình sắc hơn</text>
+
+    <!-- Khung cảnh hoàng hôn / ban đêm ấm áp -->
+    <g filter="url(#md-shadow)">
+      <rect x="36" y="114" width="1128" height="504" rx="22" fill="url(#md-sky)"/>
+    </g>
+
+    <g clip-path="url(#md-scene)">
+      <!-- Bầu trời hoàng hôn muộn & ánh sáng chân trời -->
+      <rect x="36" y="114" width="1128" height="310" fill="url(#md-sky)"/>
+      <rect x="36" y="250" width="760" height="160" fill="url(#md-dusk-band)"/>
+
+      <!-- Trăng lưỡi liềm & vài vì sao nhỏ -->
+      <path d="M104 160 A20 20 0 1 0 128 184 A16 16 0 1 1 104 160 Z" fill="#e8d9b8"/>
+      <g fill="#e8d9b8" opacity="0.7">
+        <circle cx="184" cy="156" r="1.8"/>
+        <circle cx="246" cy="182" r="1.4"/>
+        <circle cx="312" cy="150" r="2"/>
+        <circle cx="428" cy="164" r="1.5"/>
+        <circle cx="518" cy="146" r="1.8"/>
+        <circle cx="624" cy="176" r="1.6"/>
+        <circle cx="688" cy="148" r="1.4"/>
+      </g>
+
+      <!-- Hậu cảnh: đồi xa & lối vào khu rừng -->
+      <path d="M36 376 Q180 342 320 364 T680 354 L1164 388 V470 H36 Z" fill="#1b3248"/>
+
+      <!-- Rừng cây phía xa hai bên lối vào -->
+      <g fill="#142538">
+        <!-- Cụm rừng trái -->
+        <polygon points="56,374 88,248 120,374"/>
+        <polygon points="94,376 130,224 166,376"/>
+        <polygon points="142,378 176,262 210,378"/>
+        <polygon points="184,380 212,290 240,380"/>
+        <!-- Cụm rừng giữa (sau đốm lửa trại) -->
+        <polygon points="338,376 370,264 402,376"/>
+        <polygon points="382,376 420,236 458,376"/>
+        <polygon points="434,378 468,274 502,378"/>
+        <polygon points="586,380 622,256 658,380"/>
+        <polygon points="632,384 670,282 708,384"/>
+      </g>
+      <!-- Lớp tán rừng xanh đêm gần hơn -->
+      <g fill="#1d7563" fill-opacity="0.32">
+        <polygon points="74,380 108,284 142,380"/>
+        <polygon points="154,384 186,296 218,384"/>
+        <polygon points="354,382 388,292 422,382"/>
+      </g>
+
+      <!-- Lối mòn dẫn vào khu rừng phía xa (khoảng mở giữa x=230..340) -->
+      <path d="M242 448 C258 416 266 394 274 374 C278 364 294 364 298 374 C306 396 322 418 346 448 Z" fill="#e8d9b8" fill-opacity="0.24"/>
+      <path d="M276 440 C282 414 284 394 286 374" fill="none" stroke="#e8d9b8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
+
+      <!-- Nền đất trung cảnh & tiền cảnh -->
+      <path d="M36 426 Q320 404 650 422 L1164 448 V618 H36 Z" fill="url(#md-ground)"/>
+
+      <!-- ==================== TRUNG CẢNH: LỬA TRẠI & BÓNG ANH EM NGỒI QUANH ==================== -->
+      <!-- Quầng sáng ấm áp từ đốm lửa trại -->
+      <circle cx="556" cy="404" r="154" fill="url(#md-fire-glow)"/>
+
+      <!-- 3 bóng người ngồi quanh đốm lửa ở hậu cảnh -->
+      <g fill="#111a24">
+        <!-- Người ngồi bên trái lửa -->
+        <circle cx="490" cy="382" r="10"/>
+        <path d="M474 416 C474 396 504 396 506 416 Z"/>
+        <path d="M498 378 C502 384 504 394 504 412" fill="none" stroke="#e8d9b8" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Người ngồi phía sau lửa -->
+        <circle cx="540" cy="364" r="9"/>
+        <path d="M526 394 C526 376 554 376 554 394 Z"/>
+
+        <!-- Người ngồi bên phải lửa -->
+        <circle cx="622" cy="384" r="10"/>
+        <path d="M606 416 C606 396 636 396 638 416 Z"/>
+        <path d="M614 380 C610 386 608 396 608 412" fill="none" stroke="#e8d9b8" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Đốm lửa trại nhỏ làm điểm sáng -->
+      <g transform="translate(556, 412)">
+        <!-- Thanh củi xếp chéo -->
+        <line x1="-22" y1="6" x2="22" y2="-2" stroke="#5b6573" stroke-width="6" stroke-linecap="round"/>
+        <line x1="-20" y1="-2" x2="22" y2="6" stroke="#d4bf92" stroke-width="5" stroke-linecap="round"/>
+        <!-- Ngọn lửa ấm -->
+        <path d="M0 -42 C14 -26 20 -12 15 0 C12 6 6 8 0 8 C-6 8 -12 6 -15 0 C-20 -12 -12 -24 -5 -32 C-2 -36 -1 -39 0 -42 Z" fill="url(#md-fire)"/>
+        <path d="M0 -22 C6 -13 9 -5 6 1 C4 4 2 5 0 5 C-2 5 -4 4 -6 1 C-9 -5 -5 -13 0 -22 Z" fill="#f4f2ee"/>
+        <!-- Vài tàn lửa bay lên -->
+        <circle cx="-10" cy="-48" r="2" fill="#e8d9b8"/>
+        <circle cx="8" cy="-56" r="1.8" fill="#e8d9b8"/>
+        <circle cx="14" cy="-42" r="1.5" fill="#d4bf92"/>
+      </g>
+
+      <!-- Câu nhỏ: "Anh em không đi một mình" -->
+      <rect x="396" y="254" width="266" height="38" rx="19" fill="#17202b" fill-opacity="0.82" stroke="#e8d9b8" stroke-opacity="0.65" stroke-width="1.5"/>
+      <text x="529" y="279" text-anchor="middle" font-size="18" font-weight="700" fill="#e8d9b8">Anh em không đi một mình</text>
+
+      <!-- ==================== TIỀN CẢNH: NGƯỜI NGỒI MÀI DAO, ĐÁ MÀI & BÓ CỦI ==================== -->
+      <!-- Bóng nền dưới nhân vật & bó củi -->
+      <ellipse cx="290" cy="574" rx="194" ry="18" fill="#090e14" fill-opacity="0.65"/>
+
+      <!-- Bó củi xếp gọn bên trái -->
+      <g transform="translate(114, 524)">
+        <rect x="6" y="18" width="96" height="28" rx="8" fill="#5b6573"/>
+        <circle cx="16" cy="32" r="11" fill="#d4bf92" stroke="#17202b" stroke-width="2"/>
+        <circle cx="38" cy="32" r="11" fill="#e8d9b8" stroke="#17202b" stroke-width="2"/>
+        <circle cx="60" cy="32" r="11" fill="#d4bf92" stroke="#17202b" stroke-width="2"/>
+        <circle cx="82" cy="32" r="11" fill="#e8d9b8" stroke="#17202b" stroke-width="2"/>
+        <circle cx="27" cy="14" r="11" fill="#e8d9b8" stroke="#17202b" stroke-width="2"/>
+        <circle cx="49" cy="14" r="11" fill="#d4bf92" stroke="#17202b" stroke-width="2"/>
+        <circle cx="71" cy="14" r="11" fill="#e8d9b8" stroke="#17202b" stroke-width="2"/>
+        <circle cx="49" cy="-4" r="10.5" fill="#d4bf92" stroke="#17202b" stroke-width="2"/>
+        <!-- Dây buộc bó củi -->
+        <path d="M12 22 C36 28 64 28 88 22" fill="none" stroke="#b42a22" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Người ngồi trên gốc cây, cúi mài dao -->
+      <g>
+        <!-- Gốc cây ngồi -->
+        <rect x="242" y="520" width="54" height="50" rx="8" fill="#2b4258" stroke="#17202b" stroke-width="2"/>
+        <ellipse cx="269" cy="520" rx="27" ry="6" fill="#d4bf92"/>
+        <!-- Chân ngồi vững -->
+        <path d="M276 520 L316 534 L310 568" fill="none" stroke="#17202b" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Thân áo xanh nước -->
+        <path d="M254 522 C248 480 268 456 294 460 C316 464 324 486 318 522 Z" fill="#1d7563" stroke="#17202b" stroke-width="2.2"/>
+        <!-- Viền sáng ấm trên vai từ lửa trại -->
+        <path d="M294 462 C310 466 318 480 318 500" fill="none" stroke="#e8d9b8" stroke-opacity="0.55" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Đầu hơi cúi tập trung -->
+        <circle cx="302" cy="442" r="17" fill="#e8d9b8" stroke="#17202b" stroke-width="2.2"/>
+        <path d="M286 438 C288 422 312 420 318 434 C308 430 296 432 286 438 Z" fill="#17202b"/>
+        <!-- Tay đưa ra cầm cán dao -->
+        <path d="M296 476 L336 498 L364 504" fill="none" stroke="#3fa38a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Hòn đá mài trên bệ gỗ -->
+      <g>
+        <!-- Bệ gỗ đỡ đá mài -->
+        <rect x="350" y="544" width="94" height="26" rx="6" fill="#2b4258" stroke="#17202b" stroke-width="2"/>
+        <!-- Hòn đá mài -->
+        <rect x="342" y="514" width="110" height="32" rx="10" fill="#c9ced6" stroke="#17202b" stroke-width="2.4"/>
+        <path d="M352 522 H442" stroke="#f4f2ee" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        <!-- Lưỡi dao đang được mài sắc -->
+        <path d="M356 502 L426 514 L414 522 L354 510 Z" fill="#f4f2ee" stroke="#17202b" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="336" y="497" width="22" height="10" rx="4" transform="rotate(10 347 502)" fill="#b42a22"/>
+      </g>
+
+      <!-- Điểm loé sáng khi mài dao (điểm khởi phát của 3 nhánh) -->
+      <circle cx="418" cy="512" r="34" fill="url(#md-spark-glow)"/>
+      <g stroke="#e8d9b8" stroke-width="2.4" stroke-linecap="round">
+        <line x1="418" y1="512" x2="434" y2="496"/>
+        <line x1="418" y1="512" x2="438" y2="508"/>
+        <line x1="418" y1="512" x2="428" y2="490"/>
+      </g>
+      <circle cx="418" cy="512" r="5" fill="#f4f2ee"/>
+
+      <!-- ==================== BA NHÁNH TOẢ RA TỪ NGƯỜI MÀI DAO ĐẾN 3 THẺ ==================== -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M430 502 C620 492 666 206 742 206" stroke="#3fa38a" stroke-width="2.6" stroke-dasharray="7 6"/>
+        <path d="M434 508 C610 498 656 344 742 344" stroke="#bfe3d6" stroke-width="2.8"/>
+        <path d="M436 516 C596 520 650 482 742 482" stroke="#3fa38a" stroke-width="2.6" stroke-dasharray="7 6"/>
+      </g>
+      <!-- Điểm nối phát sáng ở mép trái 3 thẻ -->
+      <circle cx="742" cy="206" r="6" fill="#bfe3d6" stroke="#17202b" stroke-width="2"/>
+      <circle cx="742" cy="344" r="6" fill="#e8d9b8" stroke="#17202b" stroke-width="2"/>
+      <circle cx="742" cy="482" r="6" fill="#bfe3d6" stroke="#17202b" stroke-width="2"/>
+
+      <!-- ==================== 3 THẺ HÀNH ĐỘNG BÊN PHẢI ==================== -->
+      <!-- Thẻ 1: Dùng AI để học -->
+      <g filter="url(#md-card-shadow)">
+        <rect x="742" y="156" width="388" height="100" rx="16" fill="#17202b" fill-opacity="0.88" stroke="#3fa38a" stroke-opacity="0.65" stroke-width="1.8"/>
+      </g>
+      <circle cx="786" cy="206" r="22" fill="#1d7563"/>
+      <!-- Icon quyển sách mở -->
+      <path d="M774 212 V199 C778 197 783 198 786 201 C789 198 794 197 798 199 V212 C794 210 789 211 786 214 C783 211 778 210 774 212 Z" fill="none" stroke="#f4f2ee" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="786" y1="201" x2="786" y2="214" stroke="#f4f2ee" stroke-width="2"/>
+      <text x="822" y="199" font-size="21" font-weight="800" fill="#f4f2ee">Dùng AI để học</text>
+      <text x="822" y="229" font-size="18" fill="#bfe3d6">Hỏi tại sao, tìm chỗ AI sai</text>
+
+      <!-- Thẻ 2: Làm nhiều, đào sâu -->
+      <g filter="url(#md-card-shadow)">
+        <rect x="742" y="294" width="388" height="100" rx="16" fill="#17202b" fill-opacity="0.88" stroke="#e8d9b8" stroke-opacity="0.72" stroke-width="1.8"/>
+      </g>
+      <circle cx="786" cy="344" r="22" fill="#2b5d8a"/>
+      <!-- Icon các tầng chiều sâu -->
+      <path d="M775 339 L786 333 L797 339 L786 345 Z" fill="#e8d9b8"/>
+      <path d="M775 346 L786 352 L797 346 M775 352 L786 358 L797 352" fill="none" stroke="#e8d9b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="822" y="337" font-size="21" font-weight="800" fill="#f4f2ee">Làm nhiều, đào sâu</text>
+      <text x="822" y="367" font-size="18" fill="#bfe3d6">Đẩy tới hiệu năng, vận hành</text>
+
+      <!-- Thẻ 3: Xây quy trình với AI -->
+      <g filter="url(#md-card-shadow)">
+        <rect x="742" y="432" width="388" height="100" rx="16" fill="#17202b" fill-opacity="0.88" stroke="#3fa38a" stroke-opacity="0.65" stroke-width="1.8"/>
+      </g>
+      <circle cx="786" cy="482" r="22" fill="#1d7563"/>
+      <!-- Icon quy trình 3 bước -->
+      <circle cx="777" cy="482" r="3.5" fill="#f4f2ee"/>
+      <circle cx="786" cy="482" r="3.5" fill="#e8d9b8"/>
+      <circle cx="795" cy="482" r="3.5" fill="#f4f2ee"/>
+      <line x1="780" y1="482" x2="792" y2="482" stroke="#bfe3d6" stroke-width="2"/>
+      <text x="822" y="475" font-size="21" font-weight="800" fill="#f4f2ee">Xây quy trình với AI</text>
+      <text x="822" y="505" font-size="18" fill="#bfe3d6">Rõ yêu cầu, kiểm thử, review</text>
+
+      <!-- Lời nhắn ấm áp ở góc dưới phải -->
+      <text x="1128" y="586" text-anchor="end" font-size="18" font-weight="700" fill="#e8d9b8">Giữ sức, giữ lửa.</text>
+    </g>
+
+    <!-- Viền tinh tế cho khung cảnh đêm -->
+    <rect x="36" y="114" width="1128" height="504" rx="22" fill="none" stroke="#3fa38a" stroke-opacity="0.45" stroke-width="2"/>
+  </g>
+</svg>
