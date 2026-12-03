@@ -22,6 +22,8 @@ Bảo vệ sở chỉ huy và tiêu diệt 20 xe tăng địch mỗi màn, kiể
 | A / D | Xoay thân xe |
 | Chuột | Xoay tháp pháo |
 | Chuột trái, Space | Bắn |
+| 1 / 2 / 3 / 4 | Chọn đạn AP / APCR / HEAT / HE |
+| X | Đổi sang loại đạn kế tiếp |
 | Q / E, giữ chuột phải kéo | Xoay camera |
 | Lăn chuột | Phóng to / thu nhỏ |
 | Esc | Tạm dừng |
@@ -32,13 +34,26 @@ Mới chơi lần đầu thì bấm nút **Hướng dẫn** (hoặc phím H) ở
 
 ## Hai phe
 
-| Vai trò | NATO | Khối Warszawa |
-| --- | --- | --- |
-| Nhanh, bắn nhanh, giáp mỏng | Leopard 1 | T-55 |
-| Cân bằng, chịu được 2 phát | M48 Patton | T-62 |
-| Chậm, pháo xuyên được tường thép | Chieftain | T-10M |
+| Vai trò | HP | Giáp trước / hông / sau | NATO | Khối Warszawa |
+| --- | --- | --- | --- | --- |
+| Nhanh, bắn nhanh, giáp mỏng | 150 | 60 / 40 / 25 mm | Leopard 1 | T-55 |
+| Cân bằng, máu dày | 250 | 100 / 70 / 45 mm | M48 Patton | T-62 |
+| Chậm, giáp trước dày, pháo phá được thép | 220 | 170 / 100 / 60 mm | Chieftain | T-10M |
 
-Bot của phe đối địch có 4 loại: xe cơ bản, xe hạng nhẹ rất nhanh, xe pháo mạnh và xe hạng nặng cần 4 phát mới hạ được.
+Bot của phe đối địch có 4 loại: xe cơ bản, xe hạng nhẹ rất nhanh, xe pháo mạnh và xe hạng nặng. Giáp trước của xe hạng nặng chặn được đạn AP thường, nên hãy vòng ra hông hoặc phía sau, hoặc đổi sang đạn xuyên cao.
+
+## Đạn và giáp
+
+Giáp xe chia ba hướng: trước, hông và sau. Đạn có độ xuyên lớn hơn độ dày giáp thì gây đủ sát thương. Nếu không, đạn bật ra và chỉ gây một nửa (hiện chữ "BẬT").
+
+| Đạn | Số viên mỗi màn | Đặc điểm |
+| --- | --- | --- |
+| AP (xuyên giáp) | Không giới hạn | Đạn chuẩn |
+| APCR (lõi cứng) | 6 | Xuyên rất cao, bay rất nhanh, xuyên giảm dần theo tầm bắn, sát thương thấp hơn |
+| HEAT (lõm nổ) | 4 | Xuyên cao ở mọi tầm, bay chậm, không phá được thép |
+| HE (nổ mạnh) | 6 | Sát thương lớn, nổ lan sang xe gần đó, phá lỗ gạch rộng, yếu trước giáp dày |
+
+Thanh phía dưới màn hình cho biết loại đạn đang dùng, số viên còn lại và thời gian nạp đạn. Vòng chấm quanh tâm ngắm cũng đầy dần khi pháo đang nạp.
 
 ## Luật chơi
 
