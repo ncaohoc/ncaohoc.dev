@@ -6,12 +6,15 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { published, formatDate } from '../../site';
 import { sheetStats } from '../../lib/topics';
+import { ogExact } from '../../lib/og';
 
 const posts = published(await getCollection('blog')).map((p, i, all) => ({
   href: `/blog/${p.id}/`,
   no: all.length - i, // số bài, bài đầu tiên là số 1
   minutes: sheetStats(p.body).minutes,
   ...p.data,
+  // Ảnh trang bìa: ảnh chia sẻ tự chọn, không có thì lấy ảnh tạo sẵn (npm run og)
+  ogImage: p.data.ogImage ?? ogExact(`/blog/${p.id}/`),
 }));
 const [lead, ...rest] = posts;
 const years = [...new Set(rest.map((p) => p.date.getFullYear()))];

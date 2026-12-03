@@ -13,10 +13,12 @@ import appsSrc from '../assets/uploads/gpu-toggle-apps.png';
 import osdSrc from '../assets/uploads/gpu-toggle-osd.png';
 import repairSrc from '../assets/uploads/gpu-toggle-repair.png';
 import egpuSrc from '../assets/uploads/egpu-box-tren-ke.jpg';
+import shareSrc from '../assets/og/home.png';
 
 const webp = (src: ImageMetadata, width: number) => getImage({ src, format: 'webp', width, quality: 82 });
 const poster = await webp(posterSrc, 1200);
-const share = await getImage({ src: posterSrc, format: 'jpg', width: 1200, quality: 88 });
+// Ảnh chia sẻ link tạo bằng npm run og (src/assets/og/home.png)
+const share = await getImage({ src: shareSrc, format: 'jpg', width: 1200, quality: 88 });
 const shots = {
   gpus: await webp(gpusSrc, 1000),
   apps: await webp(appsSrc, 1000),
@@ -94,7 +96,13 @@ const arrow =
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL('/', Astro.site)} />
+    <meta property="og:locale" content="vi_VN" />
     <meta property="og:image" content={new URL(share.src, Astro.site)} />
+    <meta property="og:image:width" content={String(share.attributes.width ?? '')} />
+    <meta property="og:image:height" content={String(share.attributes.height ?? '')} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:image" content={new URL(share.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
