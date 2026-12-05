@@ -1,5 +1,5 @@
 ---
-title: "Firebase từ cơ bản đến nâng cao"
+title: "Firebase"
 description: "Authentication, Firestore, Storage, Security Rules, Cloud Functions, Emulator, Hosting và checklist lên production."
 date: 2026-10-06
 tags: [Firebase, Backend, JavaScript]

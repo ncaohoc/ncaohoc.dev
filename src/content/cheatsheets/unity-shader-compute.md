@@ -1,5 +1,5 @@
 ---
-title: "Unity Shader và Compute Shader"
+title: "Unity Shader"
 description: "ShaderLab, HLSL, hàm có sẵn của Unity, lighting, kỹ thuật nâng cao, compute shader và cách tìm nút thắt hiệu năng."
 date: 2026-10-01
 tags: [Unity, Shader, HLSL, Compute]

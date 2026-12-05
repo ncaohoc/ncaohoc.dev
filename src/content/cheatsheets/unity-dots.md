@@ -1,5 +1,5 @@
 ---
-title: "Unity DOTS: ECS, Jobs và Burst"
+title: "Unity DOTS"
 description: "Entity, component, baking, ISystem, EntityCommandBuffer, Job System, Burst và tối ưu layout dữ liệu theo Entities 1.x."
 date: 2026-10-01
 tags: [Unity, DOTS, ECS, Burst]

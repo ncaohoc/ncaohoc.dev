@@ -1,5 +1,5 @@
 ---
-title: "Tối ưu hiệu năng Unity"
+title: "Tối ưu Unity"
 description: "Quy trình đo và tìm bottleneck, các kỹ thuật tối ưu CPU, GPU, bộ nhớ, UI và cách trả lời câu hỏi optimize khi phỏng vấn."
 date: 2026-09-29
 tags: [Unity, Optimization, Phỏng vấn]

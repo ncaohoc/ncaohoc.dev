@@ -1,5 +1,5 @@
 ---
-title: "Web3 và smart contract"
+title: "Web3"
 description: "Khái niệm EVM, Solidity, chuẩn token ERC, Foundry/Hardhat, viem/ethers.js, bảo mật và tối ưu gas."
 date: 2026-10-16
 tags: [Web3, Solidity, Ethereum]

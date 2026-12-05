@@ -1,5 +1,5 @@
 ---
-title: "Blender từ cơ bản đến nâng cao"
+title: "Blender"
 description: "Phím tắt, modeling, modifier, vật liệu và UV, ánh sáng và render, rigging, Geometry Nodes và lỗi thường gặp."
 date: 2026-10-01
 tags: [Blender, 3D, Modeling]

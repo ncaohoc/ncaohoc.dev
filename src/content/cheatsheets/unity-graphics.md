@@ -1,5 +1,5 @@
 ---
-title: "Unity Graphics từ cơ bản đến nâng cao"
+title: "Unity Graphics"
 description: "Chọn render pipeline, ánh sáng và bóng, shader, post-processing, Renderer Feature và tối ưu đồ hoạ trong Unity 6."
 date: 2026-10-01
 tags: [Unity, URP, Rendering]
