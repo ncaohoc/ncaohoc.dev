@@ -459,6 +459,30 @@ pre.astro-code {
   font-weight: var(--shiki-dark-font-weight) !important;
 }
 
+/* Sơ đồ Mermaid (vẽ trong Post.astro): khung giống code block, rộng quá thì cuộn ngang */
+.mermaid-fig {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow-x: auto;
+}
+.mermaid-fig svg {
+  display: block;
+  margin-inline: auto;
+  max-width: 100%;
+  height: auto;
+}
+.mermaid-fig:has(.mermaid-svg:empty) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.mermaid-fig > pre {
+  margin: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
