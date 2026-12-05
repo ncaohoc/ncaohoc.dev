@@ -19,6 +19,8 @@ export const GROUPS = ['Unity', 'Ngôn ngữ và công cụ', 'Dữ liệu và b
 const TOPICS: Record<string, Topic> = {
   unity: { path: siUnity.path, group: 'Unity' },
   rust: { path: siRust.path, group: 'Ngôn ngữ và công cụ' },
+  // simple-icons chưa có logo Bevy nên bài hiện chữ cái đầu
+  bevy: { group: 'Ngôn ngữ và công cụ' },
   git: { path: siGit.path, group: 'Ngôn ngữ và công cụ' },
   sql: { path: siSqlite.path, group: 'Dữ liệu và backend' },
   firebase: { path: siFirebase.path, group: 'Dữ liệu và backend' },
@@ -33,7 +35,8 @@ export function topicOf(id: string): Topic {
 
 // Đếm số mục (h2) và ước lượng phút đọc từ nội dung Markdown
 export function sheetStats(body = '') {
-  const sections = (body.match(/^## /gm) ?? []).length;
-  const words = body.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).filter(Boolean).length;
+  const prose = body.replace(/```[\s\S]*?```/g, ' '); // bỏ code block, kẻo đếm nhầm "## " trong code
+  const sections = (prose.match(/^## /gm) ?? []).length;
+  const words = prose.split(/\s+/).filter(Boolean).length;
   return { sections, minutes: Math.max(1, Math.round(words / 220)) };
 }
