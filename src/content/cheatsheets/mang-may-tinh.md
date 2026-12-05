@@ -1,5 +1,5 @@
 ---
-title: "Mạng máy tính: IP, subnet và cấu hình"
+title: "Mạng máy tính"
 description: "OSI, IPv4, cách tính subnet, VLSM, IPv6, cấu hình trên Windows, Linux, Cisco và quy trình xử lý sự cố mạng."
 date: 2026-10-07
 tags: [Networking, IP, Linux]

@@ -1,5 +1,5 @@
 ---
-title: "Rust từ cơ bản đến nâng cao"
+title: "Rust"
 description: "Vì sao Rust nhanh mà an toàn, Rust dùng vào việc gì, rồi Cargo, ownership, borrow, lifetime, trait, generic, xử lý lỗi, collection, iterator, smart pointer, concurrency, async và unsafe trong Rust."
 date: 2026-11-28
 tags: [Rust, Cargo, Systems]

@@ -1,5 +1,5 @@
 ---
-title: "SQL và SQLite từ cơ bản đến nâng cao"
+title: "SQL và SQLite"
 description: "DDL, CRUD, JOIN, CTE, window function, index, transaction, JSON, FTS5 và tối ưu truy vấn trong SQLite."
 date: 2026-10-06
 tags: [SQL, SQLite, Database]

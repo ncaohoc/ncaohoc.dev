@@ -1,5 +1,5 @@
 ---
-title: "Git từ cơ bản đến nâng cao"
+title: "Git"
 description: "Lệnh Git hằng ngày, branch, merge, rebase, hoàn tác, Git LFS và những lưu ý riêng cho repo Unity."
 date: 2026-10-13
 tags: [Git, LFS, Unity]

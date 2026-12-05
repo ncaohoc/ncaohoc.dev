@@ -1,5 +1,5 @@
 ---
-title: "Unity Render Pipeline: Built-in, URP, HDRP và Custom SRP"
+title: "Unity Render Pipeline"
 description: "So sánh bốn cách render, Renderer Feature với Render Graph, Custom Pass của HDRP và tự viết một Scriptable Render Pipeline."
 date: 2026-10-01
 tags: [Unity, URP, HDRP, SRP]

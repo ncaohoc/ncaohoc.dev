@@ -1,5 +1,5 @@
 ---
-title: "Unity Physics từ cơ bản đến nâng cao"
+title: "Unity Physics"
 description: "Rigidbody, collider, va chạm, raycast, joint, CCD, tối ưu vật lý và các use case thường gặp theo API Unity 6."
 date: 2026-10-01
 tags: [Unity, Physics, C#]
