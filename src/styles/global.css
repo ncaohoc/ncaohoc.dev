@@ -483,6 +483,37 @@ pre.astro-code {
   margin: 0;
 }
 
+/* Mindmap: Mermaid tự tối màu các nhánh (ra gần đen ở chế độ tối) và vẽ nhánh rất dày.
+   Ghi đè bằng biến của site: nút nền nhạt viền xanh, nhánh mảnh, gốc màu con dấu.
+   Cần !important vì CSS của Mermaid nằm trong <style> của SVG, gắn theo id. */
+.mermaid-fig svg[aria-roledescription='mindmap'] .mindmap-node .node-bkg {
+  fill: var(--code-bg) !important;
+  stroke: var(--seal) !important;
+  stroke-width: 1.25px !important;
+}
+.mermaid-fig svg[aria-roledescription='mindmap'] .mindmap-node .node-line- {
+  stroke: none !important;
+}
+.mermaid-fig svg[aria-roledescription='mindmap'] .mindmap-node .nodeLabel {
+  color: var(--ink) !important;
+}
+.mermaid-fig svg[aria-roledescription='mindmap'] .section-root circle {
+  fill: var(--seal) !important;
+  stroke: none !important;
+}
+.mermaid-fig svg[aria-roledescription='mindmap'] .section-root .nodeLabel {
+  color: var(--seal-cut) !important;
+  font-weight: 600;
+}
+.mermaid-fig svg[aria-roledescription='mindmap'] path.edge {
+  stroke: var(--seal) !important;
+  stroke-opacity: 0.55;
+  stroke-width: 2px !important;
+}
+.mermaid-fig svg[aria-roledescription='mindmap'] path.edge-depth-0 {
+  stroke-width: 3px !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
