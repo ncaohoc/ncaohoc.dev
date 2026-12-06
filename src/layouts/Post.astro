@@ -161,6 +161,73 @@ const toc = headings.filter((h) => h.depth === 2);
   }
 </script>
 
+<script>
+  // Sơ đồ Mermaid: code block ```mermaid được vẽ thành SVG.
+  // Chỉ tải thư viện khi trang có sơ đồ; màu lấy từ biến CSS, đổi sáng/tối thì vẽ lại.
+  // Vẽ lỗi hoặc chưa tải xong thì vẫn hiện code gốc.
+  const blocks = Array.from(document.querySelectorAll<HTMLPreElement>('pre[data-language="mermaid"]'));
+  if (blocks.length) {
+    const figs = blocks.map((pre) => {
+      const src = pre.textContent ?? '';
+      const fig = document.createElement('figure');
+      fig.className = 'mermaid-fig';
+      const box = document.createElement('div');
+      box.className = 'mermaid-svg';
+      pre.replaceWith(fig);
+      fig.append(box, pre);
+      return { src, box, pre };
+    });
+
+    let run = 0;
+    const render = async () => {
+      const id = ++run;
+      const { default: mermaid } = await import('mermaid');
+      const root = document.documentElement;
+      const css = getComputedStyle(root);
+      const v = (name: string) => css.getPropertyValue(name).trim();
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'base',
+        fontFamily: v('--font'),
+        themeVariables: {
+          darkMode: root.dataset.theme === 'dark',
+          fontSize: '14px',
+          background: v('--surface'),
+          primaryColor: v('--paper'),
+          primaryTextColor: v('--ink'),
+          primaryBorderColor: v('--seal'),
+          secondaryColor: v('--code-bg'),
+          tertiaryColor: v('--code-bg'),
+          lineColor: v('--muted'),
+          textColor: v('--ink'),
+          clusterBkg: v('--code-bg'),
+          clusterBorder: v('--rule'),
+          edgeLabelBackground: v('--surface'),
+        },
+      });
+      for (const [i, f] of figs.entries()) {
+        try {
+          const { svg } = await mermaid.render(`mermaid-${id}-${i}`, f.src);
+          if (id !== run) return; // đã có lượt vẽ mới hơn (vừa đổi theme)
+          f.box.innerHTML = svg;
+          f.pre.hidden = true;
+        } catch (err) {
+          console.warn('Không vẽ được sơ đồ Mermaid', err);
+          f.box.replaceChildren();
+          f.pre.hidden = false;
+        }
+      }
+    };
+
+    render();
+    new MutationObserver(render).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+</script>
+
 <style>
   .post-head {
     padding-block: clamp(1.75rem, 6vw, 3rem) clamp(1.75rem, 5vw, 2.5rem);
