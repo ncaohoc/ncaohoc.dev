@@ -12,8 +12,12 @@ export interface Topic {
 const network =
   'M12 2a3 3 0 0 1 1 5.83V11h5a2 2 0 0 1 2 2v3.17A3 3 0 1 1 18 16.17V13h-5v3.17A3 3 0 1 1 11 16.17V13H6v3.17A3 3 0 1 1 4 16.17V13a2 2 0 0 1 2-2h5V7.83A3 3 0 0 1 12 2Z';
 
+// AI: ngôi sao bốn cánh lớn và một ngôi sao nhỏ, vẽ tay vì không gắn với hãng nào
+const sparkle =
+  'M10 2c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Zm8 12c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z';
+
 // Thứ tự nhóm trên trang
-export const GROUPS = ['Unity', 'Ngôn ngữ và công cụ', 'Dữ liệu và backend', 'Mạng và hạ tầng', 'Đồ hoạ 3D'];
+export const GROUPS = ['Unity', 'Ngôn ngữ và công cụ', 'AI và LLM', 'Dữ liệu và backend', 'Mạng và hạ tầng', 'Đồ hoạ 3D'];
 
 // Khoá là phần đầu tên file: unity-dots → unity
 const TOPICS: Record<string, Topic> = {
@@ -22,6 +26,7 @@ const TOPICS: Record<string, Topic> = {
   // simple-icons chưa có logo Bevy nên bài hiện chữ cái đầu
   bevy: { group: 'Ngôn ngữ và công cụ' },
   git: { path: siGit.path, group: 'Ngôn ngữ và công cụ' },
+  ai: { path: sparkle, group: 'AI và LLM' },
   sql: { path: siSqlite.path, group: 'Dữ liệu và backend' },
   firebase: { path: siFirebase.path, group: 'Dữ liệu và backend' },
   web3: { path: siEthereum.path, group: 'Dữ liệu và backend' },
