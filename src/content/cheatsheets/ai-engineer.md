@@ -5,7 +5,7 @@ date: 2026-12-06
 tags: [AI, LLM, RAG, Agent, Python]
 ---
 
-## Tổng quan
+## 0. Tổng quan
 
 AI Engineer là kỹ sư phần mềm biết **dùng** mô hình có sẵn để xây sản phẩm: gọi API, nối dữ liệu, xây agent, đánh giá và vận hành. Khác ML Engineer, AI Engineer hiếm khi huấn luyện mô hình từ đầu. Việc chính là ghép LLM với dữ liệu, công cụ và hạ tầng sao cho chạy đúng, rẻ và ổn định.
 

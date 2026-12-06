@@ -20,6 +20,7 @@ interface Props {
 }
 const { title, description, date, updated, tags = [], back, wide = false, aside = [], actions = [], cover, ogImage, headings = [] } = Astro.props;
 const toc = headings.filter((h) => h.depth === 2);
+const numbered = toc.some((h) => /^\d+(\.\d+)*\.?\s+/.test(h.text));
 ---
 
 <Base title={title} description={description} type="article" image={ogImage} fallbackImage={cover}>
@@ -79,11 +80,18 @@ const toc = headings.filter((h) => h.depth === 2);
             <p>Mục lục</p>
             <ol>
               <span class="toc-marker" aria-hidden="true"></span>
-              {toc.map((h) => (
-                <li>
-                  <a href={`#${h.slug}`} data-slug={h.slug}>{h.text.replace(/^\d+(\.\d+)*\.?\s+/, '')}</a>
-                </li>
-              ))}
+              {toc.map((h) => {
+                // Bài có đánh số mục ("0. Tổng quan", "1. ...") thì mục lục hiện đúng số đó,
+                // mục không có số thì để trống; bài không đánh số thì đếm tự động từ 1.
+                const num = h.text.match(/^(\d+(?:\.\d+)*)\.?\s+/)?.[1];
+                return (
+                  <li>
+                    <a href={`#${h.slug}`} data-slug={h.slug} data-num={numbered ? (num ?? '') : undefined}>
+                      {h.text.replace(/^\d+(\.\d+)*\.?\s+/, '')}
+                    </a>
+                  </li>
+                );
+              })}
             </ol>
           </nav>
           <div class="prose sheet">
@@ -366,6 +374,9 @@ const toc = headings.filter((h) => h.depth === 2);
     min-width: 1.1rem;
     font-variant-numeric: tabular-nums;
     opacity: 0.6;
+  }
+  .toc a[data-num]::before {
+    content: attr(data-num);
   }
   .toc a {
     transition: color 0.2s;
