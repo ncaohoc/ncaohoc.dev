@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <!-- bóng đổ mềm cho thẻ và khối thành -->
+    <filter id="tt-sh" x="-10%" y="-14%" width="120%" height="136%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="b"/>
+      <feOffset dy="5" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.13 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- bóng sâu hơn cho cánh cổng và tường -->
+    <filter id="tt-sh-wall" x="-4%" y="-6%" width="108%" height="118%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+      <feOffset dy="7" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.18 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- chuyển sắc khối đá tường thành -->
+    <linearGradient id="tt-stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27476b"/>
+      <stop offset="55%" stop-color="#1f3a5a"/>
+      <stop offset="100%" stop-color="#15283f"/>
+    </linearGradient>
+    <!-- chuyển sắc khoang sáng bên trong cổng mở -->
+    <linearGradient id="tt-vault" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5eedd"/>
+      <stop offset="65%" stop-color="#e8d9b8"/>
+      <stop offset="100%" stop-color="#d8c397"/>
+    </linearGradient>
+    <!-- chuyển sắc gỗ cánh cổng -->
+    <linearGradient id="tt-door-l" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6e5624"/>
+      <stop offset="100%" stop-color="#967735"/>
+    </linearGradient>
+    <linearGradient id="tt-door-r" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#967735"/>
+      <stop offset="100%" stop-color="#6e5624"/>
+    </linearGradient>
+    <!-- chuyển sắc ổ khoá vàng đồng -->
+    <linearGradient id="tt-lock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5d3aa"/>
+      <stop offset="100%" stop-color="#be9f62"/>
+    </linearGradient>
+    <!-- mũi tên đỏ tấn công qua cổng -->
+    <marker id="tt-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#b42a22"/>
+    </marker>
+    <!-- vùng cắt vòm cổng -->
+    <clipPath id="tt-gate-clip">
+      <path d="M532 432L532 308Q532 258 600 258Q668 258 668 308L668 432Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- nền giấy bo góc của bài viết -->
+  <rect width="1200" height="640" rx="24" fill="#f4f2ee"/>
+  <rect x="14" y="14" width="1172" height="612" rx="18" fill="none" stroke="#ebe6dc" stroke-width="1.5"/>
+
+  <!-- tiêu đề chính và phụ đề -->
+  <g text-anchor="middle">
+    <text x="600" y="58" font-size="22" font-weight="800" fill="#17202b">Chưa vụ mất tiền lớn nào phá được bản thân blockchain</text>
+    <text x="600" y="86" font-size="16" fill="#5b6573">thiệt hại đến từ những thứ bao quanh nó: ví, code và con người</text>
+  </g>
+
+  <!-- dải bóng nền dưới chân thành -->
+  <ellipse cx="600" cy="436" rx="495" ry="12" fill="#17202b" opacity="0.11"/>
+
+  <!-- khối thành luỹ blockchain -->
+  <g filter="url(#tt-sh-wall)">
+    <!-- răng cưa trên đỉnh tường trái và phải -->
+    <g fill="#254468">
+      <rect x="122" y="146" width="44" height="36" rx="4"/>
+      <rect x="204" y="146" width="44" height="36" rx="4"/>
+      <rect x="286" y="146" width="44" height="36" rx="4"/>
+      <rect x="368" y="146" width="44" height="36" rx="4"/>
+      <rect x="450" y="146" width="44" height="36" rx="4"/>
+      <rect x="706" y="146" width="44" height="36" rx="4"/>
+      <rect x="788" y="146" width="44" height="36" rx="4"/>
+      <rect x="870" y="146" width="44" height="36" rx="4"/>
+      <rect x="952" y="146" width="44" height="36" rx="4"/>
+      <rect x="1034" y="146" width="44" height="36" rx="4"/>
+    </g>
+    <!-- tháp cổng trung tâm nhô cao -->
+    <rect x="506" y="128" width="188" height="60" rx="5" fill="#254468"/>
+    <g fill="#254468">
+      <rect x="506" y="104" width="38" height="28" rx="4"/>
+      <rect x="581" y="104" width="38" height="28" rx="4"/>
+      <rect x="656" y="104" width="38" height="28" rx="4"/>
+    </g>
+    <!-- khe châu mai nhỏ trên tháp cổng -->
+    <g fill="#122338">
+      <rect x="556" y="144" width="8" height="22" rx="4"/>
+      <rect x="636" y="144" width="8" height="22" rx="4"/>
+    </g>
+
+    <!-- thân tường thành chính -->
+    <rect x="114" y="180" width="972" height="252" rx="4" fill="url(#tt-stone)"/>
+    <!-- gờ đá nổi và bóng hắt ngay dưới răng cưa -->
+    <rect x="110" y="176" width="980" height="9" rx="3" fill="#325a85"/>
+    <rect x="114" y="185" width="972" height="6" fill="#122338" opacity="0.45"/>
+    <!-- chân đế tường -->
+    <rect x="108" y="424" width="984" height="10" rx="3" fill="#13253a"/>
+  </g>
+
+  <!-- vài viên đá sắc độ khác nhau tạo chất gạch đá tự nhiên -->
+  <g opacity="0.35">
+    <rect x="120" y="232" width="76" height="46" fill="#325a85"/>
+    <rect x="320" y="191" width="118" height="40" fill="#122338"/>
+    <rect x="758" y="232" width="118" height="46" fill="#325a85"/>
+    <rect x="962" y="280" width="118" height="46" fill="#122338"/>
+    <rect x="200" y="376" width="118" height="46" fill="#122338"/>
+    <rect x="702" y="328" width="118" height="46" fill="#122338"/>
+    <rect x="882" y="191" width="118" height="40" fill="#325a85"/>
+  </g>
+
+  <!-- mạch gạch xây chéo so le -->
+  <g stroke="#2d5078" stroke-width="1.6" opacity="0.72">
+    <path d="M116 232L1084 232M116 280L1084 280M116 328L1084 328M116 376L1084 376"/>
+    <path d="M200 185L200 232M320 185L320 232M440 185L440 232M760 185L760 232M880 185L880 232M1000 185L1000 232"/>
+    <path d="M260 232L260 280M380 232L380 280M820 232L820 280M940 232L940 280"/>
+    <path d="M200 280L200 328M320 280L320 328M440 280L440 328M760 280L760 328M880 280L880 328M1000 280L1000 328"/>
+    <path d="M260 328L260 376M380 328L380 376M820 328L820 376M940 328L940 376"/>
+    <path d="M200 376L200 424M320 376L320 424M440 376L440 424M760 376L760 424M880 376L880 424M1000 376L1000 424"/>
+  </g>
+
+  <!-- tấm biển đá tối gắn trên tường trái -->
+  <g filter="url(#tt-sh)">
+    <rect x="148" y="238" width="308" height="114" rx="14" fill="#17202b" stroke="#3c5a7d" stroke-width="1.8"/>
+    <!-- 4 đinh đồng ở góc biển -->
+    <g fill="#d4bf92" opacity="0.85">
+      <circle cx="163" cy="253" r="3"/><circle cx="441" cy="253" r="3"/>
+      <circle cx="163" cy="337" r="3"/><circle cx="441" cy="337" r="3"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="302" y="278" font-size="21" font-weight="700" fill="#e8d9b8">Tường thành vững</text>
+      <text x="302" y="306" font-size="16" fill="#c9cfd7">muốn sửa sổ phải nắm</text>
+      <text x="302" y="329" font-size="16" fill="#c9cfd7">hơn nửa mạng lưới</text>
+    </g>
+  </g>
+
+  <!-- chiếc thang leo tường bị gạch chéo bên phải, kèm bóng đổ lên mặt tường -->
+  <g transform="rotate(13 896 424)">
+    <!-- bóng đổ của thang lên tường đá -->
+    <g transform="translate(8 4)" stroke="#0f1c2b" stroke-width="7" stroke-linecap="round" opacity="0.45">
+      <path d="M866 424L866 276M924 424L924 276"/>
+      <path d="M866 396L924 396M866 356L924 356M866 316L924 316"/>
+    </g>
+    <!-- thân thang gỗ -->
+    <g stroke="#d4bf92" stroke-width="6.5" stroke-linecap="round">
+      <path d="M866 424L866 276M924 424L924 276"/>
+      <path d="M866 396L924 396M866 356L924 356M866 316L924 316"/>
+    </g>
+    <g stroke="#8a6d2f" stroke-width="1.6" stroke-linecap="round" opacity="0.7">
+      <path d="M868 422L868 278M926 422L926 278"/>
+    </g>
+  </g>
+  <!-- dấu gạch chéo đỏ nổi bật -->
+  <g stroke-linecap="round">
+    <path d="M842 268L982 404M982 268L842 404" stroke="#17202b" stroke-width="13" opacity="0.45"/>
+    <path d="M842 268L982 404M982 268L842 404" stroke="#b42a22" stroke-width="8"/>
+  </g>
+
+  <!-- vòm cổng thành mở toang lộ khoá tài sản bên trong -->
+  <!-- viền đá vòm cổng -->
+  <path d="M518 432L518 306Q518 244 600 244Q682 244 682 306L682 432Z" fill="#2d5078" stroke="#122338" stroke-width="2"/>
+  <path d="M532 432L532 308Q532 258 600 258Q668 258 668 308L668 432Z" fill="url(#tt-vault)"/>
+
+  <g clip-path="url(#tt-gate-clip)">
+    <!-- ánh sáng chiều sâu và bóng sàn bên trong kho -->
+    <path d="M532 432L560 398L640 398L668 432Z" fill="#cbb383" opacity="0.65"/>
+    <ellipse cx="600" cy="416" rx="34" ry="5" fill="#8a6d2f" opacity="0.28"/>
+    <!-- ổ khoá vàng đồng biểu trưng cho tài sản và khoá riêng -->
+    <path d="M580 370L580 352Q580 330 600 330Q620 330 620 352L620 370" fill="none" stroke="#8a6d2f" stroke-width="8" stroke-linecap="round"/>
+    <path d="M580 370L580 352Q580 330 600 330Q620 330 620 352L620 370" fill="none" stroke="#e5d3aa" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
+    <rect x="568" y="365" width="64" height="50" rx="9" fill="url(#tt-lock)" stroke="#8a6d2f" stroke-width="2.8"/>
+    <rect x="574" y="370" width="52" height="6" rx="3" fill="#f5eedd" opacity="0.55"/>
+    <circle cx="600" cy="385" r="6.5" fill="#634d1f"/>
+    <path d="M600 388L600 403" stroke="#634d1f" stroke-width="5.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- hai cánh cổng gỗ bọc sắt mở rộng ra ngoài -->
+  <g filter="url(#tt-sh)">
+    <!-- cánh trái -->
+    <path d="M532 302L474 278L474 456L532 432Z" fill="url(#tt-door-l)" stroke="#5b451c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M512 294L512 440M493 286L493 448" stroke="#5b451c" stroke-width="1.6" opacity="0.7"/>
+    <path d="M474 328L532 344M474 402L532 390" stroke="#17202b" stroke-width="6.5"/>
+    <circle cx="486" cy="331" r="2.6" fill="#d4bf92"/><circle cx="486" cy="400" r="2.6" fill="#d4bf92"/>
+
+    <!-- cánh phải -->
+    <path d="M668 302L726 278L726 456L668 432Z" fill="url(#tt-door-r)" stroke="#5b451c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M688 294L688 440M707 286L707 448" stroke="#5b451c" stroke-width="1.6" opacity="0.7"/>
+    <path d="M726 328L668 344M726 402L668 390" stroke="#17202b" stroke-width="6.5"/>
+    <circle cx="714" cy="331" r="2.6" fill="#d4bf92"/><circle cx="714" cy="400" r="2.6" fill="#d4bf92"/>
+  </g>
+
+  <!-- nhãn nhấn mạnh dưới bức tường bên phải -->
+  <g filter="url(#tt-sh)">
+    <rect x="760" y="452" width="292" height="36" rx="18" fill="#ffffff" stroke="#b42a22" stroke-width="1.6"/>
+    <text x="906" y="476" font-size="16" font-weight="700" fill="#b42a22" text-anchor="middle">AI không có lối tắt qua tường</text>
+  </g>
+
+  <!-- ba mũi tên đỏ tấn công đi thẳng vào cánh cổng mở -->
+  <g fill="none" stroke="#b42a22" stroke-width="4.2" stroke-linecap="round" marker-end="url(#tt-arr)">
+    <path d="M326 558C436 556 520 518 564 442"/>
+    <path d="M600 526L600 444"/>
+    <path d="M874 558C764 556 680 518 636 442"/>
+  </g>
+
+  <!-- ba thẻ chú thích các đường tấn công bên dưới -->
+  <g filter="url(#tt-sh)" text-anchor="middle">
+    <!-- thẻ trái -->
+    <rect x="64" y="520" width="256" height="76" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+    <rect x="64" y="534" width="5" height="48" rx="2.5" fill="#b42a22"/>
+    <text x="196" y="553" font-size="18" font-weight="700" fill="#b42a22">Lừa lộ khoá</text>
+    <text x="196" y="578" font-size="15" fill="#5b6573">Ronin, Bybit</text>
+
+    <!-- thẻ giữa -->
+    <rect x="462" y="528" width="276" height="76" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+    <rect x="462" y="542" width="5" height="48" rx="2.5" fill="#b42a22"/>
+    <text x="602" y="561" font-size="18" font-weight="700" fill="#b42a22">Smart contract có lỗi</text>
+    <text x="602" y="586" font-size="15" fill="#5b6573">The DAO</text>
+
+    <!-- thẻ phải -->
+    <rect x="880" y="520" width="256" height="76" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+    <rect x="880" y="534" width="5" height="48" rx="2.5" fill="#b42a22"/>
+    <text x="1010" y="553" font-size="18" font-weight="700" fill="#b42a22">AI giả giọng, giả mặt</text>
+    <text x="1010" y="578" font-size="15" fill="#5b6573">nhắm vào người giữ khoá</text>
+  </g>
+</svg>

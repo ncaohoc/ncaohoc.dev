@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <!-- bóng đổ mềm cho thẻ và các bậc khối -->
+    <filter id="bt-sh" x="-14%" y="-18%" width="128%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="b"/>
+      <feOffset dy="5" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.11 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- bóng nhẹ cho khối AI trên thang -->
+    <filter id="bt-sh-sm" x="-10%" y="-20%" width="120%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
+      <feOffset dy="3" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.16 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- chuyển sắc thanh thang kim loại xanh đậm -->
+    <linearGradient id="bt-rail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2c4e75"/>
+      <stop offset="45%" stop-color="#1f3a5a"/>
+      <stop offset="100%" stop-color="#13263d"/>
+    </linearGradient>
+    <!-- chuyển sắc bậc thang của con người -->
+    <linearGradient id="bt-rung" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#768190"/>
+      <stop offset="100%" stop-color="#4e5764"/>
+    </linearGradient>
+    <!-- chuyển sắc bậc bị lấn: nửa xám chuyển dần sang xanh AI -->
+    <linearGradient id="bt-encroach" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5b6573"/>
+      <stop offset="46%" stop-color="#5b6573"/>
+      <stop offset="56%" stop-color="#3fa38a"/>
+      <stop offset="100%" stop-color="#1d7563"/>
+    </linearGradient>
+    <!-- chuyển sắc khối chip AI -->
+    <linearGradient id="bt-ai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#248974"/>
+      <stop offset="100%" stop-color="#145749"/>
+    </linearGradient>
+    <!-- vùng đỏ mờ báo hiệu lằn ranh AI đang dâng lên -->
+    <linearGradient id="bt-rise" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b42a22" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#b42a22" stop-opacity="0"/>
+    </linearGradient>
+    <!-- mũi tên đỏ chỉ hướng đi lên -->
+    <marker id="bt-up" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#b42a22"/>
+    </marker>
+  </defs>
+
+  <!-- nền giấy bo góc của bài viết -->
+  <rect width="1200" height="640" rx="24" fill="#f4f2ee"/>
+  <rect x="14" y="14" width="1172" height="612" rx="18" fill="none" stroke="#ebe6dc" stroke-width="1.5"/>
+
+  <!-- dải ánh sáng nhẹ dọc theo trục thang -->
+  <rect x="446" y="42" width="238" height="524" rx="18" fill="#ece8df" opacity="0.55"/>
+  <!-- vệt cảnh báo đỏ mờ phía dưới lằn ranh AI -->
+  <rect x="446" y="366" width="238" height="198" rx="4" fill="url(#bt-rise)"/>
+
+  <!-- mặt đất và bóng đổ tiếp xúc -->
+  <ellipse cx="565" cy="566" rx="126" ry="7" fill="#17202b" opacity="0.09"/>
+  <ellipse cx="386" cy="566" rx="34" ry="5" fill="#17202b" opacity="0.11"/>
+  <path d="M74 566L1126 566" stroke="#c9cfd7" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- hai thanh dọc của chiếc thang nghề nghiệp -->
+  <g filter="url(#bt-sh-sm)">
+    <rect x="486" y="56" width="14" height="512" rx="7" fill="url(#bt-rail)"/>
+    <rect x="630" y="56" width="14" height="512" rx="7" fill="url(#bt-rail)"/>
+  </g>
+  <!-- đường sáng mảnh dọc mép thanh thang -->
+  <path d="M490 64L490 560M634 64L634 560" stroke="#466991" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- ba bậc trên cùng: còn thuộc về con người -->
+  <g filter="url(#bt-sh-sm)">
+    <rect x="498" y="156" width="134" height="12" rx="5" fill="url(#bt-rung)"/>
+    <rect x="498" y="216" width="134" height="12" rx="5" fill="url(#bt-rung)"/>
+    <rect x="498" y="276" width="134" height="12" rx="5" fill="url(#bt-rung)"/>
+  </g>
+  <!-- đinh tán khớp bậc -->
+  <g fill="#d4bf92">
+    <circle cx="493" cy="162" r="2.6"/><circle cx="637" cy="162" r="2.6"/>
+    <circle cx="493" cy="222" r="2.6"/><circle cx="637" cy="222" r="2.6"/>
+    <circle cx="493" cy="282" r="2.6"/><circle cx="637" cy="282" r="2.6"/>
+  </g>
+
+  <!-- bậc ở giữa: đang bị AI lấn dần từ phải sang trái -->
+  <g filter="url(#bt-sh-sm)">
+    <rect x="498" y="334" width="134" height="14" rx="6" fill="url(#bt-encroach)"/>
+    <!-- mạch điện sáng ở phần nửa bên phải bị lấn -->
+    <path d="M578 341L620 341" stroke="#bfe3d6" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="578" cy="341" r="2.5" fill="#bfe3d6"/>
+    <circle cx="614" cy="341" r="2.5" fill="#e8d9b8"/>
+  </g>
+
+  <!-- ba bậc dưới cùng: đã thành khối chip AI -->
+  <g filter="url(#bt-sh-sm)">
+    <rect x="498" y="384" width="134" height="40" rx="8" fill="url(#bt-ai)" stroke="#0f4438" stroke-width="1.5"/>
+    <rect x="498" y="444" width="134" height="40" rx="8" fill="url(#bt-ai)" stroke="#0f4438" stroke-width="1.5"/>
+    <rect x="498" y="504" width="134" height="40" rx="8" fill="url(#bt-ai)" stroke="#0f4438" stroke-width="1.5"/>
+  </g>
+  <!-- chi tiết mạch chip và chân nối trên ba khối AI -->
+  <g stroke="#bfe3d6" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+    <path d="M510 404L538 404M592 404L620 404"/>
+    <path d="M510 464L538 464M592 464L620 464"/>
+    <path d="M510 524L538 524M592 524L620 524"/>
+  </g>
+  <g fill="#d4bf92">
+    <circle cx="510" cy="404" r="2.5"/><circle cx="620" cy="404" r="2.5"/>
+    <circle cx="510" cy="464" r="2.5"/><circle cx="620" cy="464" r="2.5"/>
+    <circle cx="510" cy="524" r="2.5"/><circle cx="620" cy="524" r="2.5"/>
+  </g>
+  <g font-size="16" font-weight="800" fill="#f4f2ee" text-anchor="middle" letter-spacing="0.8">
+    <rect x="546" y="393" width="38" height="22" rx="5" fill="#0f4438" opacity="0.55"/>
+    <text x="565" y="410">AI</text>
+    <rect x="546" y="453" width="38" height="22" rx="5" fill="#0f4438" opacity="0.55"/>
+    <text x="565" y="470">AI</text>
+    <rect x="546" y="513" width="38" height="22" rx="5" fill="#0f4438" opacity="0.55"/>
+    <text x="565" y="530">AI</text>
+  </g>
+
+  <!-- lằn ranh AI kèm hai mũi tên đi lên -->
+  <path d="M438 366L692 366" stroke="#b42a22" stroke-width="3" stroke-dasharray="10 7" stroke-linecap="round"/>
+  <path d="M428 394L428 332" stroke="#b42a22" stroke-width="3.2" stroke-linecap="round" marker-end="url(#bt-up)"/>
+  <path d="M702 394L702 332" stroke="#b42a22" stroke-width="3.2" stroke-linecap="round" marker-end="url(#bt-up)"/>
+
+  <!-- người lâu năm đứng chao đảo trên bậc cao nhất, dang tay giữ thăng bằng -->
+  <g transform="rotate(-7 565 156)">
+    <!-- đầu -->
+    <circle cx="565" cy="74" r="13.5" fill="#17202b"/>
+    <!-- thân người có vai gọn -->
+    <path d="M551 94C551 89 557 87 565 87C573 87 579 89 579 94L576 128C576 131 573 133 569 133L561 133C557 133 554 131 554 128Z" fill="#17202b"/>
+    <!-- hai tay dang ngang giữ thăng bằng -->
+    <path d="M553 96L532 108M577 96L598 86" stroke="#17202b" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- chân đứng chênh vênh trên bậc -->
+    <path d="M559 131L555 154M571 131L576 153" stroke="#17202b" stroke-width="6.8" stroke-linecap="round"/>
+  </g>
+  <!-- vạch rung chao đảo hai bên người lâu năm -->
+  <g stroke="#b42a22" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M518 74Q510 90 518 106"/>
+    <path d="M509 80Q503 90 509 100" opacity="0.5"/>
+    <path d="M610 70Q618 86 610 102"/>
+    <path d="M619 76Q625 86 619 96" opacity="0.5"/>
+  </g>
+
+  <!-- người mới đứng dưới đất, ngước nhìn và với tay không tới bậc nào -->
+  <g>
+    <!-- đầu hơi ngẩng nhìn lên thang -->
+    <circle cx="386" cy="476" r="13.5" fill="#5b6573"/>
+    <!-- thân -->
+    <path d="M372 496C372 491 378 489 386 489C394 489 400 491 400 496L398 532C398 535 395 537 391 537L381 537C377 537 374 535 374 532Z" fill="#5b6573"/>
+    <!-- tay trái buông cầm cặp, tay phải với cao về phía thang -->
+    <path d="M374 498L364 528" stroke="#5b6573" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M397 497L426 456" stroke="#5b6573" stroke-width="6.5" stroke-linecap="round"/>
+    <!-- chiếc cặp nhỏ -->
+    <rect x="348" y="527" width="22" height="17" rx="4" fill="#8a6d2f"/>
+    <path d="M355 527L355 523L363 523L363 527" fill="none" stroke="#8a6d2f" stroke-width="2"/>
+    <!-- hai chân đứng vững trên mặt đất -->
+    <path d="M380 535L377 564M392 535L396 564" stroke="#5b6573" stroke-width="6.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- cột chú thích bên trái -->
+  <g filter="url(#bt-sh)">
+    <!-- thẻ người lâu năm -->
+    <rect x="116" y="64" width="280" height="82" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+    <rect x="391" y="78" width="5" height="54" rx="2.5" fill="#17202b"/>
+    <text x="374" y="99" font-size="19" font-weight="700" fill="#17202b" text-anchor="end">Người lâu năm</text>
+    <text x="374" y="126" font-size="16" fill="#5b6573" text-anchor="end">cũng không ngồi vững</text>
+
+    <!-- thẻ lằn ranh AI -->
+    <rect x="122" y="324" width="264" height="96" rx="14" fill="#ffffff" stroke="#b42a22" stroke-width="1.8"/>
+    <rect x="381" y="338" width="5" height="68" rx="2.5" fill="#b42a22"/>
+    <text x="364" y="357" font-size="19" font-weight="700" fill="#b42a22" text-anchor="end">Lằn ranh AI</text>
+    <text x="364" y="382" font-size="16" fill="#5b6573" text-anchor="end">dâng lên sau mỗi đợt</text>
+    <text x="364" y="404" font-size="16" fill="#5b6573" text-anchor="end">mô hình mới</text>
+
+    <!-- thẻ người mới vào nghề -->
+    <rect x="78" y="458" width="254" height="92" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+    <rect x="327" y="472" width="5" height="64" rx="2.5" fill="#5b6573"/>
+    <text x="310" y="492" font-size="19" font-weight="700" fill="#17202b" text-anchor="end">Người mới vào nghề</text>
+    <text x="310" y="517" font-size="16" fill="#5b6573" text-anchor="end">không có bậc đầu</text>
+    <text x="310" y="538" font-size="16" fill="#5b6573" text-anchor="end">để bước lên</text>
+  </g>
+  <!-- nét nối mảnh từ thẻ trái sang hình -->
+  <path d="M396 105L478 105" stroke="#c9cfd7" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M386 366L416 366" stroke="#b42a22" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+
+  <!-- ngoặc gom nhóm và thẻ chú thích bên phải -->
+  <g fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M660 154L672 154L672 290L660 290" stroke="#8993a0"/>
+    <path d="M672 222L726 222" stroke="#8993a0" stroke-width="2" stroke-dasharray="4 4"/>
+
+    <path d="M718 331L728 331L728 351L718 351" stroke="#3fa38a"/>
+    <path d="M728 341L746 341" stroke="#3fa38a" stroke-width="2"/>
+
+    <path d="M660 384L672 384L672 544L660 544" stroke="#1d7563"/>
+    <path d="M672 464L726 464" stroke="#1d7563" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
+
+  <g filter="url(#bt-sh)">
+    <!-- nhóm 1: còn giữ được -->
+    <rect x="726" y="164" width="356" height="108" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+    <rect x="726" y="178" width="5" height="80" rx="2.5" fill="#1f3a5a"/>
+    <text x="748" y="201" font-size="19" font-weight="700" fill="#17202b">Còn giữ được</text>
+    <text x="748" y="229" font-size="16" fill="#5b6573">kinh nghiệm, hiểu việc,</text>
+    <text x="748" y="253" font-size="16" fill="#5b6573">chịu trách nhiệm khi có sự cố</text>
+
+    <!-- nhóm 2: đang bị lấn -->
+    <rect x="746" y="300" width="336" height="82" rx="14" fill="#ffffff" stroke="#3fa38a" stroke-width="1.8"/>
+    <rect x="746" y="314" width="5" height="54" rx="2.5" fill="#3fa38a"/>
+    <text x="768" y="335" font-size="19" font-weight="700" fill="#1d7563">Đang bị lấn</text>
+    <text x="768" y="362" font-size="16" fill="#5b6573">thiết kế, review, soạn hợp đồng</text>
+
+    <!-- nhóm 3: AI làm tốt hơn người mới -->
+    <rect x="726" y="408" width="356" height="112" rx="14" fill="#edf7f3" stroke="#1d7563" stroke-width="1.8"/>
+    <rect x="726" y="422" width="5" height="84" rx="2.5" fill="#1d7563"/>
+    <text x="748" y="446" font-size="19" font-weight="700" fill="#1d7563">AI làm tốt hơn người mới</text>
+    <text x="748" y="474" font-size="16" fill="#344254">code theo mẫu, bản dịch nháp,</text>
+    <text x="748" y="498" font-size="16" fill="#344254">nhập liệu, câu hỏi lặp lại</text>
+  </g>
+</svg>
