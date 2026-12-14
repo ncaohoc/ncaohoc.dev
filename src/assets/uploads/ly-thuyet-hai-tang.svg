@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <!-- bóng đổ mềm cho thẻ -->
+    <filter id="kc-sh" x="-14%" y="-18%" width="128%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+      <feOffset dy="4" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.12 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="kc-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#263547"/>
+      <stop offset="100%" stop-color="#17202b"/>
+    </linearGradient>
+    <marker id="kc-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#b42a22"/>
+    </marker>
+    <marker id="kc-t" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#1d7563"/>
+    </marker>
+  </defs>
+
+  <!-- nền giấy bo góc của bài viết -->
+  <rect width="1200" height="640" rx="24" fill="#f4f2ee"/>
+  <rect x="14" y="14" width="1172" height="612" rx="18" fill="none" stroke="#ebe6dc" stroke-width="1.5"/>
+
+  <!-- tiêu đề -->
+  <g text-anchor="middle">
+    <text x="600" y="62" font-size="22" font-weight="800" fill="#17202b">Chính phủ đứng giữa một ván kéo co</text>
+    <text x="600" y="90" font-size="16" fill="#5b6573">ba bên kéo về phía tăng tốc, bên hãm lại thì ít lá phiếu nhất</text>
+  </g>
+
+  <!-- hướng kéo của hai đội -->
+  <path d="M520 128L120 128" stroke="#b42a22" stroke-width="3" stroke-linecap="round" marker-end="url(#kc-r)"/>
+  <rect x="226" y="114" width="188" height="28" rx="14" fill="#f4f2ee"/>
+  <text x="320" y="134" font-size="16" font-weight="700" fill="#b42a22" text-anchor="middle">kéo về tăng tốc</text>
+  <path d="M800 128L1080 128" stroke="#1d7563" stroke-width="3" stroke-linecap="round" marker-end="url(#kc-t)"/>
+  <rect x="852" y="114" width="176" height="28" rx="14" fill="#f4f2ee"/>
+  <text x="940" y="134" font-size="16" font-weight="700" fill="#1d7563" text-anchor="middle">kéo về hãm lại</text>
+
+  <!-- thẻ của từng người kéo, nhãn nhỏ cho biết thuộc ván nào -->
+  <g filter="url(#kc-sh)">
+    <rect x="80" y="158" width="150" height="146" rx="12" fill="#fff" stroke="#e3d6d4" stroke-width="1.5"/>
+    <rect x="238" y="158" width="150" height="146" rx="12" fill="#fff" stroke="#e3d6d4" stroke-width="1.5"/>
+    <rect x="396" y="158" width="180" height="146" rx="12" fill="#fff" stroke="#e3d6d4" stroke-width="1.5"/>
+    <rect x="814" y="158" width="252" height="146" rx="12" fill="#fff" stroke="#bfe3d6" stroke-width="1.5"/>
+  </g>
+  <g fill="#b42a22">
+    <rect x="80" y="158" width="150" height="5" rx="2.5"/>
+    <rect x="238" y="158" width="150" height="5" rx="2.5"/>
+    <rect x="396" y="158" width="180" height="5" rx="2.5"/>
+  </g>
+  <rect x="814" y="158" width="252" height="5" rx="2.5" fill="#1d7563"/>
+  <g text-anchor="middle" font-size="15" font-weight="700">
+    <rect x="111" y="174" width="88" height="22" rx="11" fill="#e8eef5"/>
+    <text x="155" y="190" fill="#1f3a5a">đối ngoại</text>
+    <rect x="269" y="174" width="88" height="22" rx="11" fill="#e8eef5"/>
+    <text x="313" y="190" fill="#1f3a5a">đối ngoại</text>
+    <rect x="436" y="174" width="100" height="22" rx="11" fill="#f5eedd"/>
+    <text x="486" y="190" fill="#8a6d2f">trong nước</text>
+    <rect x="890" y="174" width="100" height="22" rx="11" fill="#f5eedd"/>
+    <text x="940" y="190" fill="#8a6d2f">trong nước</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="155" y="222" font-size="17" font-weight="700" fill="#17202b">Mỹ, Trung Quốc</text>
+    <text x="155" y="248" font-size="15" fill="#5b6573">không ai dám dừng</text>
+    <text x="155" y="270" font-size="15" fill="#5b6573">chạy đua an ninh</text>
+    <text x="313" y="222" font-size="17" font-weight="700" fill="#17202b">Các nước khác</text>
+    <text x="313" y="248" font-size="15" fill="#5b6573">thi nhau hạ rào</text>
+    <text x="313" y="270" font-size="15" fill="#5b6573">để hút vốn</text>
+    <text x="486" y="222" font-size="17" font-weight="700" fill="#17202b">Boomer, Gen X</text>
+    <text x="486" y="244" font-size="15" fill="#5b6573">cần AI làm ra của cải</text>
+    <text x="486" y="263" font-size="15" fill="#5b6573">thay lớp trẻ đã nản</text>
+    <text x="940" y="222" font-size="17" font-weight="700" fill="#17202b">Millennial, Gen Z</text>
+    <text x="940" y="244" font-size="15" fill="#5b6573">đến sau, thấy luật chơi bất công</text>
+    <text x="940" y="263" font-size="15" fill="#5b6573">dần bỏ cuộc, ít đi bầu</text>
+  </g>
+
+  <!-- lá phiếu: boomer, Gen X đông và đi bầu đều, millennial, Gen Z ít đi bầu (lá trống là phiếu không dùng) -->
+  <rect x="434" y="274" width="16" height="20" rx="3" fill="#fff" stroke="#8a6d2f" stroke-width="1.5"/><path d="M438 284L441 288L446 280" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="456" y="274" width="16" height="20" rx="3" fill="#fff" stroke="#8a6d2f" stroke-width="1.5"/><path d="M460 284L463 288L468 280" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="478" y="274" width="16" height="20" rx="3" fill="#fff" stroke="#8a6d2f" stroke-width="1.5"/><path d="M482 284L485 288L490 280" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="500" y="274" width="16" height="20" rx="3" fill="#fff" stroke="#8a6d2f" stroke-width="1.5"/><path d="M504 284L507 288L512 280" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="522" y="274" width="16" height="20" rx="3" fill="#fff" stroke="#8a6d2f" stroke-width="1.5"/><path d="M526 284L529 288L534 280" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="888" y="274" width="16" height="20" rx="3" fill="#fff" stroke="#8a6d2f" stroke-width="1.5"/><path d="M892 284L895 288L900 280" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="910" y="274" width="16" height="20" rx="3" fill="#fff" stroke="#8a6d2f" stroke-width="1.5"/><path d="M914 284L917 288L922 280" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="932" y="274" width="16" height="20" rx="3" fill="none" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <rect x="954" y="274" width="16" height="20" rx="3" fill="none" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <rect x="976" y="274" width="16" height="20" rx="3" fill="none" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <!-- mặt đất -->
+  <ellipse cx="600" cy="522" rx="520" ry="8" fill="#e6e1d6"/>
+  <path d="M70 518L1130 518" stroke="#c9ced6" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- vạch giữa sân -->
+  <path d="M600 378L600 518" stroke="#5b6573" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="600" y="546" font-size="15" fill="#5b6573" text-anchor="middle">vạch giữa</text>
+
+  <!-- sợi dây -->
+  <path d="M96 398L1104 398" stroke="#8a6d2f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M96 398L1104 398" stroke="#d4bf92" stroke-width="3" stroke-dasharray="7 5"/>
+
+  <!-- ba người kéo về tăng tốc: ngả người sang trái -->
+  <g fill="#b42a22">
+    <g transform="rotate(-16 155 518)">
+      <circle cx="155" cy="330" r="16"/>
+      <rect x="141" y="350" width="28" height="80" rx="11"/>
+      <path d="M149 428L139 518M161 428L171 518" stroke="#b42a22" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-16 315 518)">
+      <circle cx="315" cy="330" r="16"/>
+      <rect x="301" y="350" width="28" height="80" rx="11"/>
+      <path d="M309 428L299 518M321 428L331 518" stroke="#b42a22" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(-16 475 518)">
+      <circle cx="475" cy="330" r="16"/>
+      <rect x="461" y="350" width="28" height="80" rx="11"/>
+      <path d="M469 428L459 518M481 428L491 518" stroke="#b42a22" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- tay nắm dây -->
+  <g stroke="#b42a22" stroke-width="8" stroke-linecap="round">
+    <path d="M114 372L158 398"/>
+    <path d="M274 372L318 398"/>
+    <path d="M434 372L478 398"/>
+  </g>
+
+  <!-- một người kéo về hãm lại: ngả người sang phải -->
+  <g fill="#1d7563" transform="rotate(16 940 518)">
+    <circle cx="940" cy="330" r="16"/>
+    <rect x="926" y="350" width="28" height="80" rx="11"/>
+    <path d="M934 428L924 518M946 428L956 518" stroke="#1d7563" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path d="M981 372L937 398" stroke="#1d7563" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- nút dây là chính phủ, đã bị kéo lệch khỏi vạch giữa -->
+  <path d="M540 372L540 398" stroke="#17202b" stroke-width="3"/>
+  <circle cx="540" cy="398" r="11" fill="#17202b" stroke="#f4f2ee" stroke-width="3"/>
+  <g filter="url(#kc-sh)">
+    <rect x="478" y="316" width="124" height="56" rx="12" fill="url(#kc-ink)"/>
+    <text x="540" y="343" font-size="18" font-weight="800" fill="#f4f2ee" text-anchor="middle">Chính phủ</text>
+    <text x="540" y="363" font-size="15" fill="#c9cfd7" text-anchor="middle">bị kéo lệch</text>
+  </g>
+  <path d="M594 440L556 440" stroke="#b42a22" stroke-width="3" stroke-linecap="round" marker-end="url(#kc-r)"/>
+
+  <!-- kết luận -->
+  <g filter="url(#kc-sh)">
+    <rect x="300" y="566" width="600" height="44" rx="12" fill="#fff" stroke="#d6d2c8" stroke-width="1.5"/>
+    <rect x="300" y="576" width="5" height="24" rx="2.5" fill="#b42a22"/>
+    <text x="600" y="594" font-size="17" font-weight="700" fill="#17202b" text-anchor="middle">Muốn phanh cũng khó: dây đã lệch về phía tăng tốc.</text>
+  </g>
+</svg>

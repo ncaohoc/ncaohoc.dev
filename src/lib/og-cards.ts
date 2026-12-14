@@ -8,6 +8,7 @@ import { albumSlug, albumCover } from './albums';
 import { cv } from '../data/cv';
 import gpusShot from '../assets/uploads/gpu-toggle-gpus.png';
 import egpuPhoto from '../assets/uploads/egpu-box-tren-ke.jpg';
+import ouroborosArt from '../assets/uploads/ly-thuyet-ouroboros-og.svg';
 
 export type Visual =
   | { kind: 'image'; src: ImageMetadata; note?: [string, string]; pos?: string } // pos: object-position của ảnh
@@ -34,6 +35,8 @@ export async function buildCards(): Promise<Card[]> {
     items.filter((i) => !i.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   const blog = live(await getCollection('blog'));
+  // Thẻ của từng bài lấy cả bài nháp, để ảnh og có sẵn trước khi đăng (trang /og/ chỉ chạy ở dev)
+  const blogAll = (await getCollection('blog')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   const sheets = live(await getCollection('cheatsheets'));
   const projects = live(await getCollection('projects'));
   const games = live(await getCollection('games'));
@@ -63,6 +66,11 @@ export async function buildCards(): Promise<Card[]> {
       accent: 'eGPU',
       desc: 'Hộp mica kín bụi, quạt 12cm tự chỉnh tốc độ theo nhiệt độ.',
       visual: { kind: 'image', src: egpuPhoto, pos: 'center 88%', note: ['Mạch PWM + cảm biến nhiệt', 'Máy nghỉ thì êm, chơi game thì mát'] },
+    },
+    'blog-ly-thuyet-tro-choi-va-ai': {
+      accent: 'lý thuyết trò chơi',
+      desc: 'Không cần âm mưu, chỉ cần động cơ trùng nhau.',
+      visual: { kind: 'image', src: ouroborosArt },
     },
     'giai-tri-game-of-life': { accent: 'Life', visual: { kind: 'life' } },
   };
@@ -138,7 +146,7 @@ export async function buildCards(): Promise<Card[]> {
       desc: 'Gameplay, architecture, optimization and custom tools with Unity and C#.',
       visual: { kind: 'stats', items: cv.highlights },
     },
-    ...blog.map((p): Card => ({
+    ...blogAll.map((p): Card => ({
       key: `blog-${p.id}`,
       kicker: 'Blog',
       title: p.data.title,

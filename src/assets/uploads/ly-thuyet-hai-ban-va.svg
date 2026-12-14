@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <!-- bóng đổ mềm cho thẻ -->
+    <filter id="bv-sh" x="-14%" y="-18%" width="128%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+      <feOffset dy="4" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.12 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="bv-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#263547"/>
+      <stop offset="100%" stop-color="#17202b"/>
+    </linearGradient>
+    <linearGradient id="bv-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#248873"/>
+      <stop offset="100%" stop-color="#155c4d"/>
+    </linearGradient>
+    <marker id="bv-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#5b6573"/>
+    </marker>
+    <marker id="bv-t" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#1d7563"/>
+    </marker>
+    <marker id="bv-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#b42a22"/>
+    </marker>
+    <!-- lá phiếu còn nguyên -->
+    <g id="bv-ok">
+      <rect x="0" y="0" width="16" height="20" rx="3" fill="#fff" stroke="#8a6d2f" stroke-width="1.5"/>
+      <path d="M4 10L7 14L12 6" fill="none" stroke="#8a6d2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <!-- lá phiếu bị mất -->
+    <g id="bv-lost">
+      <rect x="0" y="0" width="16" height="20" rx="3" fill="#f6e4e2" stroke="#b42a22" stroke-width="1.5"/>
+      <path d="M4 6L12 14M12 6L4 14" stroke="#b42a22" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- nền giấy bo góc của bài viết -->
+  <rect width="1200" height="640" rx="24" fill="#f4f2ee"/>
+  <rect x="14" y="14" width="1172" height="612" rx="18" fill="none" stroke="#ebe6dc" stroke-width="1.5"/>
+
+  <!-- nút gốc: bài toán của chính trị gia -->
+  <g filter="url(#bv-sh)">
+    <rect x="390" y="34" width="420" height="78" rx="16" fill="url(#bv-ink)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="600" y="66" font-size="21" font-weight="800" fill="#f4f2ee">Thiếu người làm, quỹ hưu căng</text>
+    <text x="600" y="94" font-size="16" fill="#c9cfd7">vá bằng gì để ít mất phiếu nhất?</text>
+  </g>
+
+  <!-- hai nhánh -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M520 112C520 150 300 140 300 176" stroke="#5b6573" marker-end="url(#bv-g)"/>
+    <path d="M680 112C680 150 900 140 900 176" stroke="#1d7563" stroke-width="4" marker-end="url(#bv-t)"/>
+  </g>
+
+  <!-- bản vá 1: nhập cư -->
+  <g filter="url(#bv-sh)">
+    <rect x="80" y="186" width="440" height="236" rx="16" fill="#fff" stroke="#d6d2c8" stroke-width="1.5"/>
+  </g>
+  <path d="M96 186H504A16 16 0 0 1 520 202V232H80V202A16 16 0 0 1 96 186Z" fill="#e8eef5"/>
+  <text x="104" y="216" font-size="18" font-weight="800" fill="#1f3a5a">Bản vá 1 · Nhập cư</text>
+
+  <g font-size="15" fill="#5b6573">
+    <text x="104" y="268">Lấp chỗ thiếu người</text>
+    <text x="104" y="314">Giá phải trả bằng phiếu</text>
+  </g>
+  <g font-size="16" font-weight="700" text-anchor="end">
+    <text x="496" y="268" fill="#1d7563">nhanh, có thật</text>
+    <text x="496" y="314" fill="#b42a22">mất nhiều phiếu</text>
+  </g>
+  <use href="#bv-lost" x="386" y="328"/>
+  <use href="#bv-lost" x="408" y="328"/>
+  <use href="#bv-lost" x="430" y="328"/>
+  <use href="#bv-ok" x="452" y="328"/>
+  <use href="#bv-ok" x="474" y="328"/>
+  <path d="M104 366H496" stroke="#ebe6dc" stroke-width="1.5"/>
+  <text x="104" y="394" font-size="15" fill="#5b6573">tranh cãi bản sắc, đảng chống nhập cư lớn lên</text>
+
+  <!-- bản vá 2: AI, được chọn -->
+  <g filter="url(#bv-sh)">
+    <rect x="680" y="186" width="440" height="236" rx="16" fill="#fff" stroke="#1d7563" stroke-width="2.5"/>
+  </g>
+  <path d="M696 186H1104A16 16 0 0 1 1120 202V232H680V202A16 16 0 0 1 696 186Z" fill="url(#bv-teal)"/>
+  <text x="704" y="216" font-size="18" font-weight="800" fill="#f4f2ee">Bản vá 2 · AI</text>
+  <rect x="972" y="196" width="132" height="28" rx="14" fill="#f4f2ee"/>
+  <path d="M986 210L991 215L999 205" fill="none" stroke="#1d7563" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1048" y="216" font-size="15" font-weight="700" fill="#1d7563" text-anchor="middle">được chọn</text>
+
+  <g font-size="15" fill="#5b6573">
+    <text x="704" y="268">Lấp chỗ thiếu người</text>
+    <text x="704" y="314">Giá phải trả bằng phiếu</text>
+  </g>
+  <g font-size="16" font-weight="700" text-anchor="end">
+    <text x="1096" y="268" fill="#8a6d2f">một lời hứa năng suất</text>
+    <text x="1096" y="314" fill="#1d7563">gần như không mất</text>
+  </g>
+  <use href="#bv-ok" x="986" y="328"/>
+  <use href="#bv-ok" x="1008" y="328"/>
+  <use href="#bv-ok" x="1030" y="328"/>
+  <use href="#bv-ok" x="1052" y="328"/>
+  <use href="#bv-ok" x="1074" y="328"/>
+  <path d="M704 366H1096" stroke="#ebe6dc" stroke-width="1.5"/>
+  <text x="704" y="394" font-size="15" fill="#5b6573">máy không cần visa, không đi bầu, không xuống đường</text>
+
+  <!-- ai trả giá cho bản vá AI -->
+  <path d="M900 422L900 466" stroke="#b42a22" stroke-width="3" stroke-linecap="round" marker-end="url(#bv-r)"/>
+  <g filter="url(#bv-sh)">
+    <rect x="680" y="476" width="440" height="128" rx="16" fill="#fff" stroke="#b42a22" stroke-width="2"/>
+  </g>
+  <rect x="680" y="494" width="5" height="92" rx="2.5" fill="#b42a22"/>
+  <text x="704" y="510" font-size="18" font-weight="800" fill="#b42a22">Ai trả giá? Người trẻ</text>
+  <text x="704" y="538" font-size="15" fill="#17202b">AI lấy những bậc đầu tiên trên thang nghề</text>
+  <text x="704" y="562" font-size="15" fill="#5b6573">nhưng họ ít phiếu, biểu tình không thành</text>
+  <text x="704" y="584" font-size="15" fill="#5b6573">lời đe doạ đáng tin ở thùng phiếu</text>
+
+  <!-- bằng chứng từ châu Âu -->
+  <g filter="url(#bv-sh)">
+    <rect x="80" y="476" width="440" height="128" rx="16" fill="#ebe6dc" stroke="#ded8cc" stroke-width="1.2"/>
+  </g>
+  <text x="104" y="508" font-size="15" font-weight="700" fill="#5b6573" letter-spacing="1.2">CHÂU ÂU ĐÃ THẤY TRƯỚC</text>
+  <g font-size="15">
+    <text x="104" y="536" fill="#17202b"><tspan font-weight="700">Anh 2010</tspan><tspan fill="#5b6573"> · học phí tăng gần gấp ba</tspan></text>
+    <text x="104" y="560" fill="#17202b"><tspan font-weight="700">Tây Ban Nha</tspan><tspan fill="#5b6573"> · việc làm 2011, tiền nhà 2024–2025</tspan></text>
+    <text x="104" y="586" fill="#17202b"><tspan font-weight="700">Kết quả</tspan><tspan fill="#5b6573"> · quyền lợi người già vẫn được giữ</tspan></text>
+  </g>
+  <path d="M524 540L672 540" stroke="#b42a22" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" marker-end="url(#bv-r)"/>
+  <rect x="548" y="526" width="100" height="26" rx="13" fill="#f4f2ee"/>
+  <text x="598" y="544" font-size="15" font-weight="700" fill="#b42a22" text-anchor="middle">tiếng nói yếu</text>
+</svg>

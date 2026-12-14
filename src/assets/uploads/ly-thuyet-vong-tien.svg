@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <!-- bóng đổ mềm cho thẻ và huy hiệu tâm -->
+    <filter id="vt-sh" x="-14%" y="-18%" width="128%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+      <feOffset dy="5" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.12 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- chuyển sắc thẻ tối nhà làm chip -->
+    <linearGradient id="vt-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#263547"/>
+      <stop offset="100%" stop-color="#17202b"/>
+    </linearGradient>
+    <!-- chuyển sắc thẻ xanh Lab AI -->
+    <linearGradient id="vt-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#248873"/>
+      <stop offset="100%" stop-color="#155c4d"/>
+    </linearGradient>
+    <!-- đầu mũi tên đỏ vòng tiền -->
+    <marker id="vt-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#b42a22"/>
+    </marker>
+    <!-- đầu mũi tên xám dòng tiền thật -->
+    <marker id="vt-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#5b6573"/>
+    </marker>
+  </defs>
+
+  <!-- nền giấy bo góc của bài viết -->
+  <rect width="1200" height="640" rx="24" fill="#f4f2ee"/>
+  <rect x="14" y="14" width="1172" height="612" rx="18" fill="none" stroke="#ebe6dc" stroke-width="1.5"/>
+
+  <!-- hệ đường tròn đồng tâm tạo cảm giác guồng quay dòng tiền (tâm dịch nhẹ sang trái cx=518) -->
+  <circle cx="518" cy="316" r="222" fill="none" stroke="#e4dfd4" stroke-width="1.5"/>
+  <circle cx="518" cy="316" r="206" fill="none" stroke="#cfc9bc" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- đĩa sáng ở tâm vòng tiền chứa các chỉ số tăng ảo -->
+  <g filter="url(#vt-sh)">
+    <circle cx="518" cy="316" r="126" fill="#ffffff" stroke="#e8d9b8" stroke-width="3"/>
+    <circle cx="518" cy="316" r="115" fill="none" stroke="#e8d9b8" stroke-width="1.2" stroke-dasharray="3 6"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="518" y="270" font-size="19" font-weight="800" fill="#17202b">doanh thu <tspan fill="#b42a22">↑</tspan></text>
+    <text x="518" y="302" font-size="19" font-weight="800" fill="#17202b">định giá <tspan fill="#b42a22">↑</tspan></text>
+    <text x="518" y="334" font-size="19" font-weight="800" fill="#17202b">huy động thêm <tspan fill="#b42a22">↑</tspan></text>
+    <line x1="470" y1="350" x2="566" y2="350" stroke="#d4bf92" stroke-width="2" stroke-linecap="round"/>
+    <text x="518" y="376" font-size="15" fill="#5b6573">phần lớn là giá trị</text>
+    <text x="518" y="396" font-size="15" fill="#5b6573">trên giấy</text>
+  </g>
+
+  <!-- ba cung mũi tên đỏ chạy theo chiều kim đồng hồ quanh vòng -->
+  <g fill="none" stroke="#b42a22" stroke-width="4.5" stroke-linecap="round" marker-end="url(#vt-r)">
+    <!-- Nhà làm chip -> Lab AI -->
+    <path d="M663.7 170.3A206 206 0 0 1 716.0 372.8"/>
+    <!-- Lab AI -> Hạ tầng cloud -->
+    <path d="M644.8 478.3A206 206 0 0 1 391.2 478.3"/>
+    <!-- Hạ tầng cloud -> Nhà làm chip -->
+    <path d="M320.0 372.8A206 206 0 0 1 372.3 170.3"/>
+  </g>
+
+  <!-- nhãn ba chặng dòng tiền dạng thẻ nổi -->
+  <g font-size="16" font-weight="700" text-anchor="middle">
+    <rect x="742" y="238" width="166" height="34" rx="17" fill="#f6e4e2" stroke="#b42a22" stroke-width="1.3"/>
+    <text x="825" y="261" fill="#b42a22">rót vốn, cổ phần</text>
+
+    <rect x="418" y="544" width="200" height="34" rx="17" fill="#f6e4e2" stroke="#b42a22" stroke-width="1.3"/>
+    <text x="518" y="567" fill="#b42a22">trả tiền thuê hạ tầng</text>
+
+    <rect x="166" y="238" width="116" height="34" rx="17" fill="#f6e4e2" stroke="#b42a22" stroke-width="1.3"/>
+    <text x="224" y="261" fill="#b42a22">mua chip</text>
+  </g>
+
+  <!-- ba thực thể chính trên vòng tròn -->
+  <!-- 1. Nhà làm chip (đỉnh) -->
+  <g filter="url(#vt-sh)">
+    <rect x="380" y="64" width="276" height="84" rx="14" fill="url(#vt-ink)" stroke="#34465c" stroke-width="1.5"/>
+    <!-- biểu tượng con chip nhỏ -->
+    <g transform="translate(402 88)" stroke="#d4bf92" stroke-width="2" fill="none">
+      <rect x="6" y="6" width="24" height="24" rx="4" fill="#243547"/>
+      <rect x="12" y="12" width="12" height="12" rx="2" fill="#d4bf92" stroke="none"/>
+      <path d="M12 1V6M24 1V6M12 30V35M24 30V35M1 12H6M1 24H6M30 12H35M30 24H35" stroke-linecap="round"/>
+    </g>
+    <text x="454" y="102" font-size="21" font-weight="700" fill="#f4f2ee">Nhà làm chip</text>
+    <text x="454" y="129" font-size="16" fill="#c9cfd7">ví dụ: Nvidia</text>
+  </g>
+
+  <!-- 2. Lab AI (dưới phải) -->
+  <g filter="url(#vt-sh)">
+    <rect x="598" y="382" width="256" height="84" rx="14" fill="url(#vt-teal)" stroke="#0f4438" stroke-width="1.5"/>
+    <!-- biểu tượng mạng nút AI nhỏ -->
+    <g transform="translate(620 406)" stroke="#bfe3d6" stroke-width="2" fill="none">
+      <path d="M6 18L18 6L30 18L18 30Z"/>
+      <path d="M6 18H30"/>
+      <circle cx="6" cy="18" r="3.5" fill="#e8d9b8" stroke="none"/>
+      <circle cx="18" cy="6" r="3.5" fill="#bfe3d6" stroke="none"/>
+      <circle cx="30" cy="18" r="3.5" fill="#e8d9b8" stroke="none"/>
+      <circle cx="18" cy="30" r="3.5" fill="#bfe3d6" stroke="none"/>
+    </g>
+    <text x="672" y="420" font-size="21" font-weight="700" fill="#f4f2ee">Lab AI</text>
+    <text x="672" y="447" font-size="16" fill="#d5ece6">ví dụ: OpenAI</text>
+  </g>
+
+  <!-- 3. Hạ tầng cloud (dưới trái) -->
+  <g filter="url(#vt-sh)">
+    <rect x="182" y="382" width="256" height="84" rx="14" fill="#ffffff" stroke="#1f3a5a" stroke-width="1.8"/>
+    <!-- biểu tượng cụm máy chủ cloud -->
+    <g transform="translate(204 406)">
+      <rect x="2" y="4" width="32" height="11" rx="3" fill="#1f3a5a"/>
+      <rect x="2" y="21" width="32" height="11" rx="3" fill="#1f3a5a"/>
+      <circle cx="9" cy="9.5" r="2" fill="#3fa38a"/>
+      <circle cx="9" cy="26.5" r="2" fill="#d4bf92"/>
+      <path d="M16 9.5H28M16 26.5H28" stroke="#c9cfd7" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <text x="256" y="420" font-size="21" font-weight="700" fill="#17202b">Hạ tầng cloud</text>
+    <text x="256" y="447" font-size="16" fill="#5b6573">ví dụ: Oracle</text>
+  </g>
+
+  <!-- câu hỏi bên ngoài vòng: tiền thật từ người dùng cuối -->
+  <path d="M956 490Q910 470 864 446" fill="none" stroke="#5b6573" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" marker-end="url(#vt-g)"/>
+  <g filter="url(#vt-sh)">
+    <rect x="904" y="492" width="248" height="104" rx="16" fill="#faf9f6" stroke="#5b6573" stroke-width="2" stroke-dasharray="7 5"/>
+    <!-- đồng xu dấu hỏi -->
+    <circle cx="1028" cy="492" r="18" fill="#e8d9b8" stroke="#8a6d2f" stroke-width="2"/>
+    <text x="1028" y="499" font-size="20" font-weight="800" fill="#8a6d2f" text-anchor="middle">?</text>
+    <text x="1028" y="542" font-size="19" font-weight="700" fill="#17202b" text-anchor="middle">Người dùng cuối</text>
+    <text x="1028" y="570" font-size="16" fill="#5b6573" text-anchor="middle">trả bao nhiêu tiền thật?</text>
+  </g>
+</svg>

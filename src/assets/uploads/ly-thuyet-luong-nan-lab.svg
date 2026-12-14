@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <!-- bóng đổ mềm cho ô ma trận và thẻ -->
+    <filter id="ln-sh" x="-10%" y="-14%" width="120%" height="138%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5.5" result="b"/>
+      <feOffset dy="5" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.11 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- bóng sâu hơn cho ô cân bằng Nash -->
+    <filter id="ln-sh-nash" x="-12%" y="-16%" width="124%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7.5" result="b"/>
+      <feOffset dy="7" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.24 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- chuyển sắc ô cùng đi chậm -->
+    <linearGradient id="ln-safe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7efe6"/>
+      <stop offset="100%" stop-color="#bfe3d6"/>
+    </linearGradient>
+    <!-- chuyển sắc ô cân bằng Nash -->
+    <linearGradient id="ln-nash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#263547"/>
+      <stop offset="100%" stop-color="#17202b"/>
+    </linearGradient>
+    <!-- đầu mũi tên đỏ chỉ nước đổi -->
+    <marker id="ln-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M0 1L9 5L0 9L2.2 5Z" fill="#b42a22"/>
+    </marker>
+  </defs>
+
+  <!-- nền giấy bo góc của bài viết -->
+  <rect width="1200" height="640" rx="24" fill="#f4f2ee"/>
+  <rect x="14" y="14" width="1172" height="612" rx="18" fill="none" stroke="#ebe6dc" stroke-width="1.5"/>
+
+  <!-- khay nền ma trận 2×2 -->
+  <rect x="218" y="96" width="800" height="398" rx="20" fill="#ebe6dc" stroke="#ded8cc" stroke-width="1.5"/>
+
+  <!-- nhãn hai cột của Lab B -->
+  <g text-anchor="middle" font-size="18" font-weight="700">
+    <rect x="320" y="38" width="204" height="42" rx="21" fill="#e3f3ec" stroke="#3fa38a" stroke-width="1.5"/>
+    <text x="422" y="65" fill="#145749">Lab B đi chậm</text>
+
+    <rect x="712" y="38" width="204" height="42" rx="21" fill="#f6e4e2" stroke="#b42a22" stroke-width="1.5"/>
+    <text x="814" y="65" fill="#b42a22">Lab B tăng tốc</text>
+  </g>
+
+  <!-- nhãn hai hàng của Lab A -->
+  <g text-anchor="middle" font-size="18" font-weight="700">
+    <rect x="46" y="160" width="150" height="80" rx="14" fill="#e3f3ec" stroke="#3fa38a" stroke-width="1.5"/>
+    <text x="121" y="194" fill="#145749">Lab A</text>
+    <text x="121" y="220" fill="#1d7563">đi chậm</text>
+
+    <rect x="46" y="352" width="150" height="80" rx="14" fill="#f6e4e2" stroke="#b42a22" stroke-width="1.5"/>
+    <text x="121" y="386" fill="#b42a22">Lab A</text>
+    <text x="121" y="412" fill="#b42a22">tăng tốc</text>
+  </g>
+
+  <!-- bốn ô kết cục của ma trận -->
+  <!-- ô 1: cả hai đi chậm (tốt nhất cho ngành) -->
+  <g filter="url(#ln-sh)">
+    <rect x="240" y="116" width="364" height="164" rx="14" fill="url(#ln-safe)" stroke="#3fa38a" stroke-width="1.8"/>
+  </g>
+  <!-- ô 2: A chậm, B tăng tốc -->
+  <g filter="url(#ln-sh)">
+    <rect x="632" y="116" width="364" height="164" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+  </g>
+  <!-- ô 3: A tăng tốc, B chậm -->
+  <g filter="url(#ln-sh)">
+    <rect x="240" y="310" width="364" height="164" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+  </g>
+  <!-- ô 4: cả hai cùng tăng tốc (cân bằng Nash) -->
+  <g filter="url(#ln-sh-nash)">
+    <rect x="632" y="310" width="364" height="164" rx="14" fill="url(#ln-nash)" stroke="#b42a22" stroke-width="2.5"/>
+  </g>
+
+  <!-- nội dung chữ trong bốn ô -->
+  <g text-anchor="middle">
+    <!-- ô 1 -->
+    <text x="422" y="176" font-size="21" font-weight="800" fill="#145749">Cả hai làm kỹ an toàn</text>
+    <text x="422" y="208" font-size="17" font-weight="600" fill="#17202b">A ổn · B ổn</text>
+    <text x="422" y="236" font-size="16" fill="#344254">tốt nhất cho cả ngành</text>
+
+    <!-- ô 2 -->
+    <text x="814" y="186" font-size="21" font-weight="800" fill="#17202b">B bỏ xa A</text>
+    <text x="814" y="218" font-size="17" fill="#5b6573">A tụt lại · B dẫn đầu</text>
+
+    <!-- ô 3 -->
+    <text x="422" y="382" font-size="21" font-weight="800" fill="#17202b">A bỏ xa B</text>
+    <text x="422" y="414" font-size="17" fill="#5b6573">A dẫn đầu · B tụt lại</text>
+
+    <!-- ô 4 -->
+    <text x="814" y="356" font-size="21" font-weight="800" fill="#f4f2ee">Cùng đốt tiền, cùng liều</text>
+    <text x="814" y="386" font-size="17" fill="#d6dce3">A thiệt · B thiệt</text>
+    <text x="814" y="411" font-size="15" fill="#aeb7c2">tệ hơn cùng đi chậm</text>
+    <rect x="738" y="427" width="152" height="32" rx="16" fill="#b42a22"/>
+    <text x="814" y="449" font-size="16" font-weight="700" fill="#f4f2ee">cân bằng Nash</text>
+  </g>
+
+  <!-- bốn mũi tên đỏ chỉ động lực đổi nước đi, đặt gọn ngay rãnh giữa các ô -->
+  <g fill="none" stroke="#b42a22" stroke-width="4" stroke-linecap="round" marker-end="url(#ln-arr)">
+    <!-- A đổi: đi xuống -->
+    <path d="M300 264L300 326"/>
+    <path d="M692 264L692 326"/>
+    <!-- B đổi: đi sang phải -->
+    <path d="M586 144L648 144"/>
+    <path d="M586 338L648 338"/>
+  </g>
+
+  <!-- nhãn đổi nước đi dạng thẻ có viền tách sạch khỏi mép ô -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="314" y="281" width="60" height="26" rx="13" fill="#ffffff" stroke="#b42a22" stroke-width="1.4"/>
+    <text x="344" y="299" fill="#b42a22">A đổi</text>
+
+    <rect x="706" y="281" width="60" height="26" rx="13" fill="#ffffff" stroke="#b42a22" stroke-width="1.4"/>
+    <text x="736" y="299" fill="#b42a22">A đổi</text>
+
+    <rect x="588" y="103" width="60" height="26" rx="13" fill="#ffffff" stroke="#b42a22" stroke-width="1.4"/>
+    <text x="618" y="121" fill="#b42a22">B đổi</text>
+
+    <rect x="588" y="297" width="60" height="26" rx="13" fill="#ffffff" stroke="#b42a22" stroke-width="1.4"/>
+    <text x="618" y="315" fill="#b42a22">B đổi</text>
+  </g>
+
+  <!-- hộp tóm tắt kết luận phía dưới -->
+  <g filter="url(#ln-sh)">
+    <rect x="148" y="518" width="904" height="82" rx="14" fill="#ffffff" stroke="#d6d2c8" stroke-width="1.5"/>
+    <rect x="148" y="532" width="5" height="54" rx="2.5" fill="#b42a22"/>
+    <text x="600" y="553" font-size="18" font-weight="700" fill="#17202b" text-anchor="middle">Dù đối thủ chọn gì, tăng tốc vẫn lợi hơn cho mình.</text>
+    <text x="600" y="582" font-size="16" fill="#5b6573" text-anchor="middle">Mọi nước đổi đều dẫn về ô cả hai cùng tăng tốc, dù cùng đi chậm tốt hơn.</text>
+  </g>
+</svg>

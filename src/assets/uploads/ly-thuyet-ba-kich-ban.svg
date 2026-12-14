@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="'Be Vietnam Pro','Segoe UI',system-ui,sans-serif">
+  <defs>
+    <!-- bóng đổ mềm cho thẻ -->
+    <filter id="kb-sh" x="-12%" y="-14%" width="124%" height="138%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+      <feOffset dy="6" result="o"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.125  0 0 0 0 0.17  0 0 0 0.12 0" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- chuyển sắc thẻ gốc -->
+    <linearGradient id="kb-ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#263547"/>
+      <stop offset="100%" stop-color="#17202b"/>
+    </linearGradient>
+    <!-- chuyển sắc thẻ khế ước xã hội mới -->
+    <linearGradient id="kb-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#248873"/>
+      <stop offset="100%" stop-color="#145849"/>
+    </linearGradient>
+  </defs>
+
+  <!-- nền giấy bo góc của bài viết -->
+  <rect width="1200" height="640" rx="24" fill="#f4f2ee"/>
+  <rect x="14" y="14" width="1172" height="612" rx="18" fill="none" stroke="#ebe6dc" stroke-width="1.5"/>
+
+  <!-- thẻ gốc: sau đợt sàng lọc, luật chơi chọn meta nào -->
+  <g filter="url(#kb-sh)">
+    <rect x="366" y="40" width="468" height="90" rx="16" fill="url(#kb-ink)" stroke="#3c4f65" stroke-width="1.5"/>
+    <rect x="440" y="40" width="320" height="4" rx="2" fill="#d4bf92"/>
+    <g text-anchor="middle">
+      <text x="600" y="79" font-size="22" font-weight="800" fill="#f4f2ee">Sau đợt sàng lọc</text>
+      <text x="600" y="109" font-size="17" fill="#c9cfd7">luật chơi chọn meta nào?</text>
+    </g>
+  </g>
+
+  <!-- ba nhánh rẽ theo màu đặc trưng từng kịch bản -->
+  <g fill="none" stroke-width="3.2" stroke-linecap="round">
+    <path d="M600 130L600 156" stroke="#5b6573"/>
+    <path d="M600 156C600 192 222 168 222 218" stroke="#b42a22"/>
+    <path d="M600 156L600 218" stroke="#8a6d2f"/>
+    <path d="M600 156C600 192 978 168 978 218" stroke="#1d7563"/>
+  </g>
+  <!-- nút ngã ba trung tâm và ba điểm chạm -->
+  <circle cx="600" cy="156" r="6" fill="#17202b" stroke="#f4f2ee" stroke-width="2.5"/>
+  <circle cx="222" cy="218" r="5" fill="#b42a22"/>
+  <circle cx="600" cy="218" r="5" fill="#8a6d2f"/>
+  <circle cx="978" cy="218" r="5" fill="#1d7563"/>
+
+  <!-- kịch bản 1: Phong kiến số -->
+  <g filter="url(#kb-sh)">
+    <rect x="56" y="222" width="332" height="252" rx="16" fill="#ffffff" stroke="#b42a22" stroke-width="2"/>
+    <rect x="72" y="222" width="300" height="6" rx="3" fill="#b42a22"/>
+    <!-- biểu tượng tháp độc quyền / vương miện -->
+    <circle cx="222" cy="268" r="24" fill="#f6e4e2"/>
+    <path d="M208 278L211 260L218 267L222 256L226 267L233 260L236 278Z" fill="#b42a22"/>
+    <g text-anchor="middle">
+      <text x="222" y="324" font-size="22" font-weight="800" fill="#b42a22">Phong kiến số</text>
+      <text x="222" y="358" font-size="17" fill="#17202b">vài công ty nắm compute,</text>
+      <text x="222" y="384" font-size="17" fill="#17202b">dữ liệu và mô hình</text>
+      <!-- nhãn trạng thái vòng xoáy -->
+      <rect x="112" y="414" width="220" height="38" rx="19" fill="#b42a22"/>
+      <text x="222" y="439" font-size="16" font-weight="700" fill="#f4f2ee">vòng xoáy siết tiếp</text>
+    </g>
+  </g>
+
+  <!-- kịch bản 2: Trí tuệ rẻ như điện -->
+  <g filter="url(#kb-sh)">
+    <rect x="434" y="222" width="332" height="252" rx="16" fill="#ffffff" stroke="#d4bf92" stroke-width="2"/>
+    <rect x="450" y="222" width="300" height="6" rx="3" fill="#d4bf92"/>
+    <!-- biểu tượng tia điện năng lượng -->
+    <circle cx="600" cy="268" r="24" fill="#f5eedd"/>
+    <path d="M603 253L591 270H600L597 283L609 266H600Z" fill="#8a6d2f"/>
+    <g text-anchor="middle">
+      <text x="600" y="324" font-size="22" font-weight="800" fill="#17202b">Trí tuệ rẻ như điện</text>
+      <text x="600" y="358" font-size="17" fill="#17202b">mô hình mở đủ tốt,</text>
+      <text x="600" y="384" font-size="17" fill="#17202b">độc quyền dời xuống chip, điện</text>
+      <rect x="490" y="414" width="220" height="38" rx="19" fill="#e8d9b8"/>
+      <text x="600" y="439" font-size="16" font-weight="700" fill="#17202b">vòng xoáy chậm lại</text>
+    </g>
+  </g>
+
+  <!-- kịch bản 3: Khế ước xã hội mới -->
+  <g filter="url(#kb-sh)">
+    <rect x="812" y="222" width="332" height="252" rx="16" fill="url(#kb-teal)" stroke="#0f4438" stroke-width="1.8"/>
+    <rect x="828" y="222" width="300" height="6" rx="3" fill="#bfe3d6"/>
+    <!-- biểu tượng cán cân chia sẻ -->
+    <circle cx="978" cy="268" r="24" fill="#135245"/>
+    <g stroke="#bfe3d6" stroke-width="2.2" stroke-linecap="round" fill="none">
+      <path d="M978 256V280M964 263H992M970 280H986"/>
+      <path d="M964 263L960 272H968Z" fill="#bfe3d6"/>
+      <path d="M992 263L988 272H996Z" fill="#bfe3d6"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="978" y="324" font-size="22" font-weight="800" fill="#f4f2ee">Khế ước xã hội mới</text>
+      <text x="978" y="358" font-size="17" fill="#e9f5f0">đánh thuế phần lời của AI</text>
+      <text x="978" y="384" font-size="17" fill="#e9f5f0">nuôi cả người già lẫn người trẻ</text>
+      <rect x="868" y="414" width="220" height="38" rx="19" fill="#f4f2ee"/>
+      <text x="978" y="439" font-size="16" font-weight="700" fill="#1d7563">vòng xoáy bị cắt</text>
+    </g>
+  </g>
+
+  <!-- dải ghi chú đánh giá dưới từng nhánh -->
+  <g stroke="#cfc9bc" stroke-width="2" stroke-dasharray="3 4">
+    <path d="M222 476L222 498"/>
+    <path d="M600 476L600 498"/>
+    <path d="M978 476L978 498"/>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#5b6573">
+    <rect x="56" y="498" width="332" height="74" rx="12" fill="#ebe6dc" stroke="#ded8cc" stroke-width="1.2"/>
+    <text x="222" y="541">dễ xảy ra nếu không ai đổi luật</text>
+
+    <rect x="434" y="498" width="332" height="74" rx="12" fill="#ebe6dc" stroke="#ded8cc" stroke-width="1.2"/>
+    <text x="600" y="541">điểm Schelling: chuẩn mở ai cũng dùng</text>
+
+    <rect x="812" y="498" width="332" height="74" rx="12" fill="#ebe6dc" stroke="#ded8cc" stroke-width="1.2"/>
+    <text x="978" y="529" font-weight="600" fill="#17202b">tốt nhất, nhưng khó nhất:</text>
+    <text x="978" y="554">các nước phải cùng phối hợp</text>
+  </g>
+</svg>
