@@ -8,8 +8,6 @@ draft: false
 
 Ai chơi game online đủ lâu chắc đều gặp cảnh này: một bản cập nhật ra, có một tướng hay một lối chơi mạnh hơn hẳn phần còn lại. Vài tuần sau, trận nào cũng gặp nó. Ai cũng chán, nhưng không ai dám bỏ, vì bỏ là thua. Cả cộng đồng kẹt trong một trạng thái không ai thích, mà cũng không ai tự mình thoát ra được.
 
-<!-- TODO(tác giả): một ví dụ meta lệch thật trong game bạn từng làm hoặc từng chơi. -->
-
 Trong lý thuyết trò chơi, trạng thái đó có tên: **cân bằng Nash**. Đó là điểm mà không người chơi nào có lợi nếu tự mình đổi nước đi, khi những người khác giữ nguyên. Cân bằng không có nghĩa là tốt. Nó chỉ có nghĩa là ổn định.
 
 Trong game, khi meta lệch, đội phát triển ra một bản vá. Ngoài đời không có đội phát triển nào cả. Luật chơi do chính những người chơi viết, và họ viết theo lợi ích của mình.
@@ -115,8 +113,6 @@ AI kéo chi phí của mọi tín hiệu đó về gần bằng không. Ai cũng
 
 Đó là lý do đơn ứng tuyển tăng vọt mà tuyển dụng lại đóng băng. Công ty quay về những tín hiệu khó làm giả: người quen giới thiệu, sản phẩm thật đang chạy, phỏng vấn trực tiếp.
 
-<!-- TODO(tác giả): quan sát của bạn về tuyển dụng ngành game, tech và các nghề khác ở Việt Nam cuối 2026. -->
-
 ## Bánh to ra, đĩa ai đầy?
 
 Mỗi công ty, ở mỗi nghề, đều đứng trước cùng một lựa chọn: dùng máy rẻ hơn hay thuê người. Khi hàng triệu lựa chọn nhỏ như vậy cộng lại, bài toán của từng công ty tràn ra cả nền kinh tế.
@@ -170,8 +166,6 @@ Nếu người trẻ không giữ nổi học phí hay tiền nhà bằng biểu
 
 ![Sơ đồ hai bản vá cho bài toán thiếu người làm. Nhập cư lấp chỗ trống nhanh nhưng mất nhiều phiếu vì tranh cãi bản sắc. AI chỉ là một lời hứa về năng suất nhưng gần như không mất phiếu, nên được chọn. Người trả giá là người trẻ, mất những bậc đầu tiên trên thang nghề, nhưng ít phiếu nên biểu tình không thành lời đe doạ đáng tin; châu Âu đã cho thấy điều đó qua các cuộc biểu tình về học phí, việc làm và tiền nhà](../../assets/uploads/ly-thuyet-hai-ban-va.svg)
 *Chính trị gia không chọn bản vá tốt nhất, mà chọn bản vá ít mất phiếu nhất.*
-
-<!-- TODO(kiểm tra): mốc học phí Anh 2010 và triple lock, tỷ lệ thất nghiệp lao động trẻ Tây Ban Nha 2011, biểu tình nhà ở Tây Ban Nha 2024–2025, số liệu cử tri trẻ của các đảng chống nhập cư. -->
 
 ### Mỹ và Trung Quốc: không ai dám buông súng trước
 
@@ -241,8 +235,6 @@ Nhìn vào các thương vụ lớn mấy năm gần đây:
 - Oracle ký hợp đồng cloud hàng trăm tỷ đô với OpenAI, rồi đi vay để mua chip Nvidia phục vụ hợp đồng đó.
 - Samsung và SK Hynix ký thư bày tỏ ý định cung cấp chip nhớ cho các dự án trung tâm dữ liệu của OpenAI. Đó là ý định, chưa phải đơn hàng ràng buộc thanh toán.
 
-<!-- TODO(kiểm tra): đối chiếu con số và thời điểm của từng thoả thuận trước khi đăng. -->
-
 ![Vòng tiền chạy theo chiều kim đồng hồ: nhà làm chip rót vốn cho lab AI, lab AI trả tiền thuê hạ tầng cloud, hạ tầng cloud mua chip của nhà làm chip; ở giữa là doanh thu, định giá, huy động thêm cùng tăng; bên ngoài là câu hỏi người dùng cuối trả bao nhiêu tiền thật](../../assets/uploads/ly-thuyet-vong-tien.svg)
 *Cùng một đồng tiền đi một vòng, mỗi chặng lại được ghi thêm một lần doanh thu.*
 
@@ -261,8 +253,6 @@ Thời dot-com, Lucent và Nortel cũng cho các hãng viễn thông vay tiền 
 Thật ra chúng ta luôn sống trong bong bóng. Đường sắt Anh những năm 1840, cáp quang năm 2000, nhà đất Mỹ năm 2007, crypto, giờ là AI. Chỉ có tên tài sản thay đổi.
 
 Bong bóng vỡ khi cung vượt quá nhu cầu thật: xây nhiều hơn số người thật sự chịu trả tiền để dùng. Ngòi nổ thường là một trong hai thứ. Một là thời tiền rẻ kết thúc: lãi suất tăng, dòng vốn nuôi kỳ vọng bị cắt. Hai là một cú sốc làm lộ sự thật, như một đối thủ làm được rẻ hơn nhiều. DeepSeek đầu năm 2025 từng khiến cổ phiếu Nvidia rơi mạnh chỉ trong một ngày.
-
-<!-- TODO(kiểm tra): mức giảm và ngày cụ thể của cổ phiếu Nvidia khi DeepSeek ra mắt. -->
 
 Bong bóng vỡ là một đợt sàng lọc của thị trường. Trong cơn sốt, người chơi sống bằng niềm tin của người khác. Khi niềm tin rút đi, luật chơi đổi: chỉ ai có người dùng thật trả tiền thật mới trụ lại.
 
@@ -285,8 +275,6 @@ Kịch bản thứ ba đòi hỏi các nước phải phối hợp được, đ�
 
 Nếu luật chơi toàn cầu khó thống nhất, thứ có khả năng kéo bàn cờ ra khỏi kịch bản thứ nhất là một **điểm Schelling**: điểm hội tụ tự nhiên khi các bên muốn phối hợp mà không nói chuyện được với nhau. Big Tech không có lý do để phối hợp quanh một chuẩn mở. Nhưng phe còn lại thì có: các công ty nhỏ, cộng đồng, các nước đi sau. Nếu họ cùng tụ về một chuẩn mở, một giao thức chung, một bộ mô hình mở thay vì mỗi bên tự làm một kiểu, họ đủ sức làm đối trọng, giống cách TCP/IP từng trở thành nền chung của internet.
 
-<!-- TODO(tác giả): nếu phải cược, bạn chọn kịch bản nào trong 5 đến 10 năm tới, và vì sao. -->
-
 ## Ngồi chiếu dưới, đi nước nào?
 
 Dù kịch bản nào thắng, người viết luật vẫn là các nước lớn và các tập đoàn lớn. Phần lớn chúng ta, từ một nước đi sau như Việt Nam đến từng người đi làm thuê, không sửa được luật. Câu hỏi thực tế hơn là: khi ngồi chiếu dưới, nước đi nào còn hợp lý?
@@ -300,8 +288,6 @@ Nước đi hợp lý cho người chơi nhỏ thường là:
 - **Đi nhờ có chọn lọc.** Dùng mô hình mở thay vì tự xây từ đầu.
 - **Không bỏ hết trứng vào một giỏ.** Không đặt hết vào một phía công nghệ.
 - **Đánh vào chỗ người lớn không đánh.** Dữ liệu tiếng Việt, ứng dụng bản địa, kỹ sư hệ thống, năng lượng.
-
-<!-- TODO(tác giả): theo bạn Việt Nam nên làm gì, và đâu là bẫy tốn tiền. -->
 
 ### Mỗi người: đổi bàn mà ngồi
 
