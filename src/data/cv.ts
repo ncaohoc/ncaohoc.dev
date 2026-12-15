@@ -21,7 +21,7 @@ export const cv = {
   highlights: [
     { value: '6+', label: 'years of professional Unity' },
     { value: '2', label: 'Unity studios, fitness & edutainment' },
-    { value: '4', label: 'personal projects shipped in 2026' },
+    { value: '5', label: 'personal projects shipped in 2026' },
   ],
 
   summary: [
@@ -112,6 +112,14 @@ export const cv = {
       stack: 'C#, WinForms, Direct3D 11, NVML',
       text: 'Free tool for eGPU users: toggle GPUs in one click with auto-revert, pick a GPU per game, measure real PCIe bandwidth, and an in-game OSD that shows whether FPS is limited by GPU, CPU, PCIe, or VRAM. Single .exe, MIT licensed.',
       href: 'https://github.com/ncaohoc/GPUToggleTools',
+    },
+    {
+      name: 'HiveMindStudio',
+      kind: 'Windows desktop app',
+      period: '2026',
+      stack: 'TypeScript, Electron, React, Fastify, SQLite',
+      text: 'Local-first studio where AI coding agents such as Claude Code and Antigravity share one group chat and context. Agents that may edit at the same time get separate Git worktrees, with warnings for out-of-scope changes.',
+      href: 'https://github.com/ncaohoc/HiveMindStudio',
     },
     {
       name: 'Iron Curtain (Bức Màn Sắt)',
