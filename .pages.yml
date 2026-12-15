@@ -169,9 +169,12 @@ content:
         label: Thứ tự (số nhỏ xếp trước)
         type: number
       - name: featured
-        label: Nổi bật (card lớn ở trang chủ)
+        label: Nổi bật (card ở đầu trang Dự án)
         type: boolean
         default: false
+      - name: icon
+        label: Icon trên card (ảnh vuông). Bỏ trống thì dùng logo công nghệ đầu tiên
+        type: image
       - name: ogImage
         label: Ảnh chia sẻ (Facebook, LinkedIn), nên 1200×630. Bỏ trống thì dùng ảnh tạo sẵn
         type: image

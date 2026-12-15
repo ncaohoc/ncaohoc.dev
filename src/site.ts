@@ -58,6 +58,7 @@ export const projectCard = (versions: Map<string, string>) => (p: {
     download?: string;
     version?: string;
     featured: boolean;
+    icon?: ImageMetadata;
   };
 }) => {
   return {
@@ -70,5 +71,6 @@ export const projectCard = (versions: Map<string, string>) => (p: {
     download: p.data.download,
     version: versions.get(p.id) ?? p.data.version,
     featured: p.data.featured,
+    icon: p.data.icon,
   };
 };

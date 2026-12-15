@@ -43,7 +43,8 @@ const projects = defineCollection({
       download: opt(z.string().url()), // link tải bản mới nhất (vd. file exe trên GitHub Releases)
       version: opt(z.coerce.string()), // chỉ dùng khi dự án chưa có bài cập nhật nào; có rồi thì lấy bản mới nhất trong `updates`
       order: z.preprocess(empty, z.number().default(100)),
-      featured: z.preprocess(empty, z.boolean().default(false)), // card lớn ở trang chủ và trang Dự án
+      featured: z.preprocess(empty, z.boolean().default(false)), // card nổi bật ở đầu trang Dự án
+      icon: opt(image()), // icon vuông trên card; bỏ trống thì dùng logo của công nghệ đầu tiên trong `stack`
     }),
 });
 

@@ -1,5 +1,9 @@
 ---
-// Lưới card dự án. Dự án `featured` chiếm cả hàng và có nút tới repo.
+// Lưới card dự án, hai cột trên màn hình rộng. Dự án `featured` có nút tải và nút tới repo.
+// Icon: lấy `icon` của dự án, không có thì dùng logo công nghệ đầu tiên, cuối cùng là chữ cái đầu.
+import { Image } from 'astro:assets';
+import { topicOf } from '../lib/topics';
+
 interface Item {
   href: string;
   title: string;
@@ -10,11 +14,13 @@ interface Item {
   download?: string;
   version?: string;
   featured?: boolean;
+  icon?: ImageMetadata;
 }
 interface Props {
   items: Item[];
 }
 const { items } = Astro.props;
+const logo = (p: Item) => topicOf((p.stack[0] ?? '').toLowerCase()).path;
 ---
 
 {
@@ -28,9 +34,20 @@ const { items } = Astro.props;
             <span class="meta status" data-status={p.status}>{p.status}</span>
             {p.featured && <span class="pill">Nổi bật</span>}
           </div>
-          <h3>
-            <a class="card-link" href={p.href}>{p.title}</a>
-          </h3>
+          <div class="title">
+            <span class:list={['icon', { drawn: !p.icon }]} aria-hidden="true">
+              {p.icon ? (
+                <Image src={p.icon} alt="" width={72} height={72} densities={[1, 2]} />
+              ) : logo(p) ? (
+                <svg viewBox="0 0 24 24"><path d={logo(p)} /></svg>
+              ) : (
+                p.title[0]
+              )}
+            </span>
+            <h3>
+              <a class="card-link" href={p.href}>{p.title}</a>
+            </h3>
+          </div>
           <p class="desc">{p.description}</p>
           {p.stack.length > 0 && (
             <ul class="tags" aria-label="Công nghệ">
@@ -70,6 +87,46 @@ const { items } = Astro.props;
     color: var(--muted);
     font-size: var(--step--1);
   }
+  .project-cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  }
+  .title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 0.35rem;
+  }
+  .icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    border-radius: 22%;
+    transition: transform 0.25s var(--ease);
+  }
+  .featured .icon {
+    width: 4.5rem;
+  }
+  .icon :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .drawn {
+    color: var(--jade);
+    background: var(--jade-soft);
+    font: 700 1.5rem var(--mono);
+  }
+  .icon svg {
+    width: 56%;
+    fill: currentColor;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card:hover .icon {
+      transform: rotate(-4deg) scale(1.06);
+    }
+  }
   h3 {
     font-size: var(--step-1);
     line-height: 1.3;
@@ -86,7 +143,6 @@ const { items } = Astro.props;
     margin-top: 0.25rem;
   }
   .featured {
-    grid-column: 1 / -1;
     padding: 1.6rem 1.75rem 1.75rem;
     background:
       radial-gradient(120% 140% at 100% 0%, var(--jade-soft), transparent 55%),

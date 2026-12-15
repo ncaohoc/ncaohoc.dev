@@ -36,7 +36,7 @@ draft: true        # bỏ dòng này khi muốn đăng
 ---
 ```
 
-Dự án có thêm `status` (`Đang làm`, `Hoàn thành`, `Tạm dừng`), `stack`, `repo`, `link`, `download`, `order` (số nhỏ xếp trước) và `ogImage` (ảnh khi chia sẻ link, giống blog, xem mục "Ảnh chia sẻ link").
+Dự án có thêm `status` (`Đang làm`, `Hoàn thành`, `Tạm dừng`), `stack`, `repo`, `link`, `download`, `order` (số nhỏ xếp trước), `featured` (card nổi bật ở đầu trang Dự án), `icon` (ảnh vuông trên card, bỏ trống thì dùng logo của công nghệ đầu tiên trong `stack`) và `ogImage` (ảnh khi chia sẻ link, giống blog, xem mục "Ảnh chia sẻ link").
 
 ### Bản cập nhật dự án
 

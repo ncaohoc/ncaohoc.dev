@@ -1,5 +1,5 @@
 ---
-project: hivemind-studio
+project: rebuttal-studio
 version: 0.2.0
 title: Bản cài đầu tiên cho Windows
 description: Có file cài cho Windows, chat nhóm hiện trạng thái từng agent, terminal trong app và chế độ chỉ đọc cho Claude Code, Antigravity, Codex.

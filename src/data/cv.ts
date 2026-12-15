@@ -114,12 +114,12 @@ export const cv = {
       href: 'https://github.com/ncaohoc/GPUToggleTools',
     },
     {
-      name: 'HiveMindStudio',
+      name: 'RebuttalStudio',
       kind: 'Windows desktop app',
       period: '2026',
       stack: 'TypeScript, Electron, React, Fastify, SQLite',
-      text: 'Local-first studio where AI coding agents such as Claude Code and Antigravity share one group chat and context. Agents that may edit at the same time get separate Git worktrees, with warnings for out-of-scope changes.',
-      href: 'https://github.com/ncaohoc/HiveMindStudio',
+      text: 'Local-first studio where AI coding agents such as Claude Code and Antigravity share one group chat and debate a question: independent opinions, rebuttals in turn, then a written conclusion. Agents that may edit at the same time get separate Git worktrees.',
+      href: 'https://github.com/ncaohoc/RebuttalStudio',
     },
     {
       name: 'Iron Curtain (Bức Màn Sắt)',
