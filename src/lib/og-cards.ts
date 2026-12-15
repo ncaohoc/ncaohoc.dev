@@ -7,6 +7,7 @@ import { topicOf, sheetStats } from './topics';
 import { albumSlug, albumCover } from './albums';
 import { cv } from '../data/cv';
 import gpusShot from '../assets/uploads/gpu-toggle-gpus.png';
+import hivemindShot from '../assets/uploads/hivemind-studio-chat.png';
 import egpuPhoto from '../assets/uploads/egpu-box-tren-ke.jpg';
 import ouroborosArt from '../assets/uploads/ly-thuyet-ouroboros-og.svg';
 
@@ -59,6 +60,13 @@ export async function buildCards(): Promise<Card[]> {
       accent: 'eGPU',
       desc: 'Bật/tắt GPU một cú bấm, đo băng thông PCIe, OSD trong game và sửa lỗi Code 43.',
       visual: { kind: 'image', src: gpusShot, pos: 'left top', note: ['Safe shut down', 'Tự Disable eGPU trước khi tắt máy'] },
+    },
+    'projects-hivemind-studio': {
+      kicker: 'Dự án · Công cụ AI',
+      title: 'Nhiều AI agent, một cuộc chat nhóm',
+      accent: 'một cuộc chat nhóm',
+      desc: 'Claude Code, Antigravity, Codex làm chung một dự án mà không ghi đè nhau.',
+      visual: { kind: 'image', src: hivemindShot, pos: 'left top', note: ['HiveMindStudio', 'App desktop cho Windows'] },
     },
     'hobbies-hop-egpu-chong-bui': {
       kicker: 'Sở thích · Tự làm',
