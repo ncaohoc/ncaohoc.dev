@@ -5,6 +5,7 @@ date: 2026-12-15
 status: Đang làm
 stack: [TypeScript, Electron, React, Fastify, SQLite]
 repo: https://github.com/ncaohoc/HiveMindStudio
+download: https://github.com/ncaohoc/HiveMindStudio/releases/latest/download/HiveMindStudio-Setup.exe
 version: 0.2.0
 tags: [AI, Windows, Công cụ]
 order: 1
@@ -48,6 +49,12 @@ Mỗi agent hiện rõ đang suy nghĩ, đang làm việc hay đang trả lời,
 
 ## Cài đặt
 
-App chạy trên Windows và chưa phát hành file cài sẵn. Muốn thử thì lấy mã nguồn từ [GitHub](https://github.com/ncaohoc/HiveMindStudio) rồi làm theo README, cần Node.js 22 trở lên. Các CLI như Claude Code hay Antigravity phải cài và đăng nhập riêng.
+1. Tải [HiveMindStudio-Setup.exe bản mới nhất](https://github.com/ncaohoc/HiveMindStudio/releases/latest/download/HiveMindStudio-Setup.exe) rồi mở để cài. App chạy trên Windows 64-bit, không cần Node.js.
+2. Cài và đăng nhập riêng các CLI bạn muốn dùng, như Claude Code hay Antigravity. App tự nhận ra CLI nào đã có trên máy.
+3. Bấm **Open** để mở thư mục dự án, rồi nhắn `@claude` hay `@agy` để bắt đầu.
+
+> File cài chưa được ký số, nên Windows SmartScreen có thể hiện cảnh báo. Bấm **More info → Run anyway** để chạy.
+
+Mã SHA-256 của file cài nằm trên trang [Releases](https://github.com/ncaohoc/HiveMindStudio/releases). Muốn tự build thì làm theo README trên [GitHub](https://github.com/ncaohoc/HiveMindStudio).
 
 Gặp lỗi hoặc muốn góp ý, hãy mở [issue trên GitHub](https://github.com/ncaohoc/HiveMindStudio/issues).
