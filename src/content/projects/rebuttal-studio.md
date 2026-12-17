@@ -24,11 +24,17 @@ Hỏi một agent thì bạn chỉ có một ý kiến. Gọi từ hai agent tr�
 
 1. **Nêu quan điểm.** Từng agent trả lời độc lập, chưa thấy câu trả lời của nhau.
 2. **Phản biện.** Các agent lần lượt đáp lại lập luận của nhau, từ 1 đến 3 vòng tuỳ bạn chọn.
-3. **Kết luận.** Manager hoặc agent được gọi đầu tiên viết kết luận cho bạn.
+3. **Kết luận.** Trưởng nhóm hoặc agent được gọi đầu tiên viết kết luận cho bạn.
 
 Khi tranh luận, các agent chỉ bàn chứ không sửa file. Không cần tranh luận thì tắt bằng nút **Debate**.
 
-> Tranh luận tốn nhiều lượt gọi hơn trả lời song song, và mới được thử với agent giả lập. Xem [giới hạn của bản 0.3.0](#v0-3-0).
+> Tranh luận tốn nhiều lượt gọi hơn trả lời song song: hai agent với một vòng phản biện là 5 lượt thay vì 2.
+
+## Mỗi phòng một đội
+
+Mỗi cuộc chat là một phòng với các thành viên riêng. Một agent có thể vào phòng nhiều lần, mỗi lần một model, vai trò và avatar khác nhau.
+
+Nhắn mà không gọi tên ai thì tin nhắn đến trưởng nhóm. Trưởng nhóm chia việc, mỗi thành viên chỉ nhận phần của mình. Cần bạn quyết định thì agent hiện một form ngay trong chat để hỏi.
 
 ## Biết agent đang làm gì
 
@@ -41,7 +47,6 @@ Nhìn vào khung chat là biết từng agent đang làm gì, ví dụ đọc fi
 
 - **Chia phạm vi.** Viết `@claude [src/api/**]` và `@codex [src/ui/**]` để mỗi agent lo một phần. File ngoài phạm vi bị sửa thì app cảnh báo ngay trong chat.
 - **Mỗi agent một Git worktree.** Các agent có thể sửa file cùng lúc sẽ làm trong những bản sao riêng của dự án. Làm xong, bạn xem thay đổi rồi gộp lại ở tab **Git**.
-- **Có người điều phối.** Chọn một agent làm Manager để chia việc, hoặc tự đặt vai trò và model cho từng agent.
 
 ![Claude Code và Antigravity trả lời trong cùng cuộc chat, có cảnh báo file ngoài phạm vi, thẻ file auth.ts và ảnh biểu đồ thu nhỏ](../../assets/uploads/hivemind-studio-chat.png)
 *File và ảnh agent tạo ra hiện ngay dưới tin nhắn, bấm vào là xem được.*
@@ -53,7 +58,9 @@ Nhìn vào khung chat là biết từng agent đang làm gì, ví dụ đọc fi
 | **Ask first** (mặc định) | Claude Code, Antigravity và Codex chỉ đọc và mô tả thay đổi, không sửa file. Agent gọi qua API phải chờ bạn duyệt mỗi lần ghi file hay chạy lệnh |
 | **Auto-approve** | Agent được sửa file trong dự án |
 
-> Không phải CLI nào cũng bị chặn sửa file ở chế độ Ask first. Xem [giới hạn của bản 0.3.0](#v0-3-0) trước khi dùng Codex, Gemini CLI, Qwen Code hay CLI tự thêm.
+Nút **Git** quyết định riêng việc agent được dùng Git tới đâu: chỉ xem (mặc định), commit, hay cả push và mở pull request.
+
+> Không phải CLI nào cũng bị chặn sửa file ở chế độ Ask first. Xem [giới hạn của bản 0.4.0](#v0-4-0) trước khi dùng Codex, Gemini CLI, Qwen Code hay CLI tự thêm.
 
 ## Các tiện ích khác
 
