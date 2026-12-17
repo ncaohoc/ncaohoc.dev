@@ -40,16 +40,16 @@ Nhắn mà không gọi tên ai thì tin nhắn đến trưởng nhóm. Trưởn
 
 Nhìn vào khung chat là biết từng agent đang làm gì, ví dụ đọc file nào hay chạy lệnh gì, và đã mất bao lâu.
 
-![Khung chat của app, lúc còn tên HiveMindStudio: Claude Code đang đọc auth.ts, Antigravity đang chạy npm test, mỗi agent có đồng hồ riêng](../../assets/uploads/hivemind-studio-working.png)
-*Giao việc cho hai agent trong một tin nhắn. Ảnh trong bài chụp ở bản 0.2.0, khi app còn tên HiveMindStudio, trên dự án mẫu; câu trả lời của agent được dựng sẵn để minh hoạ.*
+![Phòng chat có ba thành viên Opus, Sonnet và Gemini: Opus đang đọc auth.ts, Gemini đang chạy npm test, mỗi agent có đồng hồ riêng](../../assets/uploads/rebuttal-studio-working.png)
+*Giao việc cho hai agent trong một tin nhắn. Ảnh trong bài chụp ở bản 0.4.0, trên dự án mẫu; câu trả lời của agent được dựng sẵn để minh hoạ.*
 
 ## Làm song song mà không ghi đè nhau
 
 - **Chia phạm vi.** Viết `@claude [src/api/**]` và `@codex [src/ui/**]` để mỗi agent lo một phần. File ngoài phạm vi bị sửa thì app cảnh báo ngay trong chat.
 - **Mỗi agent một Git worktree.** Các agent có thể sửa file cùng lúc sẽ làm trong những bản sao riêng của dự án. Làm xong, bạn xem thay đổi rồi gộp lại ở tab **Git**.
 
-![Claude Code và Antigravity trả lời trong cùng cuộc chat, có cảnh báo file ngoài phạm vi, thẻ file auth.ts và ảnh biểu đồ thu nhỏ](../../assets/uploads/hivemind-studio-chat.png)
-*File và ảnh agent tạo ra hiện ngay dưới tin nhắn, bấm vào là xem được.*
+![Opus và Gemini trả lời trong cùng phòng, có cảnh báo file ngoài phạm vi, form hỏi giữ đăng nhập bao lâu, thẻ file auth.ts và ảnh biểu đồ thu nhỏ](../../assets/uploads/rebuttal-studio-chat.png)
+*Opus cần bạn quyết định nên hiện form hỏi. File và ảnh agent tạo ra nằm ngay bên dưới, bấm vào là xem được.*
 
 ## Bạn quyết định agent được sửa gì
 
