@@ -1,12 +1,12 @@
 ---
 project: rebuttal-studio
 version: 0.3.0
-title: Agent tranh luận, tên và logo mới
-description: HiveMindStudio đổi tên thành RebuttalStudio, và các agent có thể phản biện nhau rồi viết kết luận chung.
+title: Agent biết tranh luận
+description: Các agent có thể phản biện nhau rồi viết kết luận chung.
 date: 2026-12-15
 ---
 
-Từ bản này, HiveMindStudio có tên mới là **RebuttalStudio**, kèm logo mới. Nâng cấp từ HiveMindStudio vẫn giữ hội thoại và cấu hình cũ, dữ liệu vẫn nằm ở `~/.hivemind-studio`.
+Từ bản này, các agent có thể tranh luận với nhau trước khi đưa ra kết luận. App cũng có logo mới.
 
 #### Tranh luận
 

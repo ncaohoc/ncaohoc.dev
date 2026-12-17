@@ -14,7 +14,7 @@ icon: ../../assets/uploads/rebuttal-studio-icon.png
 
 Dùng nhiều AI agent cho một dự án thường gặp cảnh này: mỗi agent một cửa sổ, agent sau không biết agent trước vừa làm gì, còn bạn phải chép qua chép lại giữa chúng. Cho hai agent chạy cùng lúc thì chúng dễ ghi đè file của nhau.
 
-RebuttalStudio (trước đây tên là HiveMindStudio) gom chúng vào một cuộc chat nhóm. Gõ `@claude`, `@agy` hay `@codex` để gọi đúng agent, tất cả dùng chung một cuộc hội thoại. App chạy bằng chính các CLI bạn đã cài và đăng nhập, nội dung hội thoại được lưu ngay trên máy bạn.
+RebuttalStudio gom chúng vào một cuộc chat nhóm. Gõ `@claude`, `@agy` hay `@codex` để gọi đúng agent, tất cả dùng chung một cuộc hội thoại. App chạy bằng chính các CLI bạn đã cài và đăng nhập, nội dung hội thoại được lưu ngay trên máy bạn.
 
 > Bấm nút **Tải về** ở trên để lấy bản mới nhất. Những gì thay đổi qua từng bản nằm ở [Nhật ký cập nhật](#nhat-ky-cap-nhat) cuối trang.
 
@@ -41,7 +41,7 @@ Nhắn mà không gọi tên ai thì tin nhắn đến trưởng nhóm. Trưởn
 Nhìn vào khung chat là biết từng agent đang làm gì, ví dụ đọc file nào hay chạy lệnh gì, và đã mất bao lâu.
 
 ![Phòng chat có ba thành viên Opus, Sonnet và Gemini: Opus đang đọc auth.ts, Gemini đang chạy npm test, mỗi agent có đồng hồ riêng](../../assets/uploads/rebuttal-studio-working.png)
-*Giao việc cho hai agent trong một tin nhắn. Ảnh trong bài chụp ở bản 0.4.0, trên dự án mẫu; câu trả lời của agent được dựng sẵn để minh hoạ.*
+*Giao việc cho hai agent trong một tin nhắn. Ảnh trong bài chụp trên dự án mẫu; câu trả lời của agent được dựng sẵn để minh hoạ.*
 
 ## Làm song song mà không ghi đè nhau
 
@@ -74,8 +74,6 @@ Nút **Git** quyết định riêng việc agent được dùng Git tới đâu:
 1. Tải [RebuttalStudio-Setup.exe bản mới nhất](https://github.com/ncaohoc/RebuttalStudio/releases/latest/download/RebuttalStudio-Setup.exe) rồi mở để cài. App chạy trên Windows 64-bit, không cần Node.js.
 2. Cài và đăng nhập riêng các CLI bạn muốn dùng, như Claude Code hay Antigravity. App tự nhận ra những CLI đã có trên máy.
 3. Bấm **Open** để mở thư mục dự án, rồi nhắn `@claude` hay `@agy` để bắt đầu.
-
-Đang dùng HiveMindStudio thì cài bản mới vẫn giữ hội thoại và cấu hình cũ.
 
 > File cài chưa được ký số, nên Windows SmartScreen có thể hiện cảnh báo. Bấm **More info → Run anyway** để chạy.
 

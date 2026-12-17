@@ -37,5 +37,5 @@ Từ bản này, mỗi cuộc chat là một **phòng** với các thành viên 
 - Gemini CLI, Qwen Code và CLI bạn tự thêm chỉ được yêu cầu không sửa file, kể cả khi tranh luận. App chưa chặn được, chỉ cảnh báo nếu vẫn có file thay đổi.
 - Gemini CLI giờ tin mọi thư mục bạn mở, nên nạp cả cấu hình `.gemini` trong đó. Chỉ gọi `@gemini` trong dự án bạn tin tưởng.
 - Chưa đổi tên hay xoá được từng phòng.
-- Dữ liệu chuyển sang `~/.rebuttal-studio`. App tự đổi tên thư mục `~/.hivemind-studio` cũ ở lần mở đầu tiên, hội thoại và cấu hình được giữ lại.
+- Hội thoại và cấu hình nằm ở `~/.rebuttal-studio`. Dữ liệu từ bản trước được chuyển sang đây ở lần mở đầu tiên.
 - File cài chưa được ký số nên Windows SmartScreen có thể hiện cảnh báo. Cách mở ở mục [Cài đặt](#cài-đặt) phía trên.
