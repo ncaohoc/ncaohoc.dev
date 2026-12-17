@@ -41,7 +41,7 @@ Nhắn mà không gọi tên ai thì tin nhắn đến trưởng nhóm. Trưởn
 Nhìn vào khung chat là biết từng agent đang làm gì, ví dụ đọc file nào hay chạy lệnh gì, và đã mất bao lâu.
 
 ![Phòng chat có ba thành viên Opus, Sonnet và Gemini: Opus đang đọc auth.ts, Gemini đang chạy npm test, mỗi agent có đồng hồ riêng](../../assets/uploads/rebuttal-studio-working.png)
-*Giao việc cho hai agent trong một tin nhắn. Ảnh trong bài chụp trên dự án mẫu; câu trả lời của agent được dựng sẵn để minh hoạ.*
+*Giao việc cho hai agent trong một tin nhắn. Ảnh trong bài chụp trên dự án mẫu; câu trả lời của agent và số hạn mức được dựng sẵn để minh hoạ.*
 
 ## Làm song song mà không ghi đè nhau
 
@@ -50,6 +50,13 @@ Nhìn vào khung chat là biết từng agent đang làm gì, ví dụ đọc fi
 
 ![Opus và Gemini trả lời trong cùng phòng, có cảnh báo file ngoài phạm vi, form hỏi giữ đăng nhập bao lâu, thẻ file auth.ts và ảnh biểu đồ thu nhỏ](../../assets/uploads/rebuttal-studio-chat.png)
 *Opus cần bạn quyết định nên hiện form hỏi. File và ảnh agent tạo ra nằm ngay bên dưới, bấm vào là xem được.*
+
+## Hội thoại dài thì tự tóm tắt
+
+Khi hội thoại chạm giới hạn context, một agent trong phòng viết bản tóm tắt, rồi mọi agent nói tiếp từ đó. Tin nhắn cũ vẫn còn trong khung chat. Bạn chỉnh giới hạn bằng thanh kéo trong **More**, tắt đi hoặc tóm tắt ngay.
+
+![Phòng chat có bản tóm tắt hội thoại, menu More đang mở với thanh kéo giới hạn context ở mức 150k](../../assets/uploads/rebuttal-studio-context.png)
+*Opus làm tiếp từ bản tóm tắt. Mức tối đa của thanh kéo tính theo agent đọc được ít nhất trong phòng.*
 
 ## Bạn quyết định agent được sửa gì
 
@@ -65,7 +72,7 @@ Nút **Git** quyết định riêng việc agent được dùng Git tới đâu:
 ## Các tiện ích khác
 
 - **Terminal trong app**, khỏi phải mở thêm cửa sổ để chạy lệnh.
-- **Theo dõi token, chi phí và hạn mức** 5 giờ, hằng tuần của từng agent.
+- **Theo dõi token, chi phí và hạn mức còn lại.** Mức 5 giờ và hằng tuần hiện được với Claude Code và Antigravity.
 - **Gemini Web** nhúng trong app: gửi ngữ cảnh sang và lấy câu trả lời về cuộc chat.
 - **Skill và MCP** dùng chung cho các agent.
 
