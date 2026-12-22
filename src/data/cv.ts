@@ -27,7 +27,7 @@ export const cv = {
   summary: [
     'Unity Game Developer with 6+ years of professional experience building games and interactive applications with Unity and C#, from gameplay and architecture to optimization, builds, and maintenance.',
     'At Aviron, developed and owned Unity games and the main application launcher for Android-based fitness devices, built a configurable build module for Android (APK) and iOS targets, and integrated backend APIs, game sockets, and Firebase Crashlytics.',
-    'Strong in scalable, reusable code architecture (DI, state machines, data-driven systems), performance optimization for low-spec hardware, game AI, Animation/Animator, shaders, and custom editor tools. Use AI agent tools such as Claude Code and Codex every day to speed up coding, refactoring, debugging, and research, and quickly learn and apply new tools, libraries, and frameworks. Comfortable working independently and taking ownership of features from development to production.',
+    'Strong in scalable, reusable code architecture (DI, state machines, data-driven systems), performance optimization for low-spec hardware, game AI, Animation/Animator, shaders, and custom editor tools. Use AI agent tools such as Claude Code, Codex, and Antigravity every day to speed up coding, refactoring, debugging, and research, and quickly learn and apply new tools, libraries, and frameworks. Comfortable working independently and taking ownership of features from development to production.',
   ],
 
   skills: [
@@ -45,9 +45,9 @@ export const cv = {
     { group: 'Web', items: 'TypeScript, Astro, HTML/CSS, three.js, Cloudflare Pages, Git-based CMS' },
     { group: '3D Content', items: 'Blender modeling, Blender Python scripting' },
     { group: 'Tools & Process', items: 'Git, GitHub, Bitbucket, REST APIs, Socket integration, Firebase Crashlytics, Agile/Scrum' },
-    { group: 'AI Tools', items: 'Claude Code, Codex, AI-assisted coding & refactoring, Debugging & research with AI agents, Custom agent skills & project instructions' },
+    { group: 'AI Tools', items: 'Claude Code, Codex, Antigravity, AI-assisted coding & refactoring, Parallel agents on Git worktrees, Debugging & research with AI agents, Custom agent skills & project instructions' },
     { group: 'Fundamentals', items: 'Data Structures & Algorithms, Computer Networking (IP, subnetting), SQL' },
-    { group: 'Currently Learning', items: 'Rust' },
+    { group: 'Currently Learning', items: 'Rust, AI agent harnesses (Orca)' },
     { group: 'Soft Skills', items: 'Problem Solving, Critical Thinking, Working Backwards from Desired Outcomes, Fast learner of new tools & frameworks, Ownership from development to production' },
   ],
 
