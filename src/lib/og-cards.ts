@@ -9,6 +9,7 @@ import { cv } from '../data/cv';
 import gpusShot from '../assets/uploads/gpu-toggle-gpus.png';
 import rebuttalIcon from '../assets/uploads/rebuttal-studio-icon.png';
 import egpuPhoto from '../assets/uploads/egpu-box-tren-ke.jpg';
+import egpuV2Photo from '../assets/uploads/egpu-v2-hoan-thien.jpg';
 import ouroborosArt from '../assets/uploads/ly-thuyet-ouroboros-og.svg';
 
 export type Visual =
@@ -43,6 +44,8 @@ export async function buildCards(): Promise<Card[]> {
   const projects = live(await getCollection('projects'));
   const games = live(await getCollection('games'));
   const hobbies = live(await getCollection('hobbies'));
+  // Như blog: thẻ của từng bài lấy cả bài nháp
+  const hobbiesAll = (await getCollection('hobbies')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   const albums = live(await getCollection('albums'));
 
   // Logo các chủ đề Kiến thức, không lặp
@@ -75,6 +78,13 @@ export async function buildCards(): Promise<Card[]> {
       accent: 'eGPU',
       desc: 'Hộp mica kín bụi, quạt 12cm tự chỉnh tốc độ theo nhiệt độ.',
       visual: { kind: 'image', src: egpuPhoto, pos: 'center 88%', note: ['Mạch PWM + cảm biến nhiệt', 'Máy nghỉ thì êm, chơi game thì mát'] },
+    },
+    'hobbies-egpu-ban-2-mini-pc': {
+      kicker: 'Sở thích · Tự làm',
+      title: 'eGPU bản 2, gom cả mini PC vào một chỗ',
+      accent: 'mini PC',
+      desc: 'OCuLink thay USB4, mini PC gắn thẳng lên thùng để dùng chung gió và giấu cáp.',
+      visual: { kind: 'image', src: egpuV2Photo, pos: 'center 40%', note: ['ADT-Link F9G + Flex 850W', 'Chơi game nặng chỉ 36–37°C'] },
     },
     'blog-ly-thuyet-tro-choi-va-ai': {
       accent: 'lý thuyết trò chơi',
@@ -186,7 +196,7 @@ export async function buildCards(): Promise<Card[]> {
       desc: firstSentence(g.data.description),
       visual: g.data.cover ? { kind: 'image', src: g.data.cover, note: ['Chơi ngay', g.data.controls] } : { kind: 'seal' },
     })),
-    ...hobbies.map((h): Card => ({
+    ...hobbiesAll.map((h): Card => ({
       key: `hobbies-${h.id}`,
       kicker: `Sở thích · ${h.data.category}`,
       title: h.data.title,
