@@ -7,6 +7,7 @@ import { topicOf, sheetStats } from './topics';
 import { albumSlug, albumCover } from './albums';
 import { cv } from '../data/cv';
 import gpusShot from '../assets/uploads/gpu-toggle-gpus.png';
+import a2dShot from '../assets/uploads/a2d-trang-phuc.webp';
 import rebuttalIcon from '../assets/uploads/rebuttal-studio-icon.png';
 import egpuPhoto from '../assets/uploads/egpu-box-tren-ke.jpg';
 import egpuV2Photo from '../assets/uploads/egpu-v2-hoan-thien.jpg';
@@ -64,6 +65,13 @@ export async function buildCards(): Promise<Card[]> {
       accent: 'eGPU',
       desc: 'Bật/tắt GPU một cú bấm, đo băng thông PCIe, OSD trong game và sửa lỗi Code 43.',
       visual: { kind: 'image', src: gpusShot, pos: 'left top', note: ['Safe shut down', 'Tự Disable eGPU trước khi tắt máy'] },
+    },
+    'projects-a2d': {
+      kicker: 'Dự án · Công cụ làm game',
+      title: 'A2D, làm animation 2D cùng AI agent',
+      accent: 'AI agent',
+      desc: 'Dựng xương, đặt key, xuất sang Unity. Người và agent sửa chung một file.',
+      visual: { kind: 'image', src: a2dShot, pos: '48% top', note: ['Editor trên trình duyệt', 'Đổi trang phục khi đang diễn'] },
     },
     'projects-rebuttal-studio': {
       kicker: 'Dự án · Công cụ AI',

@@ -395,18 +395,21 @@ h4 {
   border-radius: var(--radius-sm);
 }
 /* Ảnh đứng riêng một đoạn: rộng hơn cột chữ, dòng in nghiêng ngay sau ảnh là chú thích */
-.prose p:has(> img) {
+.prose p:has(> img),
+.prose p:has(> video) {
   width: min(56rem, calc(100vw - 2 * var(--gutter)));
   margin-block: 2em;
 }
-.prose p:has(> img) img {
+.prose p:has(> img) img,
+.prose p:has(> video) video {
   display: block;
   width: 100%;
   border: 1px solid var(--rule);
   border-radius: var(--radius);
   box-shadow: var(--shadow-2);
 }
-.prose p:has(> img) > em {
+.prose p:has(> img) > em,
+.prose p:has(> video) > em {
   display: block;
   margin-top: 0.85rem;
   font-size: var(--step--1);
